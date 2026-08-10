@@ -1,0 +1,20 @@
+First half
+
+Radiative transfer
+Source function
+Stellar atmosphere
+Stellar spectrum
+Limb darkening
+Local termal equilibrium
+Absorption and excitation
+Saha function
+Applications in observational astronomy
+
+Second half
+
+Emission from relativistic particles
+Synchroton radiation
+Jet 
+Compton and Inverse Compton radiation
+Plasma
+Xspec tools
