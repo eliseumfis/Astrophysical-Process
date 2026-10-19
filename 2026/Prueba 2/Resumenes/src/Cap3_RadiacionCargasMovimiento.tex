@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~3 --- Radiación de cargas en movimiento}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 3}{Radiación de cargas en movimiento}{campos de una carga en movimiento uniforme, aproximación dipolar, dispersión de Thomson (R\&L \S3.1--3.4).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+\begin{enumerate}
+  \item \textbf{Potenciales de una carga puntual.} Aplicando los potenciales retardados del Cap.~2 a una carga puntual se obtienen los \emph{potenciales de Liénard–Wiechert}. El factor nuevo es $\kappa=1-\nv\cdot\vb$, que aparece porque la carga se mueve mientras la señal viaja.
+  \item \textbf{Dos campos.} Derivando, el campo de una carga se separa en
+  \begin{itemize}
+    \item \emph{campo de velocidad} $\propto1/R^2$: es el campo de Coulomb ``generalizado''. Para movimiento uniforme apunta desde la \textbf{posición actual} de la carga y se comprime al plano perpendicular a $\vect v$. \textbf{No radia}.
+    \item \emph{campo de radiación} $\propto1/R$: existe sólo si hay \textbf{aceleración}; es transversal ($\E_{\rm rad}\perp\nv$, $|\E_{\rm rad}|=|\B_{\rm rad}|$) y su flujo $\propto1/R^2$ transporta energía al infinito.
+  \end{itemize}
+  \item \textbf{Caso no relativista $\Rightarrow$ Larmor.} Para $v\ll c$: $\dd P/\dd\Omega=\frac{q^2\dot u^2}{4\pi c^3}\sin^2\Theta$ y $P=\frac{2q^2\dot u^2}{3c^3}$. Patrón dipolar: nada a lo largo de la aceleración, máximo perpendicular.
+  \item \textbf{Sistemas de cargas: aproximación dipolar.} Si el sistema es pequeño frente a $\lambda$ (equivale a $v\ll c$), los retardos internos se desprecian y todo depende del momento dipolar $\vect d=\sum q_i\vect r_i$: $P=\frac{2\ddot d^2}{3c^3}$. El espectro emitido es el espectro de Fourier de $\vect d(t)$: $\dd W/\dd\omega=\frac{8\pi\omega^4}{3c^3}|\hat d(\omega)|^2$.
+  \item \textbf{Dispersión de Thomson.} Una onda hace oscilar a un electrón libre, que re-radia como dipolo. Sección eficaz $\sigma_T=\frac{8\pi}{3}r_0^2=6.65\times10^{-25}$ cm$^2$, \textbf{independiente de la frecuencia}; la luz dispersada queda \textbf{polarizada linealmente} (100\% a $90^\circ$).
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} carga con velocidad constante $\Rightarrow$ no radia; aceleración $\Rightarrow$ radia con Larmor; electrón libre en un campo de radiación $\Rightarrow$ Thomson ($\sigma_T$, $(1+\cos^2\theta)/2$, polarización $\frac{1-\cos^2\theta}{1+\cos^2\theta}$).
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.65\textwidth]{fig3_retardo.pdf}
+\caption{Geometría del tiempo retardado: el campo en $(\vect r,t)$ depende de la posición y velocidad de la carga en $t_{\rm ret}$, cuando ``salió'' la señal.}
+\end{figure}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Potenciales de Liénard–Wiechert (\S3.1)}
+Para una carga puntual con trayectoria $\vect r_0(t)$ y velocidad $\vect u(t)=\dot{\vect r}_0$: $\rho=q\,\delta(\vect r-\vect r_0(t))$, $\vect j=q\vect u\,\delta(\vect r-\vect r_0(t))$. Insertando en los potenciales retardados e integrando la delta (que, al depender del tiempo retardado, produce un jacobiano):
+\begin{equation}
+\boxed{\phi(\vect r,t)=\left[\frac{q}{\kappa R}\right],\qquad \vect A(\vect r,t)=\left[\frac{q\,\vect u}{c\,\kappa R}\right],\qquad \kappa\equiv1-\nv\cdot\vb}
+\end{equation}
+con $\vect R=\vect r-\vect r_0(t_{\rm ret})$, $R=|\vect R|$, $\nv=\vect R/R$, $\vb=\vect u/c$, y el corchete indica evaluar en el \textbf{tiempo retardado}, definido implícitamente por
+\begin{equation}
+t_{\rm ret}=t-\frac{R(t_{\rm ret})}{c}.
+\end{equation}
+\textbf{Origen de $\kappa$:} una carga que se acerca al observador ``está más tiempo'' en el cono de luz pasado (sus distintas partes se ven en el mismo $t$), lo que aumenta el potencial por $1/\kappa$. Este factor es el origen del \emph{beaming} relativista (Cap.~4).
+
+\subsection{Campos de velocidad y de radiación (\S3.2)}
+Derivando con cuidado (las derivadas respecto de $t$ y $\vect r$ actúan también a través de $t_{\rm ret}$, con $\partial t_{\rm ret}/\partial t=1/\kappa$):
+\begin{equation}
+\boxed{\E(\vect r,t)=q\left[\frac{(\nv-\vb)(1-\beta^2)}{\kappa^3R^2}\right]+\frac{q}{c}\left[\frac{\nv}{\kappa^3R}\times\big\{(\nv-\vb)\times\dot{\vb}\big\}\right],\qquad \B=[\nv\times\E]}
+\end{equation}
+\begin{itemize}
+  \item \textbf{Campo de velocidad} $\E_{\rm vel}\propto1/R^2$: independiente de la aceleración. Para $\beta\to0$ es el campo de Coulomb $q\nv/R^2$.
+  \item \textbf{Campo de radiación} $\E_{\rm rad}\propto1/R$, proporcional a $\dot{\vb}$; es perpendicular a $\nv$ y $|\B_{\rm rad}|=|\E_{\rm rad}|$, como una onda plana local.
+  \item Cociente: $E_{\rm rad}/E_{\rm vel}\sim R\dot u/c^2$; a grandes distancias domina siempre la radiación.
+  \item El flujo de Poynting del campo de velocidad cae como $1/R^4$: no lleva energía al infinito. Sólo $\E_{\rm rad}$ da potencia neta a través de una esfera grande ($\propto R^2\times1/R^2$ = constante).
+\end{itemize}
+
+\paragraph{Campo de una carga en movimiento uniforme.} Si $\dot{\vb}=0$ sólo queda el campo de velocidad. Llamando $\vect R_p$ al vector desde la \textbf{posición actual} (no retardada) de la carga hasta el observador, y $\theta$ al ángulo entre $\vect R_p$ y $\vect v$ (demostración en el Ejercicio~\ref{ej:uniforme}):
+\begin{equation}
+\boxed{\E=\frac{q\,\vect R_p}{R_p^3}\,\frac{1-\beta^2}{\big(1-\beta^2\sin^2\theta\big)^{3/2}}}
+\end{equation}
+\begin{itemize}
+  \item El campo apunta radialmente desde donde la carga \emph{está ahora}, aunque la información viaje a $c$: la carga se ha movido de manera ``predecible''.
+  \item Sobre el eje del movimiento ($\theta=0,\pi$): $E=\frac{q}{R_p^2}(1-\beta^2)=\frac{q}{\gamma^2R_p^2}$ (debilitado).
+  \item En el plano perpendicular ($\theta=\pi/2$): $E=\frac{q}{R_p^2}\frac{1}{\sqrt{1-\beta^2}}=\frac{\gamma q}{R_p^2}$ (reforzado).
+  \item Para $\gamma\gg1$ las líneas se concentran en un ``disco'' de semiancho angular $\sim1/\gamma$ perpendicular a $\vect v$. Un observador a distancia $b$ de la trayectoria ve un pulso de duración $\Delta t\sim b/(\gamma v)$. Este resultado se re-deriva con transformaciones de Lorentz en el Cap.~4 (\S4.6).
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig3_campo_velocidad.pdf}
+\caption{Magnitud del campo de una carga en movimiento uniforme (a $R_p$ fijo) en función del ángulo con la velocidad. Para $\beta\to1$ se concentra en el plano perpendicular.}
+\end{figure}
+
+\subsection{Radiación de sistemas no relativistas (\S3.3)}
+\paragraph{Fórmula de Larmor.} Para $\beta\ll1$, $\kappa\approx1$ y
+\begin{equation}
+\E_{\rm rad}=\left[\frac{q}{Rc^2}\,\nv\times(\nv\times\dot{\vect u})\right],\qquad |\E_{\rm rad}|=|\B_{\rm rad}|=\frac{q\dot u}{Rc^2}\sin\Theta,
+\end{equation}
+donde $\Theta$ es el ángulo entre $\dot{\vect u}$ y $\nv$. El campo está en el plano $(\nv,\dot{\vect u})$. Con $\dd P/\dd\Omega=\frac{c}{4\pi}E_{\rm rad}^2R^2$:
+\begin{equation}
+\boxed{\frac{\dd P}{\dd\Omega}=\frac{q^2\dot u^2}{4\pi c^3}\sin^2\Theta,\qquad P=\frac{2q^2\dot u^2}{3c^3}}\qquad\text{(Larmor)}
+\end{equation}
+Puntos clave: (1) $P\propto q^2\dot u^2$; (2) no se emite a lo largo de la aceleración, máximo a $90^\circ$; (3) la polarización (dirección de $\E_{\rm rad}$) es la proyección de $\dot{\vect u}$ sobre el plano del cielo.
+
+\paragraph{Aproximación dipolar.} Para un sistema de cargas de tamaño $L$ con tiempo característico $\tau$ (frecuencia $\nu\sim1/\tau$), los retardos internos $\sim L/c$ son despreciables si $L/c\ll\tau$, es decir
+\begin{equation}
+L\ll\lambda\quad\Longleftrightarrow\quad u\ll c\quad(\text{pues }u\sim L/\tau).
+\end{equation}
+Entonces todos los retardos se toman respecto de un origen común y, definiendo el momento dipolar $\vect d=\sum_iq_i\vect r_i$ (con $\ddot{\vect d}=\sum q_i\dot{\vect u}_i$):
+\begin{equation}
+\E_{\rm rad}=\frac{\nv\times(\nv\times\ddot{\vect d})}{c^2R},\qquad
+\boxed{\frac{\dd P}{\dd\Omega}=\frac{\ddot d^2}{4\pi c^3}\sin^2\Theta,\qquad P=\frac{2\ddot d^2}{3c^3}}
+\end{equation}
+\textbf{Espectro dipolar:} si $\vect d(t)$ tiene dirección fija y transformada $\hat d(\omega)$, entonces $\hat E(\omega)=-\frac{\omega^2}{c^2R}\hat d(\omega)\sin\Theta$ y, usando $\dd W/\dd A\,\dd\omega=c|\hat E|^2$:
+\begin{equation}
+\boxed{\frac{\dd W}{\dd\omega\,\dd\Omega}=\frac{\omega^4}{c^3}|\hat d(\omega)|^2\sin^2\Theta,\qquad \frac{\dd W}{\dd\omega}=\frac{8\pi\omega^4}{3c^3}|\hat d(\omega)|^2}
+\end{equation}
+\textbf{El espectro de la radiación está directamente ligado a las frecuencias de oscilación del momento dipolar.} Un sistema de partículas idénticas (misma $q/m$) tiene $\ddot{\vect d}\propto\sum m_i\dot{\vect u}_i=0$ (momento conservado): no hay radiación dipolar (p.\,ej. colisiones electrón–electrón).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig3_dipolo.pdf}
+\caption{Patrón de radiación dipolar: $\sin^2\Theta$, con eje de simetría a lo largo de $\ddot{\vect d}$.}
+\end{figure}
+
+\paragraph{Expansión multipolar general (complemento).} Si $L/\lambda$ no es despreciable, se expande el retardo en potencias de $L/\lambda$: el término siguiente da la radiación de \textbf{dipolo magnético} $\vect m=\frac{1}{2c}\sum q_i\vect r_i\times\vect u_i$ y de \textbf{cuadrupolo eléctrico}, ambos suprimidos por $(L/\lambda)^2\sim(u/c)^2$ respecto del dipolo eléctrico. Para el dipolo magnético
+\begin{equation}
+\frac{\dd P}{\dd\Omega}=\frac{\ddot m^2}{4\pi c^3}\sin^2\Theta,\qquad P=\frac{2\ddot m^2}{3c^3}
+\end{equation}
+(igual forma que el eléctrico con $\E\leftrightarrow\B$). Se usa en el modelo de pulsar (Prob.~3.1).
+
+\subsection{Dispersión de Thomson (\S3.4)}
+Una onda linealmente polarizada $\E=\hat{\vect\epsilon}E_0\sin\omega_0t$ incide sobre un electrón libre. Si el electrón es no relativista, la fuerza magnética es despreciable y $m\ddot{\vect r}=e\E$, de modo que $\ddot{\vect d}=e\ddot{\vect r}=\frac{e^2}{m}\E$. La potencia re-emitida (dipolar), promediada en el tiempo ($\avg{\sin^2}=\frac12$):
+\begin{equation}
+\avg{\frac{\dd P}{\dd\Omega}}=\frac{e^4E_0^2}{8\pi m^2c^3}\sin^2\Theta,\qquad \avg{P}=\frac{e^4E_0^2}{3m^2c^3}.
+\end{equation}
+Dividiendo por el flujo incidente $\avg S=\frac{c}{8\pi}E_0^2$ se obtiene la sección eficaz diferencial (\textbf{onda polarizada}):
+\begin{equation}
+\boxed{\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm pol}=r_0^2\sin^2\Theta,\qquad \sigma_T=\frac{8\pi}{3}r_0^2=6.65\times10^{-25}\ {\rm cm}^2,\qquad r_0=\frac{e^2}{mc^2}=2.82\times10^{-13}\ {\rm cm}}
+\end{equation}
+$\Theta$ es el ángulo entre la dirección de dispersión y el \emph{vector eléctrico incidente}; $r_0$ es el radio clásico del electrón.
+
+\paragraph{Radiación incidente no polarizada.} Se trata como la suma incoherente de dos ondas linealmente polarizadas, una con $\hat{\vect\epsilon}$ en el plano de dispersión ($\Theta=\pi/2-\theta$) y otra perpendicular ($\Theta=\pi/2$), donde $\theta$ es el \textbf{ángulo de dispersión} (entre $\vect k_{\rm inc}$ y $\nv$):
+\begin{equation}
+\boxed{\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm no\ pol}=\frac12\left[\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\!\Theta}+\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\!\pi/2}\right]=\frac12r_0^2\big(1+\cos^2\theta\big)}
+\end{equation}
+\begin{itemize}
+  \item La sección total sigue siendo $\sigma_T$ (lo es para cualquier polarización incidente).
+  \item Es \textbf{simétrica adelante–atrás} ($\theta\leftrightarrow\pi-\theta$) e \textbf{independiente de la frecuencia} (aproximación clásica, válida para $h\nu\ll mc^2$; a altas energías: Klein–Nishina, Cap.~7).
+  \item La luz dispersada queda \textbf{parcialmente polarizada}, perpendicular al plano de dispersión:
+  \begin{equation}
+  \boxed{\Pi=\frac{\dd\sigma_\perp-\dd\sigma_\parallel}{\dd\sigma_\perp+\dd\sigma_\parallel}=\frac{1-\cos^2\theta}{1+\cos^2\theta}}
+  \end{equation}
+  $\Pi=1$ a $\theta=90^\circ$ y $\Pi=0$ hacia adelante/atrás.
+  \item Opacidad por electrones en gas ionizado: $\kappa_{\rm es}=\sigma_Tn_e/\rho=0.20\,(1+X)$ cm$^2$\,g$^{-1}$ ($=0.40$ para H puro). Sólo electrones importan: para protones $\sigma\propto(m_e/m_p)^2$.
+  \item Límite de Eddington: igualando la fuerza de radiación sobre electrones con la gravedad sobre protones, $L_{\rm Edd}=\frac{4\pi GMm_pc}{\sigma_T}=1.26\times10^{38}(M/M_\odot)$ erg\,s$^{-1}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{fig3_thomson.pdf}
+\caption{Thomson con incidente no polarizado: sección eficaz diferencial (y sus dos componentes), grado de polarización de la luz dispersada y patrón polar.}
+\end{figure}
+
+\begin{nota}[Ángulos: no confundir]
+$\Theta$ (mayúscula) = ángulo entre $\nv$ y la \emph{aceleración} (o $\E_{\rm inc}$) $\Rightarrow\sin^2\Theta$. \quad $\theta$ = ángulo de \emph{dispersión} entre la dirección incidente y la saliente $\Rightarrow(1+\cos^2\theta)/2$.
+\end{nota}
+
+\subsection{Complementos (\S3.5--3.6, fuera de los contenidos pero útiles)}
+\textbf{Reacción de radiación:} una carga que radia pierde energía; la fuerza efectiva es $\vect F_{\rm rad}=\frac{2q^2}{3c^3}\ddot{\vect u}$, válida si el tiempo característico $\gg\tau=\frac{2e^2}{3mc^3}\approx6\times10^{-24}$ s. \textbf{Partícula ligada armónicamente:} su emisión libre da un perfil de Lorentz con ancho $\Gamma=\omega_0^2\tau$ y, forzada, una sección eficaz que reproduce Thomson ($\omega\gg\omega_0$) y Rayleigh $\sigma\propto\omega^4$ ($\omega\ll\omega_0$).
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Carga puntual (Liénard–Wiechert)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\phi=\left[\dfrac{q}{\kappa R}\right]$, \quad $\vect A=\left[\dfrac{q\vect u}{c\kappa R}\right]$ & $\kappa=1-\nv\cdot\vb$, \quad $t_{\rm ret}=t-R(t_{\rm ret})/c$\\
+$\E_{\rm vel}=q\left[\dfrac{(\nv-\vb)(1-\beta^2)}{\kappa^3R^2}\right]$ & $\E_{\rm rad}=\dfrac qc\left[\dfrac{\nv\times\{(\nv-\vb)\times\dot{\vb}\}}{\kappa^3R}\right]$\\
+$\B=[\nv\times\E]$ & $E_{\rm rad}/E_{\rm vel}\sim R\dot u/c^2$\\
+Uniforme: $\E=\dfrac{q\vect R_p}{R_p^3}\dfrac{1-\beta^2}{(1-\beta^2\sin^2\theta)^{3/2}}$ & $E_\parallel^{\rm eje}=q/(\gamma^2R_p^2)$, \ $E_\perp=\gamma q/R_p^2$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Larmor y dipolo}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$|E_{\rm rad}|=\dfrac{q\dot u\sin\Theta}{Rc^2}$ & $\dfrac{\dd P}{\dd\Omega}=\dfrac{c}{4\pi}E_{\rm rad}^2R^2$\\
+$\dfrac{\dd P}{\dd\Omega}=\dfrac{q^2\dot u^2}{4\pi c^3}\sin^2\Theta$ & $P=\dfrac{2q^2\dot u^2}{3c^3}$\\
+$\vect d=\sum q_i\vect r_i$, \ válida si $L\ll\lambda$ ($u\ll c$) & $P=\dfrac{2\ddot d^2}{3c^3}$, \ $\dfrac{\dd P}{\dd\Omega}=\dfrac{\ddot d^2\sin^2\Theta}{4\pi c^3}$\\
+$\dfrac{\dd W}{\dd\omega\dd\Omega}=\dfrac{\omega^4}{c^3}|\hat d(\omega)|^2\sin^2\Theta$ & $\dfrac{\dd W}{\dd\omega}=\dfrac{8\pi\omega^4}{3c^3}|\hat d(\omega)|^2$\\
+Armónico $\vect d=\vect d_0\cos\omega t$: $\avg P=\dfrac{\omega^4d_0^2}{3c^3}$ & Dipolo magnético: $P=\dfrac{2\ddot m^2}{3c^3}$, \ $B_{\rm polo}=\dfrac{2m}{R^3}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Thomson}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$r_0=e^2/(m_ec^2)=2.82\times10^{-13}$ cm & $\sigma_T=\frac{8\pi}{3}r_0^2=6.652\times10^{-25}$ cm$^2$\\
+Polarizada: $\dd\sigma/\dd\Omega=r_0^2\sin^2\Theta$ & No polarizada: $\dd\sigma/\dd\Omega=\frac12r_0^2(1+\cos^2\theta)$\\
+$\Pi(\theta)=\dfrac{1-\cos^2\theta}{1+\cos^2\theta}$ & $\kappa_{\rm es}=0.20(1+X)$ cm$^2$/g; \ $\tau_{\rm es}=n_e\sigma_T\ell$\\
+$L_{\rm Edd}=\dfrac{4\pi GMm_pc}{\sigma_T}=1.26\times10^{38}\dfrac{M}{M_\odot}$ erg/s & válida si $h\nu\ll m_ec^2=511$ keV
+\end{tabular}
+\end{formula}
+
+\begin{nota}[Constantes]
+$e=4.803\times10^{-10}$ esu, \ $m_e=9.109\times10^{-28}$ g, \ $m_p=1.673\times10^{-24}$ g, \ $c=2.998\times10^{10}$ cm/s, \ $G=6.674\times10^{-8}$ cgs, \ 1 pc $=3.086\times10^{18}$ cm, \ $M_\odot=1.989\times10^{33}$ g.
+\end{nota}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--7 son los problemas del final del Capítulo~3 del libro; los restantes son complementarios.
+
+\begin{ejercicio}{(R\&L 3.1) Pulsar como dipolo magnético rotante}
+Una estrella de neutrones de masa $M$, radio $R$, campo $B_0$ en el polo magnético, cuyo eje magnético forma un ángulo $\alpha$ con el de rotación, rota con velocidad angular $\omega$. (a) Encuentre la potencia radiada $P(\omega,R,B_0,\alpha)$. (b) Suponiendo que la energía rotacional alimenta la radiación, encuentre la escala de frenado $\tau$. (c) Evalúe para $M=1M_\odot$, $R=10^6$ cm, $B_0=10^{12}$ G, $\alpha=90^\circ$ y $\omega=10^4,10^3,10^2$ s$^{-1}$.
+\begin{solucion}
+\textbf{(a)} Un dipolo de momento $m$ produce en el polo $B_0=2m/R^3$, luego $m=\frac12B_0R^3$. La componente de $\vect m$ paralela al eje de rotación es constante (no radia); la perpendicular, $m\sin\alpha$, gira con $\omega$: $|\ddot{\vect m}|=\omega^2m\sin\alpha$. Con la fórmula del dipolo magnético:
+\[
+P=\frac{2|\ddot{\vect m}|^2}{3c^3}=\frac{2\omega^4m^2\sin^2\alpha}{3c^3}=\boxed{\frac{B_0^2R^6\omega^4\sin^2\alpha}{6c^3}}
+\]
+\textbf{(b)} $E_{\rm rot}=\frac12I\omega^2$ con $I=\frac25MR^2$ (esfera uniforme). Escala temporal:
+\[
+\tau=\frac{E_{\rm rot}}{P}=\frac{\frac15MR^2\omega^2\cdot6c^3}{B_0^2R^6\omega^4\sin^2\alpha}=\boxed{\frac{6Mc^3}{5B_0^2R^4\omega^2\sin^2\alpha}}
+\]
+(Como $P\propto\omega^4$, $\dot\omega\propto-\omega^3$; el tiempo para frenar desde $\omega$ es $\tau/2$. Lo importante es el orden de magnitud.)
+\textbf{(c)} Con $M=2\times10^{33}$ g:
+\begin{center}
+\begin{tabular}{ccc}\toprule
+$\omega$ [s$^{-1}$] & $P$ [erg/s] & $\tau$\\\midrule
+$10^4$ & $6.2\times10^{43}$ & $6.5\times10^{8}$ s $\approx20$ años\\
+$10^3$ & $6.2\times10^{39}$ & $6.5\times10^{10}$ s $\approx2\times10^{3}$ años\\
+$10^2$ & $6.2\times10^{35}$ & $6.5\times10^{12}$ s $\approx2\times10^{5}$ años\\\bottomrule
+\end{tabular}
+\end{center}
+Comparación: el pulsar del Cangrejo ($\omega\approx190$ s$^{-1}$) emite $\sim5\times10^{38}$ erg/s y tiene $\sim10^3$ años: el orden de magnitud es razonable (su campo real es algo mayor). La radiación es a la frecuencia $\omega$ (ondas de radio de muy baja frecuencia, que no se propagan en el medio interestelar: su energía va al viento y a la nebulosa).
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig3_pulsar.pdf}
+\caption{Ejercicio 1: potencia y tiempo de frenado del modelo de dipolo magnético; líneas punteadas: valores pedidos.}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 3.2) Carga en órbita circular; radiación ciclotrón}
+Una partícula de masa $m$ y carga $e$ se mueve con rapidez no relativista constante $u$ en un círculo de radio $a$. (a) Potencia por ángulo sólido a un ángulo $\theta$ del eje. (b) Polarización en función de $\theta$. (c) Espectro. (d) Para movimiento en un campo $B$, muestre que $\omega_B=eB/mc$ y $P=\frac{2e^4B^2u^2}{3m^2c^5}$. (e) Secciones eficaces de Thomson para radiación circularmente polarizada y no polarizada.
+\begin{solucion}
+\textbf{(a)} $\vect d=ea(\cos\omega_0t,\sin\omega_0t,0)$ con $\omega_0=u/a$: suma de dos dipolos lineales perpendiculares de amplitud $ea$, desfasados $90^\circ$. $\ddot{\vect d}=-\omega_0^2\vect d$, con $|\ddot{\vect d}|=ea\omega_0^2=eu^2/a$. Para $\nv=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$:
+$|\nv\times\ddot{\vect d}|^2=|\ddot{\vect d}|^2-(\nv\cdot\ddot{\vect d})^2=e^2a^2\omega_0^4[1-\sin^2\theta\cos^2(\omega_0t-\phi)]$. Promediando ($\avg{\cos^2}=\frac12$):
+\[
+\frac{\dd P}{\dd\Omega}=\frac{\avg{|\nv\times\ddot{\vect d}|^2}}{4\pi c^3}=\frac{e^2a^2\omega_0^4}{4\pi c^3}\Big(1-\frac{\sin^2\theta}{2}\Big)=\boxed{\frac{e^2a^2\omega_0^4}{8\pi c^3}(1+\cos^2\theta)}
+\]
+Integrando, $\int(1+\cos^2\theta)\dd\Omega=4\pi+\frac{4\pi}{3}=\frac{16\pi}{3}$: $P=\frac{2e^2a^2\omega_0^4}{3c^3}=\frac{2e^2(u^2/a)^2}{3c^3}$, que es Larmor con aceleración centrípeta $u^2/a$ \checkmark.
+
+\textbf{(b)} Proyectando $\ddot{\vect d}$ sobre el plano del cielo: a lo largo del eje ($\theta=0$) se ve un círculo $\Rightarrow$ polarización \textbf{circular}; en el plano de la órbita ($\theta=90^\circ$) se ve un segmento $\Rightarrow$ \textbf{lineal} (paralela al plano orbital); en general, \textbf{elíptica} con cociente de ejes $\cos\theta$ (Fig.~\ref{fig:circ}). Sentido de giro: el de la carga vista desde el observador.
+
+\textbf{(c)} $\vect d(t)$ es periódico con frecuencia única $\omega_0$: el espectro es una línea en $\omega=\omega_0$ (sin armónicos en la aproximación dipolar; los armónicos $2\omega_0,\dots$ aparecen a órdenes superiores en $u/c$, Prob.~3.7).
+
+\textbf{(d)} Fuerza de Lorentz como centrípeta: $\frac{e}{c}uB=\frac{mu^2}{a}\Rightarrow\omega_B=\frac ua=\frac{eB}{mc}$ (independiente de $u$). Aceleración $\dot u=\omega_Bu=\frac{eBu}{mc}$, y Larmor:
+$P=\frac{2e^2}{3c^3}\frac{e^2B^2u^2}{m^2c^2}=\boxed{\frac{2e^4B^2u^2}{3m^2c^5}}$, toda a la frecuencia $\omega_B$: \emph{radiación ciclotrón} (giro-radiación). ($u\to u_\perp$ si hay movimiento a lo largo de $\B$.)
+
+\textbf{(e)} Onda circular de amplitud $E$ (módulo constante): el electrón gira en círculo con $|\ddot{\vect d}|=e^2E/m$; por (a) con $ea\omega_0^2\to e^2E/m$: $\frac{\dd P}{\dd\Omega}=\frac{e^4E^2}{8\pi m^2c^3}(1+\cos^2\theta)$. Flujo incidente $S=\frac{c}{4\pi}E^2$:
+\[
+\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm circ}=\frac{r_0^2}{2}(1+\cos^2\theta),\qquad \sigma=\frac{r_0^2}{2}\cdot\frac{16\pi}{3}=\sigma_T .
+\]
+La luz no polarizada es superposición incoherente, a partes iguales, de circular derecha e izquierda, ambas con la misma sección eficaz: $\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm no\,pol}=\frac{r_0^2}{2}(1+\cos^2\theta)$, $\sigma=\sigma_T$, coincidiendo con el resultado de \S3.4.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig3_circular.pdf}
+\caption{Ejercicio 2: patrón $(1+\cos^2\theta)$ de una carga en órbita circular y la polarización vista a distintos ángulos.}\label{fig:circ}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 3.3) Dos antenas dipolares}
+Dos dipolos $d_1$ y $d_2$, verticales, separados horizontalmente una distancia $L$, oscilan en fase a frecuencia $\omega$. Considere radiación en el plano vertical que los contiene, a ángulo $\theta$ de la vertical. (a) Muestre que $\frac{\dd P}{\dd\Omega}=\frac{\omega^4\sin^2\theta}{8\pi c^3}(d_1^2+2d_1d_2\cos\delta+d_2^2)$, con $\delta=\frac{\omega L\sin\theta}{c}$. (b) Muestre que para $L\ll\lambda$ equivale a un único dipolo $d_1+d_2$.
+\begin{solucion}
+\textbf{(a)} Cada dipolo produce un campo de radiación $\propto\omega^2d_i\sin\theta/(c^2r)$, con la misma dirección de polarización (ambos verticales). En la dirección $\nv$, el camino desde el dipolo 2 es más corto en $L\sin\theta$ (proyección de la separación horizontal sobre $\nv$), lo que equivale a una diferencia de fase $\delta=kL\sin\theta=\omega L\sin\theta/c$. El campo total: $E\propto\frac{\omega^2\sin\theta}{c^2r}(d_1+d_2e^{i\delta})e^{-i\omega t}$. Con $\avg{\dd P/\dd\Omega}=\frac{c}{8\pi}r^2|E|^2$:
+\[
+\frac{\dd P}{\dd\Omega}=\frac{\omega^4\sin^2\theta}{8\pi c^3}|d_1+d_2e^{i\delta}|^2=\frac{\omega^4\sin^2\theta}{8\pi c^3}\big(d_1^2+2d_1d_2\cos\delta+d_2^2\big).
+\]
+\textbf{(b)} Si $L\ll\lambda$, $\delta=2\pi(L/\lambda)\sin\theta\ll1$, $\cos\delta\to1$ y $(d_1^2+2d_1d_2+d_2^2)=(d_1+d_2)^2$: un único dipolo de amplitud $d_1+d_2$, que es exactamente la aproximación dipolar ($\vect d=\sum\vect d_i$). Para $L\gtrsim\lambda$ aparecen lóbulos de interferencia (Fig.~\ref{fig:2dip}): es el principio de los interferómetros/arreglos de antenas.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig3_dos_dipolos.pdf}
+\caption{Ejercicio 3 con $d_1=d_2$: para $L\ll\lambda$ se recupera un dipolo; para $L\sim\lambda$ aparecen lóbulos.}\label{fig:2dip}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 3.4) Polarización de una nube ionizada}
+Una nube ópticamente delgada de plasma, de radio 1 pc, rodea a una fuente luminosa no polarizada; sólo hay dispersión por electrones. (a) Si la nube no está resuelta, ¿qué polarización neta se observa? (b) Si está resuelta, ¿cuál es la dirección de polarización según la posición en el cielo (dispersión simple)? (c) Si se ve claramente la fuente central, ¿qué cota superior hay para $n_e$?
+\begin{solucion}
+\textbf{(a)} Cada elemento de la nube dispersa luz polarizada perpendicularmente al plano de dispersión (que contiene a la fuente, al elemento y al observador). Por simetría esférica, las contribuciones de elementos a distintos ángulos de posición en el cielo tienen orientaciones que recorren todos los ángulos uniformemente: los $Q$ y $U$ se cancelan al sumar (Stokes son aditivos). \textbf{Polarización neta nula.}
+
+\textbf{(b)} En cada punto del cielo, el plano de dispersión contiene la línea de visión y el radio proyectado desde la fuente central. $\E$ dispersado es perpendicular a ese plano: \textbf{polarización tangencial} (perpendicular al radio vector proyectado, formando anillos concéntricos alrededor de la fuente). El grado es máximo, $\Pi\to1$, para material a $\theta=90^\circ$ (en el plano del cielo que contiene la fuente) y, en general, $\Pi=\frac{1-\cos^2\theta}{1+\cos^2\theta}$.
+
+\textbf{(c)} Ver la fuente claramente exige $\tau_{\rm es}=n_e\sigma_TR\lesssim1$:
+\[
+n_e\lesssim\frac{1}{\sigma_TR}=\frac{1}{6.65\times10^{-25}\times3.09\times10^{18}}\approx5\times10^{5}\ {\rm cm}^{-3}.
+\]
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 3.5) Dispersión por una esfera pequeña}
+Una onda plana polarizada incide sobre una esfera de radio $a\ll\lambda$ de un material con polarizabilidad $\alpha$; el campo interno es uniforme, $E'=E/(1+4\pi\alpha/3)$, y la polarización por unidad de volumen es $P=\alpha E'$. Muestre que la sección eficaz es $\sigma=\frac{8\pi}{3}k^4a^6\left(\frac{1}{1+3/(4\pi\alpha)}\right)^2$.
+\begin{solucion}
+Momento dipolar total: $d=\frac{4\pi a^3}{3}\alpha E'=\frac{4\pi a^3}{3}\frac{\alpha E}{1+4\pi\alpha/3}=a^3E\,\frac{1}{1+3/(4\pi\alpha)}$. Oscila a $\omega$ con amplitud $d_0$: $\avg P=\frac{\omega^4d_0^2}{3c^3}$. Con $\avg S=\frac{c}{8\pi}E^2$:
+\[
+\sigma=\frac{\omega^4d_0^2/3c^3}{cE^2/8\pi}=\frac{8\pi}{3}\frac{\omega^4}{c^4}\frac{d_0^2}{E^2}=\boxed{\frac{8\pi}{3}k^4a^6\frac{1}{(1+3/4\pi\alpha)^2}}
+\]
+Es la \textbf{dispersión de Rayleigh}: $\sigma\propto\lambda^{-4}$ (cielo azul, enrojecimiento por polvo para granos pequeños). Para un conductor ($\alpha\to\infty$), $\sigma\to\frac{8\pi}{3}k^4a^6$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 3.6) Pulsos aleatorios vs coherentes}
+Un medio con muchas partículas: cada una emite un pulso $E_0(t)$, con tiempos de llegada aleatorios $t_i$; $E(t)=\sum_{i=1}^NE_0(t-t_i)$. (a) Muestre que $\hat E(\omega)=\hat E_0(\omega)\sum_ie^{i\omega t_i}$. (b) Argumente que $\avg{|\sum_ie^{i\omega t_i}|^2}=N$. (c) Concluya que el espectro medido es $N$ veces el de un pulso. (d) Si las partículas están en una región $\ll\lambda$ y emiten simultáneamente, el espectro es $N^2$ veces el individual.
+\begin{solucion}
+\textbf{(a)} $\hat E(\omega)=\frac1{2\pi}\sum_i\int E_0(t-t_i)e^{i\omega t}\dd t$; con $t'=t-t_i$: $=\sum_ie^{i\omega t_i}\hat E_0(\omega)$.
+\textbf{(b)} $|\sum_ie^{i\omega t_i}|^2=\sum_i\sum_je^{i\omega(t_i-t_j)}=N+\sum_{i\ne j}e^{i\omega(t_i-t_j)}$. Las fases $\omega(t_i-t_j)$ son aleatorias y uniformes en $[0,2\pi)$: los términos cruzados promedian a cero. Queda $N$.
+\textbf{(c)} $\dd W/\dd A\,\dd\omega=c|\hat E|^2=N\,c|\hat E_0|^2$: emisión \textbf{incoherente}, las intensidades se suman (aunque los pulsos se superpongan).
+\textbf{(d)} Si todas emiten a la vez y en una región $\ll\lambda$, todas las fases son iguales: $|\sum e^{i\omega t_i}|^2=N^2$. Emisión \textbf{coherente} (como en los pulsares o máseres): intensidad $\propto N^2$. Este argumento justifica sumar emisividades en el transporte radiativo.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 3.7) Multipolos y armónicos}
+Una carga $e$ gira en un círculo de radio $r_0$ con frecuencia $\omega_0$. Muestre que la transformada de Fourier del potencial vector es no nula sólo en $\omega=\omega_0$ en la aproximación dipolar, en $2\omega_0$ en la cuadrupolar, etc.
+\begin{solucion}
+$\vect A(\vect r,t)=\frac{1}{cr}\int\vect j(\vect r',t-r/c+\nv\cdot\vect r'/c)\dd^3r'$. Expandiendo el retardo, el término de orden $\ell$ contiene $(\nv\cdot\vect r'/c)^\ell\,\partial_t^\ell\vect j$, es decir, el producto de $\vect u(t)\propto e^{\pm i\omega_0t}$ con $\ell$ factores de $\vect r_0(t)\propto e^{\pm i\omega_0t}$. Orden $\ell=0$ (dipolo): $\vect u\propto e^{\pm i\omega_0t}$, frecuencia $\omega_0$. Orden $\ell=1$ (cuadrupolo eléctrico + dipolo magnético): producto de dos factores, $e^{\pm2i\omega_0t}$ y $e^{0}$; el término constante no radia, queda $2\omega_0$. En general el orden $\ell$ aporta el armónico $(\ell+1)\omega_0$, con amplitud relativa $\sim(r_0\omega_0/c)^\ell=\beta^\ell$. Para $\beta\to1$ los armónicos se vuelven importantes $\Rightarrow$ espectro sincrotrón (Cap.~6).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{El campo de una carga uniforme apunta desde su posición actual}\label{ej:uniforme}
+A partir del campo de velocidad de Liénard–Wiechert, demuestre que para $\vb$ constante $\E=\frac{q\vect R_p(1-\beta^2)}{R_p^3(1-\beta^2\sin^2\theta)^{3/2}}$, donde $\vect R_p$ va de la posición actual al observador y $\theta=\angle(\vect R_p,\vb)$.
+\begin{solucion}
+Sea $\vect r_{\rm ret}$ la posición retardada. En el tiempo $R/c$ que tarda la señal, la carga avanza $\vb R$, así que su posición actual es $\vect r_{\rm ret}+\vb R$ y
+\[
+\vect R_p=\vect r-(\vect r_{\rm ret}+\vb R)=R(\nv-\vb).
+\]
+Sustituyendo $\nv-\vb=\vect R_p/R$ en el campo de velocidad: $\E=q(1-\beta^2)\frac{\vect R_p/R}{\kappa^3R^2}=q(1-\beta^2)\frac{\vect R_p}{(\kappa R)^3}$, y $\E\parallel\vect R_p$ \checkmark. Falta $\kappa R$ en términos de $R_p$:
+$R_p^2=R^2(1-2\nv\cdot\vb+\beta^2)$ y $|\vect R_p\times\vb|^2=R^2|\nv\times\vb|^2=R^2[\beta^2-(\nv\cdot\vb)^2]$. Restando:
+\[
+R_p^2-|\vect R_p\times\vb|^2=R^2(1-\nv\cdot\vb)^2=(\kappa R)^2,
+\]
+y como $|\vect R_p\times\vb|^2=R_p^2\beta^2\sin^2\theta$: $\kappa R=R_p\sqrt{1-\beta^2\sin^2\theta}$. Sustituyendo, se obtiene la expresión pedida.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Luminosidad de Eddington}
+Una estrella de masa $M$ y luminosidad $L$ está rodeada de hidrógeno ionizado. Encuentre la luminosidad máxima para la cual la gravedad supera a la presión de radiación.
+\begin{solucion}
+Un electrón a distancia $r$ intercepta potencia $\sigma_T\frac{L}{4\pi r^2}$ y recibe la fuerza $F_{\rm rad}=\frac{\sigma_TL}{4\pi r^2c}$ (momento $=$ energía$/c$). El acoplamiento electrostático arrastra a los protones, sobre los cuales actúa la gravedad $\frac{GMm_p}{r^2}$ (la de los electrones es despreciable; la dispersión de protones $\propto(m_e/m_p)^2$ también). Igualando, $r^2$ se cancela:
+\[
+L_{\rm Edd}=\frac{4\pi GMm_pc}{\sigma_T}=\frac{4\pi(6.67\times10^{-8})(1.99\times10^{33})(1.67\times10^{-24})(3\times10^{10})}{6.65\times10^{-25}}\frac{M}{M_\odot}
+\]
+\[
+\Rightarrow\quad L_{\rm Edd}\approx1.3\times10^{38}\,\frac{M}{M_\odot}\ {\rm erg\,s^{-1}}.
+\]
+Fundamental para acreción (cuásares, binarias de rayos X) y estrellas masivas.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Colapso del átomo clásico}
+Un electrón en órbita circular de radio $a_0=0.529$ Å alrededor de un protón radia según Larmor. Estime el tiempo que tardaría en caer al núcleo (justificación histórica de la mecánica cuántica).
+\begin{solucion}
+Energía $E=-\frac{e^2}{2r}$, aceleración $\dot u=\frac{e^2}{mr^2}$. Larmor: $\frac{\dd E}{\dd t}=-\frac{2e^2}{3c^3}\frac{e^4}{m^2r^4}$. Como $\frac{\dd E}{\dd t}=\frac{e^2}{2r^2}\dot r$:
+\[
+\dot r=-\frac{4e^4}{3m^2c^3r^2}\ \Rightarrow\ t_{\rm col}=\int_0^{a_0}\frac{3m^2c^3r^2}{4e^4}\dd r=\frac{m^2c^3a_0^3}{4e^4}\approx1.6\times10^{-11}\ {\rm s}.
+\]
+Como $v/c\approx1/137$, la aproximación no relativista es buena durante casi todo el colapso. El átomo clásico sería inestable.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Usar Larmor con velocidad en vez de aceleración: \emph{una carga con velocidad constante no radia}.
+\item Olvidar el $\frac12$ del promedio temporal: $\avg{P}=\frac{\omega^4d_0^2}{3c^3}$, no $\frac{2\omega^4d_0^2}{3c^3}$.
+\item Confundir $\Theta$ (respecto de $\E_{\rm inc}$) con $\theta$ (ángulo de dispersión) en Thomson.
+\item Aplicar Thomson a protones: $\sigma\propto1/m^2$, despreciable.
+\item Olvidar que la dirección de polarización de la radiación dipolar es la proyección de $\ddot{\vect d}$ en el plano del cielo.
+\end{itemize}
+\end{nota}
+
+\end{document}

@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~2 --- Teoría básica de campos de radiación}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 2}{Teoría básica de los campos de radiación}{leyes de conservación, ondas electromagnéticas, polarización, potenciales electromagnéticos (R\&L \S2.1--2.5).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+El Capítulo~1 describía la radiación de forma \emph{fenomenológica} (intensidad específica, coeficientes de emisión y absorción). El Capítulo~2 baja un nivel y la describe como lo que es: \textbf{un campo electromagnético clásico que obedece las ecuaciones de Maxwell}. El recorrido es:
+\begin{enumerate}
+  \item \textbf{Maxwell $\Rightarrow$ leyes de conservación.} De las ecuaciones de Maxwell se deducen la conservación de la carga, de la energía (teorema de Poynting) y del momento (tensor de esfuerzos de Maxwell). El campo \emph{transporta} energía con flujo $\vect S=\frac{c}{4\pi}\E\times\B$ y momento con densidad $\vect S/c^2$.
+  \item \textbf{Maxwell en el vacío $\Rightarrow$ ondas.} Sin fuentes, $\E$ y $\B$ cumplen la ecuación de onda con velocidad $c$. Las ondas planas son transversales, $\E\perp\B\perp\vect k$, con $|\E|=|\B|$, y llevan $\avg{S}=\frac{c}{8\pi}|\E_0|^2$.
+  \item \textbf{Espectro.} Un pulso $E(t)$ se descompone en frecuencias con la transformada de Fourier; la energía por área y frecuencia es $\dd W/\dd A\,\dd\omega=c|\hat E(\omega)|^2$. Duración $T$ y ancho espectral cumplen $\Delta\omega\,T\gtrsim1$.
+  \item \textbf{Polarización.} La onda monocromática más general es \emph{elíptica}; se describe completamente con los 4 parámetros de Stokes $(I,Q,U,V)$, que son medibles, aditivos para ondas incoherentes, y permiten describir luz parcialmente polarizada: $I^2\ge Q^2+U^2+V^2$.
+  \item \textbf{Potenciales.} Escribiendo $\B=\nabla\times\vect A$ y $\E=-\nabla\phi-\frac1c\partial_t\vect A$, Maxwell se reduce (gauge de Lorenz) a ecuaciones de onda con fuentes, cuya solución son los \textbf{potenciales retardados}: lo que se observa en $(\vect r,t)$ fue emitido en $t-|\vect r-\vect r'|/c$. Este es el punto de partida del Capítulo~3 (radiación de cargas).
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Tres ideas para recordar en el examen:} (i) la radiación es energía y momento que viajan con el campo, $p_{\rm rad}=u$ para incidencia normal absorbida; (ii) la polarización se mide con Stokes, $\Pi=\sqrt{Q^2+U^2+V^2}/I$; (iii) los potenciales se evalúan en el \emph{tiempo retardado}.
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.72\textwidth]{fig2_onda_plana.pdf}
+\caption{Onda plana linealmente polarizada en el vacío: $\E$ y $\B$ oscilan en fase, perpendiculares entre sí y a $\vect k$, con igual amplitud (en cgs).}
+\end{figure}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Ecuaciones de Maxwell (\S2.1)}
+En un medio con constante dieléctrica $\epsilon$ y permeabilidad $\mu$ ($\vect D=\epsilon\E$, $\B=\mu\vect H$), con densidad de carga libre $\rho$ y corriente $\vect j$:
+\begin{align}
+\nabla\cdot\vect D&=4\pi\rho, & \nabla\times\E&=-\frac1c\pd{\B}{t},\\
+\nabla\cdot\B&=0, & \nabla\times\vect H&=\frac{4\pi}{c}\vect j+\frac1c\pd{\vect D}{t}.
+\end{align}
+La fuerza sobre una carga es la de Lorentz: $\vect F=q\left(\E+\frac{\vect v}{c}\times\B\right)$. En el vacío $\epsilon=\mu=1$.
+
+El término $\frac1c\partial_t\vect D$ es la \textbf{corriente de desplazamiento} de Maxwell: sin él la conservación de la carga obligaría a $\nabla\cdot\vect j=0$ y no existirían ondas (Prob.~2.4, Ejercicio~\ref{ej:desplaz}).
+
+\subsection{Leyes de conservación (\S2.1)}
+\paragraph{Carga.} Tomando la divergencia de la ley de Ampère–Maxwell y usando la de Gauss:
+\begin{equation}
+\pd{\rho}{t}+\nabla\cdot\vect j=0 .
+\end{equation}
+
+\paragraph{Energía: teorema de Poynting.} Multiplicando $\nabla\times\vect H$ por $\E$ y $\nabla\times\E$ por $\vect H$, restando y usando $\nabla\cdot(\E\times\vect H)=\vect H\cdot\nabla\times\E-\E\cdot\nabla\times\vect H$:
+\begin{equation}
+\vect j\cdot\E+\frac{1}{8\pi}\pd{}{t}\big(\E\cdot\vect D+\B\cdot\vect H\big)=-\nabla\cdot\vect S,\qquad
+\boxed{\vect S=\frac{c}{4\pi}\,\E\times\vect H}
+\end{equation}
+Interpretación (forma integral): la energía mecánica entregada a las cargas, $\int\vect j\cdot\E\,\dd V$, más el aumento de la energía del campo, $U_{\rm campo}=\int u\,\dd V$ con $u=\frac{1}{8\pi}(\E\cdot\vect D+\B\cdot\vect H)$, es igual al flujo de energía que entra por la superficie: $\frac{\dd}{\dd t}(U_{\rm mec}+U_{\rm campo})=-\oint\vect S\cdot\dd\vect A$. $\vect S$ (vector de Poynting) es el flujo de energía [erg\,s$^{-1}$\,cm$^{-2}$].
+
+\paragraph{Momento.} En el vacío, la fuerza total sobre las cargas en un volumen satisface
+\begin{equation}
+\frac{\dd\vect P_{\rm mec}}{\dd t}+\frac{\dd}{\dd t}\int\frac{\vect S}{c^2}\,\dd V=-\oint\vect T\cdot\dd\vect A,\qquad
+T_{ij}=\frac{1}{4\pi}\Big[-E_iE_j-B_iB_j+\tfrac12\delta_{ij}(E^2+B^2)\Big].
+\end{equation}
+El campo tiene \textbf{densidad de momento} $\vect g=\vect S/c^2$ y el tensor de Maxwell $T_{ij}$ es el flujo de momento (presión). Consecuencias:
+\begin{itemize}
+  \item Para radiación que viaja en una dirección, $|\vect g|=u/c$: momento $=$ energía$/c$, igual que para fotones ($p=E/c$).
+  \item Presión de radiación sobre una superficie que absorbe la radiación incidente normal: $p=u=F/c$; si la refleja: $p=2u$; para radiación isótropa: $p=u/3$ (Cap.~1).
+\end{itemize}
+
+\subsection{Ondas electromagnéticas planas (\S2.2)}
+En el vacío sin fuentes, tomando el rotor de $\nabla\times\E$:
+\begin{equation}
+\nabla^2\E-\frac{1}{c^2}\pd{^2\E}{t^2}=0,\qquad \nabla^2\B-\frac{1}{c^2}\pd{^2\B}{t^2}=0 .
+\end{equation}
+Ensayando $\E=\hat{\vect a}_1E_0\,e^{i(\vect k\cdot\vect r-\omega t)}$, $\B=\hat{\vect a}_2B_0\,e^{i(\vect k\cdot\vect r-\omega t)}$ (campo físico = parte real), Maxwell da
+\begin{equation}
+\vect k\cdot\hat{\vect a}_1=0,\quad \vect k\cdot\hat{\vect a}_2=0,\quad \hat{\vect a}_2=\hat{\vect k}\times\hat{\vect a}_1,\quad E_0=B_0,\quad \boxed{\omega=ck}.
+\end{equation}
+Es decir: ondas \textbf{transversales}, $(\hat{\vect a}_1,\hat{\vect a}_2,\hat{\vect k})$ forman un triedro derecho, $|\E|=|\B|$ y relación de dispersión $\omega=ck$ (velocidad de fase $c$).
+
+\paragraph{Promedios temporales.} Para cantidades armónicas $A=\mathrm{Re}(\mathcal A e^{-i\omega t})$, $B=\mathrm{Re}(\mathcal B e^{-i\omega t})$ se cumple $\avg{AB}=\frac12\mathrm{Re}(\mathcal A\mathcal B^*)$ (Prob.~2.1). Por lo tanto
+\begin{equation}
+\avg{\vect S}=\frac{c}{8\pi}\,|E_0|^2\,\hat{\vect k},\qquad \avg{u}=\frac{|E_0|^2}{8\pi},\qquad \avg{S}=c\avg{u}.
+\end{equation}
+La energía viaja a velocidad $c$, y la intensidad (flujo) es proporcional a $|E_0|^2$.
+
+\paragraph{Medios conductores.} Con $\vect j=\sigma\E$ el número de onda resulta complejo, $k=\frac{\omega}{c}m$ con $m^2=\mu\left(\epsilon+\frac{4\pi i\sigma}{\omega}\right)$, y la onda se atenúa con coeficiente de absorción $\alpha_\nu=\frac{2\omega}{c}\,\mathrm{Im}\,m$ (Prob.~2.2, Fig.~\ref{fig:cond}).
+
+\subsection{El espectro de la radiación (\S2.3)}
+Para un pulso de duración finita, en un punto fijo, definimos
+\begin{equation}
+\hat E(\omega)=\frac{1}{2\pi}\int_{-\infty}^{\infty}E(t)\,e^{i\omega t}\,\dd t,\qquad E(t)=\int_{-\infty}^{\infty}\hat E(\omega)\,e^{-i\omega t}\,\dd\omega .
+\end{equation}
+Como $E(t)$ es real, $\hat E(-\omega)=\hat E^*(\omega)$, y basta con $\omega>0$. Por el teorema de Parseval, $\int E^2\dd t=2\pi\int|\hat E|^2\dd\omega=4\pi\int_0^\infty|\hat E|^2\dd\omega$, y como $\dd W/\dd t\,\dd A=\frac{c}{4\pi}E^2$:
+\begin{equation}
+\boxed{\frac{\dd W}{\dd A\,\dd\omega}=c\,|\hat E(\omega)|^2}\qquad(\omega>0).
+\end{equation}
+Reglas generales: (i) una duración $T$ implica estructura espectral de ancho $\Delta\omega\sim1/T$ (relación de incertidumbre); (ii) si dentro del pulso hay oscilación a $\omega_0$, el espectro se concentra en $\omega\approx\omega_0$. Ejemplo canónico: oscilador amortiguado $\Rightarrow$ perfil de Lorentz (Fig.~\ref{fig:lorentz}, Ejercicio~\ref{ej:lorentz}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\textwidth]{fig2_espectro_pulso.pdf}
+\caption{Un pulso que decae en un tiempo $\tau$ tiene un espectro de ancho $\Delta\omega\sim1/\tau$ centrado en la frecuencia de oscilación.}\label{fig:lorentz}
+\end{figure}
+
+\subsection{Polarización y parámetros de Stokes (\S2.4)}
+\paragraph{Ondas monocromáticas.} Superponiendo dos oscilaciones perpendiculares (onda hacia el observador, eje $z$ saliendo de la página):
+\begin{equation}
+\E=(\hat{\vect x}\,E_1+\hat{\vect y}\,E_2)\,e^{-i\omega t},\qquad E_1=\mathcal E_1e^{i\phi_1},\ E_2=\mathcal E_2e^{i\phi_2},
+\end{equation}
+\begin{equation}
+E_x=\mathcal E_1\cos(\omega t-\phi_1),\qquad E_y=\mathcal E_2\cos(\omega t-\phi_2).
+\end{equation}
+La punta de $\E$ describe una \textbf{elipse}. Respecto de sus ejes principales $(x',y')$, girados un ángulo $\chi$:
+\begin{equation}
+E_x'=\mathcal E_0\cos\beta\cos\omega t,\qquad E_y'=-\mathcal E_0\sin\beta\sin\omega t,\qquad -\tfrac{\pi}{2}\le\beta\le\tfrac{\pi}{2}.
+\end{equation}
+Los semiejes son $\mathcal E_0|\cos\beta|$ y $\mathcal E_0|\sin\beta|$. Para $0<\beta<\pi/2$ la elipse se recorre en sentido \textbf{horario} visto por el observador: polarización \textbf{derecha} (helicidad negativa); para $\beta<0$, antihoraria: \textbf{izquierda}. Casos límite: $\beta=\pm\pi/4$ circular; $\beta=0,\pm\pi/2$ lineal.
+
+\paragraph{Parámetros de Stokes (onda monocromática).}
+\begin{align}
+I&=\mathcal E_1^2+\mathcal E_2^2=\mathcal E_0^2,\\
+Q&=\mathcal E_1^2-\mathcal E_2^2=\mathcal E_0^2\cos2\beta\cos2\chi,\\
+U&=2\mathcal E_1\mathcal E_2\cos(\phi_1-\phi_2)=\mathcal E_0^2\cos2\beta\sin2\chi,\\
+V&=2\mathcal E_1\mathcal E_2\sin(\phi_1-\phi_2)=\mathcal E_0^2\sin2\beta .
+\end{align}
+Inversión: $\mathcal E_0=\sqrt I$, $\sin2\beta=V/I$, $\tan2\chi=U/Q$. Y para onda monocromática (100\% polarizada) $I^2=Q^2+U^2+V^2$.
+Significado: $I$ = intensidad; $V$ = circularidad ($V>0$ derecha, $V<0$ izquierda, $V=0$ lineal); $Q,U$ = orientación ($Q=U=0$ circular). Geométricamente $(Q,U,V)/I$ es un punto de la \emph{esfera de Poincaré} de radio 1, con longitud $2\chi$ y latitud $2\beta$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{fig2_polarizacion.pdf}\\[2pt]
+\includegraphics[width=0.38\textwidth]{fig2_poincare.pdf}
+\caption{Arriba: elipses de polarización y sus parámetros de Stokes normalizados. Abajo: representación en la esfera de Poincaré; polos = circular, ecuador = lineal.}
+\end{figure}
+
+\paragraph{Ondas cuasi-monocromáticas.} Si las amplitudes y fases varían lentamente (tiempo de coherencia $\Delta t\gg1/\omega$, ancho de banda $\Delta\omega\sim1/\Delta t\ll\omega$), lo que se mide son promedios:
+\begin{equation}
+I=\avg{\mathcal E_1^2+\mathcal E_2^2},\ \ Q=\avg{\mathcal E_1^2-\mathcal E_2^2},\ \ U=\avg{2\mathcal E_1\mathcal E_2\cos(\phi_1-\phi_2)},\ \ V=\avg{2\mathcal E_1\mathcal E_2\sin(\phi_1-\phi_2)} .
+\end{equation}
+Propiedades fundamentales:
+\begin{itemize}
+  \item Desigualdad (Schwarz): $I^2\ge Q^2+U^2+V^2$; igualdad $\Leftrightarrow$ totalmente polarizada.
+  \item No polarizada: $Q=U=V=0$.
+  \item \textbf{Aditividad}: para ondas independientes (fases relativas aleatorias) los Stokes se suman: $I=\sum I^{(k)}$, etc.
+  \item Toda onda $=$ parte no polarizada $\big(I-\sqrt{Q^2+U^2+V^2},0,0,0\big)$ $+$ parte totalmente polarizada $\big(\sqrt{Q^2+U^2+V^2},Q,U,V\big)$.
+  \item Grados de polarización: $\Pi=\dfrac{\sqrt{Q^2+U^2+V^2}}{I}$ (total), $\Pi_l=\dfrac{\sqrt{Q^2+U^2}}{I}$ (lineal), $\Pi_c=V/I$ (circular).
+\end{itemize}
+Para luz parcialmente \emph{linealmente} polarizada medida con un polarizador: $\Pi=\dfrac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}$.
+
+\subsection{Potenciales electromagnéticos (\S2.5)}
+Como $\nabla\cdot\B=0$ y $\nabla\times(\E+\frac1c\partial_t\vect A)=0$:
+\begin{equation}
+\boxed{\B=\nabla\times\vect A,\qquad \E=-\nabla\phi-\frac1c\pd{\vect A}{t}}
+\end{equation}
+Las dos ecuaciones homogéneas de Maxwell se cumplen automáticamente. Las inhomogéneas (vacío) dan
+\begin{align}
+\nabla^2\phi+\frac1c\pd{}{t}(\nabla\cdot\vect A)&=-4\pi\rho,\\
+\nabla^2\vect A-\frac{1}{c^2}\pd{^2\vect A}{t^2}-\nabla\Big(\nabla\cdot\vect A+\frac1c\pd{\phi}{t}\Big)&=-\frac{4\pi}{c}\vect j .
+\end{align}
+\paragraph{Libertad de gauge.} Los campos no cambian bajo $\vect A\to\vect A+\nabla\psi$, $\phi\to\phi-\frac1c\partial_t\psi$ para cualquier $\psi(\vect r,t)$. Se elige $\psi$ para imponer el \textbf{gauge de Lorenz}
+\begin{equation}
+\nabla\cdot\vect A+\frac1c\pd{\phi}{t}=0
+\quad\Longrightarrow\quad
+\nabla^2\phi-\frac{1}{c^2}\pd{^2\phi}{t^2}=-4\pi\rho,\qquad
+\nabla^2\vect A-\frac{1}{c^2}\pd{^2\vect A}{t^2}=-\frac{4\pi}{c}\vect j .
+\end{equation}
+(Otro gauge útil: Coulomb, $\nabla\cdot\vect A=0$.)
+
+\paragraph{Potenciales retardados.} La solución causal (análoga a la electrostática, pero evaluando la fuente con el retraso de propagación) es
+\begin{equation}
+\boxed{\phi(\vect r,t)=\int\frac{[\rho]}{|\vect r-\vect r'|}\,\dd^3r',\qquad \vect A(\vect r,t)=\frac1c\int\frac{[\vect j]}{|\vect r-\vect r'|}\,\dd^3r'}
+\end{equation}
+donde $[Q]\equiv Q(\vect r',\,t-|\vect r-\vect r'|/c)$ se evalúa en el \textbf{tiempo retardado}. Físicamente: la perturbación viaja a velocidad $c$ desde la fuente. Para una carga puntual, estas integrales llevan a los potenciales de Liénard–Wiechert (Cap.~3).
+
+\subsection{Límite de la óptica geométrica (\S2.6, complemento)}
+La teoría de transporte del Cap.~1 (rayos) vale cuando la longitud de onda es pequeña frente a las escalas del sistema, $\lambda\ll L$. Escribiendo $\E\propto e^{i\psi}$ con $\nabla\psi=\vect k$, la ecuación de onda se reduce a la ecuación eikonal $|\nabla\psi|^2=\omega^2/c^2$: los rayos son las normales a los frentes de onda. Se desprecian efectos de difracción e interferencia.
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Maxwell y conservación (cgs, vacío salvo indicación)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\nabla\cdot\E=4\pi\rho$, \quad $\nabla\cdot\B=0$ & $\nabla\times\E=-\frac1c\partial_t\B$, \quad $\nabla\times\B=\frac{4\pi}{c}\vect j+\frac1c\partial_t\E$\\[3pt]
+Lorentz: $\vect F=q(\E+\frac{\vect v}{c}\times\B)$ & Carga: $\partial_t\rho+\nabla\cdot\vect j=0$\\[3pt]
+Poynting: $\vect S=\frac{c}{4\pi}\E\times\B$ & Energía: $u=\frac{E^2+B^2}{8\pi}$,\quad $\partial_tu+\nabla\cdot\vect S=-\vect j\cdot\E$\\[3pt]
+Momento: $\vect g=\vect S/c^2$ & $T_{ij}=\frac{1}{4\pi}[-E_iE_j-B_iB_j+\frac12\delta_{ij}(E^2+B^2)]$\\[3pt]
+Presión rad.: absorbida $p=u=F/c$ & reflejada $p=2F/c$; \ isótropa $p=u/3$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Ondas planas y espectro}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\nabla^2\E-\frac{1}{c^2}\partial_t^2\E=0$, \quad $\omega=ck$ & $\E\perp\B\perp\vect k$, \ $\B=\hat{\vect k}\times\E$, \ $|\E|=|\B|$\\[3pt]
+$\avg{AB}=\frac12\mathrm{Re}(\mathcal A\mathcal B^*)$ & $\avg{S}=\frac{c}{8\pi}|E_0|^2$, \ $\avg{u}=\frac{|E_0|^2}{8\pi}$\\[3pt]
+Conductor: $k=\frac{\omega}{c}m$, \ $m^2=\mu(\epsilon+\frac{4\pi i\sigma}{\omega})$ & $\alpha_\nu=\frac{2\omega}{c}\mathrm{Im}\,m$; \ buen conductor $\delta=\frac{c}{\sqrt{2\pi\sigma\omega}}$\\[3pt]
+$\hat E(\omega)=\frac{1}{2\pi}\int E(t)e^{i\omega t}\dd t$ & $\frac{\dd W}{\dd A\,\dd\omega}=c|\hat E(\omega)|^2$, \ $\Delta\omega\,\Delta t\gtrsim1$\\[3pt]
+Parseval: $\int E^2\dd t=4\pi\int_0^\infty|\hat E|^2\dd\omega$ & Lorentz: $|\hat E|^2\propto\frac{1}{(\omega-\omega_0)^2+(\Gamma/2)^2}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Polarización}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$E_x=\mathcal E_1\cos(\omega t-\phi_1)$, $E_y=\mathcal E_2\cos(\omega t-\phi_2)$ & Ejes ppales.: $E'_x=\mathcal E_0\cos\beta\cos\omega t$, $E'_y=-\mathcal E_0\sin\beta\sin\omega t$\\[3pt]
+$I=\mathcal E_1^2+\mathcal E_2^2=\mathcal E_0^2$ & $Q=\mathcal E_1^2-\mathcal E_2^2=I\cos2\beta\cos2\chi$\\[3pt]
+$U=2\mathcal E_1\mathcal E_2\cos(\phi_1-\phi_2)=I\cos2\beta\sin2\chi$ & $V=2\mathcal E_1\mathcal E_2\sin(\phi_1-\phi_2)=I\sin2\beta$\\[3pt]
+$\sin2\beta=V/I$, \quad $\tan2\chi=U/Q$ & $I^2\ge Q^2+U^2+V^2$ (= si 100\% pol.)\\[3pt]
+$\Pi=\sqrt{Q^2+U^2+V^2}/I$, \ $\Pi_l=\sqrt{Q^2+U^2}/I$ & $V>0$ derecha (horaria vista por el observador)\\[3pt]
+Ondas independientes: Stokes se suman & Lineal pura: $V=0$; circular pura: $Q=U=0$, $|V|=I$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Potenciales}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\B=\nabla\times\vect A$, \ $\E=-\nabla\phi-\frac1c\partial_t\vect A$ & Gauge: $\vect A\to\vect A+\nabla\psi$, $\phi\to\phi-\frac1c\partial_t\psi$\\[3pt]
+Lorenz: $\nabla\cdot\vect A+\frac1c\partial_t\phi=0$ & Coulomb: $\nabla\cdot\vect A=0$\\[3pt]
+$\Box\phi=-4\pi\rho$, \ $\Box\vect A=-\frac{4\pi}{c}\vect j$ & $\Box\equiv\nabla^2-\frac{1}{c^2}\partial_t^2$\\[3pt]
+$\phi=\int\frac{[\rho]}{|\vect r-\vect r'|}\dd V'$, \ $\vect A=\frac1c\int\frac{[\vect j]}{|\vect r-\vect r'|}\dd V'$ & $[\ ]$: en $t_{\rm ret}=t-|\vect r-\vect r'|/c$
+\end{tabular}
+\end{formula}
+
+\begin{nota}[Constantes y conversiones útiles]
+$c=3.00\times10^{10}$ cm\,s$^{-1}$; \ 1 statvolt/cm $=3\times10^4$ V/m; \ 1 gauss $=10^{-4}$ T; \ $F_\odot(1\,{\rm UA})=1.36\times10^6$ erg\,s$^{-1}$\,cm$^{-2}$; \ $\hbar=1.055\times10^{-27}$ erg\,s.
+\end{nota}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--4 son los problemas del final del Capítulo~2 del libro; los restantes son ejercicios complementarios tipo examen sobre los mismos contenidos.
+
+\begin{ejercicio}{(R\&L 2.1) Promedio temporal de productos}
+Dos cantidades oscilantes $A(t)$ y $B(t)$ son las partes reales de $\mathcal Ae^{-i\omega t}$ y $\mathcal Be^{-i\omega t}$. Muestre que $\avg{AB}=\frac12\mathrm{Re}(\mathcal A^*\mathcal B)=\frac12\mathrm{Re}(\mathcal A\mathcal B^*)$.
+\begin{solucion}
+Escribimos $A=\frac12(\mathcal Ae^{-i\omega t}+\mathcal A^*e^{i\omega t})$ y análogamente $B$. Entonces
+\[
+AB=\tfrac14\left[\mathcal A\mathcal B\,e^{-2i\omega t}+\mathcal A^*\mathcal B^*e^{2i\omega t}+\mathcal A\mathcal B^*+\mathcal A^*\mathcal B\right].
+\]
+Al promediar sobre un período los términos en $e^{\pm2i\omega t}$ se anulan, y
+$\avg{AB}=\frac14(\mathcal A\mathcal B^*+\mathcal A^*\mathcal B)=\frac12\mathrm{Re}(\mathcal A\mathcal B^*)$, pues $\mathcal A^*\mathcal B=(\mathcal A\mathcal B^*)^*$ y $z+z^*=2\mathrm{Re}\,z$.
+\textbf{Aplicación:} $\avg{\vect S}=\frac{c}{4\pi}\avg{\E\times\B}=\frac{c}{8\pi}\mathrm{Re}(\E_0\times\B_0^*)=\frac{c}{8\pi}|E_0|^2\hat{\vect k}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 2.2) Ondas en un medio conductor}
+En un medio con $\vect j=\sigma\E$ (ley de Ohm; $\sigma$ en s$^{-1}$), estudie la propagación de ondas y muestre que (a) $\vect k$ es complejo, $k^2=\frac{\omega^2}{c^2}m^2$ con $m^2=\mu(\epsilon+\frac{4\pi i\sigma}{\omega})$; (b) las ondas se atenúan con coeficiente de absorción $\alpha_\nu=\frac{2\omega}{c}\mathrm{Im}(m)$.
+\begin{solucion}
+\textbf{(a)} Sin carga libre neta, con $\vect D=\epsilon\E$, $\B=\mu\vect H$ y dependencia $e^{i(\vect k\cdot\vect r-\omega t)}$, las ecuaciones de rotor dan $i\vect k\times\E=\frac{i\omega}{c}\B$ y
+\[
+i\vect k\times\frac{\B}{\mu}=\frac{4\pi\sigma}{c}\E-\frac{i\omega\epsilon}{c}\E=-\frac{i\omega}{c}\Big(\epsilon+\frac{4\pi i\sigma}{\omega}\Big)\E .
+\]
+Aplicando $\vect k\times$ a la primera y usando $\vect k\cdot\E=0$ (de $\nabla\cdot\vect D=0$): $\vect k\times(\vect k\times\E)=-k^2\E=\frac{\omega}{c}\vect k\times\B=-\frac{\omega^2}{c^2}\mu\big(\epsilon+\frac{4\pi i\sigma}{\omega}\big)\E$. Luego
+\[
+k^2=\frac{\omega^2}{c^2}m^2,\qquad m^2=\mu\Big(\epsilon+\frac{4\pi i\sigma}{\omega}\Big),
+\]
+y como $m^2$ es complejo, $k=\frac{\omega}{c}m$ también lo es: $m$ es el índice de refracción complejo.
+
+\textbf{(b)} Con $k=k_r+ik_i$, $\E\propto e^{ik_rz}e^{-k_iz}e^{-i\omega t}$: la amplitud decae como $e^{-k_iz}$ y la energía (flujo $\propto|E|^2$) como $e^{-2k_iz}$. Comparando con $I\propto e^{-\alpha_\nu z}$:
+\[
+\alpha_\nu=2k_i=\frac{2\omega}{c}\,\mathrm{Im}(m).
+\]
+\textbf{Límite de buen conductor} ($4\pi\sigma/\omega\gg\epsilon$, $\mu=1$): $m\approx\sqrt{4\pi i\sigma/\omega}=(1+i)\sqrt{2\pi\sigma/\omega}$, y la profundidad de penetración (\emph{skin depth}) es $\delta=1/k_i=c/\sqrt{2\pi\sigma\omega}$. Para cobre, $\sigma\approx5.8\times10^{17}$ s$^{-1}$, a $\nu=1$ GHz: $\delta\approx3\times10^{10}/\sqrt{2\pi\cdot5.8\times10^{17}\cdot6.3\times10^{9}}\approx2\times10^{-4}$ cm $=2\,\mu$m.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.7\textwidth]{fig2_conductor.pdf}
+\caption{Ejercicio 2: una conductividad finita hace complejo a $k$ y la onda decae exponencialmente.}\label{fig:cond}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 2.3) Momento y momento angular de la radiación}
+Una carga $Q$ en un medio viscoso ($\vect F_{\rm visc}=-\eta\vect v$) es iluminada por una onda circularmente polarizada de frecuencia $\omega$ y amplitud $E$. Suponga que la viscosidad domina sobre la inercia: $\eta\vect v\approx Q\E+\frac{Q}{c}\vect v\times\B$.
+(a) Muestre que, a orden más bajo, la carga se mueve en un círculo con rapidez $QE/\eta$ y radio $QE/(\eta\omega)$. (b) La potencia transferida es $Q^2E^2/\eta$. (c) La fuerza (momento por unidad de tiempo) es $Q^2E^2/(\eta c)$ a lo largo de la propagación. (d) El torque es $\pm Q^2E^2/(\eta\omega)$. (e) La sección eficaz de absorción es $4\pi Q^2/(\eta c)$. (f) Deduzca el momento y momento angular del fotón. (g) Repita para polarización lineal.
+\begin{solucion}
+\textbf{(a)} Despreciando la fuerza magnética, $\vect v=Q\E/\eta$. En polarización circular $\E$ tiene módulo constante $E$ y gira con velocidad angular $\omega$ en el plano $\perp\vect k$; por lo tanto $\vect v$ tiene módulo constante $v=QE/\eta$ y gira con $\omega$: la carga recorre un círculo de radio $r=v/\omega=QE/(\eta\omega)$. Notar que $\vect v\parallel\E$ y que $\vect v$ es tangente al círculo.
+
+\textbf{(b)} $P=\vect F\cdot\vect v=Q\E\cdot\vect v=QE\cdot\frac{QE}{\eta}=\dfrac{Q^2E^2}{\eta}$ (constante, se disipa en el fluido).
+
+\textbf{(c)} La fuerza magnética $\frac{Q}{c}\vect v\times\B$, con $\B=\hat{\vect k}\times\E$ y $\vect v\parallel\E$: $\vect v\times(\hat{\vect k}\times\E)=\hat{\vect k}(\vect v\cdot\E)-\E(\vect v\cdot\hat{\vect k})=\hat{\vect k}\,vE$. Entonces $\vect F_{\rm mag}=\frac{Q}{c}vE\,\hat{\vect k}=\dfrac{Q^2E^2}{\eta c}\hat{\vect k}$; por equilibrio con la viscosidad esta fuerza se transmite al fluido. Notar que $F_{\rm mag}=P/c$.
+
+\textbf{(d)} La fuerza eléctrica $Q\E$ es tangente al círculo, de modo que el torque es $|\vect r\times Q\E|=rQE=\dfrac{Q^2E^2}{\eta\omega}$, dirigido según $\pm\hat{\vect k}$ según el sentido de giro (helicidad). Notar que $\tau=P/\omega$.
+
+\textbf{(e)} El flujo de la onda circular es $S=\frac{c}{4\pi}E^2$ (módulo constante, no hay factor 1/2). Luego $\sigma_{\rm abs}=P/S=\dfrac{4\pi Q^2}{\eta c}$.
+
+\textbf{(f)} Si la onda son fotones de energía $\hbar\omega$, el número absorbido por unidad de tiempo es $\dot N=P/\hbar\omega$. Momento por fotón: $F/\dot N=\frac{P/c}{P/\hbar\omega}=\frac{\hbar\omega}{c}=\hbar k=h/\lambda$. Momento angular por fotón: $\tau/\dot N=\frac{P/\omega}{P/\hbar\omega}=\pm\hbar$. ¡El fotón tiene espín $\pm\hbar$ a lo largo de su dirección!
+
+\textbf{(g)} Lineal: $\E=E\hat{\vect x}\cos\omega t$; la carga oscila en línea recta con $v=\frac{QE}{\eta}\cos\omega t$. $\avg{P}=\frac{Q^2E^2}{2\eta}$, $\avg{F}=\frac{Q^2E^2}{2\eta c}=\avg P/c$ (mismo momento por fotón $\hbar k$), torque $=0$ (pues $\vect r\parallel\E$) $\Rightarrow$ momento angular nulo (superposición de helicidades $\pm$). Con $\avg S=\frac{c}{8\pi}E^2$: $\sigma=4\pi Q^2/(\eta c)$, igual que antes.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 2.4) La corriente de desplazamiento}\label{ej:desplaz}
+Muestre que las ecuaciones de Maxwell sin el término $\frac1c\partial_t\vect D$ restringen inaceptablemente las fuentes y no permiten ondas.
+\begin{solucion}
+Sin el término: $\nabla\times\B=\frac{4\pi}{c}\vect j$. Tomando divergencia, $0=\nabla\cdot(\nabla\times\B)=\frac{4\pi}{c}\nabla\cdot\vect j$, y por conservación de carga $\partial_t\rho=-\nabla\cdot\vect j=0$: \textbf{la densidad de carga nunca podría cambiar en ningún punto}, lo cual es absurdo (p.\,ej. un condensador que se carga).
+
+En el vacío ($\rho=\vect j=0$): $\nabla\times(\nabla\times\E)=-\frac1c\partial_t(\nabla\times\B)=0$, y con $\nabla\cdot\E=0$ queda $\nabla^2\E=0$: ecuación de Laplace, sin derivadas temporales de segundo orden; no hay soluciones ondulatorias que se propaguen. Con el término de Maxwell se obtiene $\nabla^2\E=\frac{1}{c^2}\partial_t^2\E$, la ecuación de onda con velocidad $c$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Parámetros de Stokes de una onda elíptica}
+Una onda tiene $E_x=3\cos\omega t$, $E_y=4\cos(\omega t-\pi/2)=4\sin\omega t$ (unidades arbitrarias). Calcule $I,Q,U,V$, el sentido de giro, $\beta$ y $\chi$, y verifique $I^2=Q^2+U^2+V^2$.
+\begin{solucion}
+$\mathcal E_1=3$, $\phi_1=0$; $\mathcal E_2=4$, $\phi_2=\pi/2$. Entonces
+$I=9+16=25$, \ $Q=9-16=-7$, \ $U=2\cdot12\cos(-\pi/2)=0$, \ $V=2\cdot12\sin(-\pi/2)=-24$.
+Verificación: $Q^2+U^2+V^2=49+0+576=625=I^2$ \checkmark\ (100\% polarizada).
+$\sin2\beta=V/I=-0.96\Rightarrow\beta=-36.9^\circ$: $\tan|\beta|=3/4$ = cociente de semiejes \checkmark. $V<0$: \textbf{izquierda} (antihoraria): en $t=0$, $\E=(3,0)$, y luego $E_y>0$ crece, giro antihorario \checkmark.
+$\tan2\chi=U/Q=0$ con $Q<0\Rightarrow2\chi=180^\circ$, $\chi=90^\circ$: el eje mayor está sobre $y$ \checkmark.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Superposición incoherente y grado de polarización}
+Se superponen, sin relación de fase, tres haces: uno no polarizado de intensidad $2$, uno lineal de intensidad $1$ con $\chi=30^\circ$ y uno circular derecho de intensidad $1$. Encuentre los Stokes totales, $\Pi$, $\Pi_l$, $\Pi_c$ y la descomposición en parte polarizada + no polarizada.
+\begin{solucion}
+Por aditividad: no polarizado $(2,0,0,0)$; lineal ($\beta=0$) $(1,\cos60^\circ,\sin60^\circ,0)=(1,0.5,0.866,0)$; circular derecha ($\beta=\pi/4$) $(1,0,0,1)$. Total: $(I,Q,U,V)=(4,\,0.5,\,0.866,\,1)$.
+$\sqrt{Q^2+U^2+V^2}=\sqrt{0.25+0.75+1}=\sqrt2=1.414$, luego $\Pi=1.414/4=0.354$, $\Pi_l=1/4=0.25$, $\Pi_c=0.25$.
+Descomposición: no polarizada de intensidad $4-1.414=2.586$ $+$ elíptica 100\% polarizada $(1.414,0.5,0.866,1)$, con $\sin2\beta=1/1.414\Rightarrow\beta=22.5^\circ$ (derecha) y $\tan2\chi=0.866/0.5\Rightarrow\chi=30^\circ$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Espectro de un oscilador amortiguado}\label{ej:lorentz}
+Encuentre el espectro $\dd W/\dd A\,\dd\omega$ del pulso $E(t)=E_0\,e^{-\Gamma t/2}\cos\omega_0t$ para $t>0$ (y $0$ para $t<0$), con $\Gamma\ll\omega_0$. ¿Cuál es el ancho a media altura?
+\begin{solucion}
+\[
+\hat E(\omega)=\frac{E_0}{2\pi}\int_0^\infty e^{-\Gamma t/2}\frac{e^{i\omega_0t}+e^{-i\omega_0t}}{2}e^{i\omega t}\dd t
+=\frac{E_0}{4\pi}\left[\frac{1}{\Gamma/2-i(\omega+\omega_0)}+\frac{1}{\Gamma/2-i(\omega-\omega_0)}\right].
+\]
+Para $\omega>0$ y $\Gamma\ll\omega_0$ domina el segundo término cerca de $\omega\approx\omega_0$:
+\[
+\frac{\dd W}{\dd A\,\dd\omega}=c|\hat E|^2\approx\frac{cE_0^2}{16\pi^2}\,\frac{1}{(\omega-\omega_0)^2+(\Gamma/2)^2}.
+\]
+Es un \textbf{perfil de Lorentz}; cae a la mitad cuando $(\omega-\omega_0)^2=(\Gamma/2)^2$, así que FWHM $=\Gamma=1/\tau$, con $\tau$ el tiempo de decaimiento de la energía ($E^2\propto e^{-\Gamma t}$). Es el ejemplo de $\Delta\omega\sim1/T$. (Este perfil reaparece como ensanchamiento natural de líneas.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Campo, energía y presión de la luz solar}
+El flujo solar en la Tierra es $F=1.36\times10^6$ erg\,s$^{-1}$\,cm$^{-2}$. Estime (a) la amplitud del campo eléctrico (supuesto monocromático), (b) la densidad de energía, (c) la presión sobre una vela perfectamente absorbente y perfectamente reflectante, y (d) la fuerza sobre una vela reflectante de 1 km$^2$.
+\begin{solucion}
+\textbf{(a)} $F=\avg S=\frac{c}{8\pi}E_0^2\Rightarrow E_0=\sqrt{8\pi F/c}=\sqrt{8\pi\cdot1.36\times10^6/3\times10^{10}}=3.4\times10^{-2}$ statvolt/cm $\approx1.0\times10^3$ V/m. $B_0=E_0=3.4\times10^{-2}$ G.
+\textbf{(b)} $u=F/c=4.5\times10^{-5}$ erg\,cm$^{-3}$.
+\textbf{(c)} Absorbente: $p=F/c=4.5\times10^{-5}$ dyn\,cm$^{-2}$; reflectante: $p=2F/c=9.1\times10^{-5}$ dyn\,cm$^{-2}$.
+\textbf{(d)} $A=10^{10}$ cm$^2$: $F_{\rm tot}=9.1\times10^{5}$ dyn $\approx9$ N.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Gauge de Lorenz y potenciales de una onda plana}
+(a) Muestre que si $(\vect A,\phi)$ no cumplen el gauge de Lorenz, siempre puede encontrarse $\psi$ que lo imponga. (b) En el gauge de Coulomb con $\phi=0$, una onda plana tiene $\vect A=\vect A_0e^{i(\vect k\cdot\vect r-\omega t)}$. Obtenga $\E$ y $\B$ y verifique las propiedades de las ondas planas.
+\begin{solucion}
+\textbf{(a)} Con $\vect A'=\vect A+\nabla\psi$, $\phi'=\phi-\frac1c\partial_t\psi$:
+$\nabla\cdot\vect A'+\frac1c\partial_t\phi'=\big(\nabla\cdot\vect A+\frac1c\partial_t\phi\big)+\nabla^2\psi-\frac1{c^2}\partial_t^2\psi$.
+Basta elegir $\psi$ solución de $\Box\psi=-\big(\nabla\cdot\vect A+\frac1c\partial_t\phi\big)$, ecuación de onda con fuente conocida, que siempre tiene solución (p.\,ej. la retardada). Los campos no cambian: $\nabla\times\nabla\psi=0$ y $-\nabla(-\frac1c\partial_t\psi)-\frac1c\partial_t\nabla\psi=0$.
+
+\textbf{(b)} $\nabla\cdot\vect A=0\Rightarrow\vect k\cdot\vect A_0=0$ (transversal). $\E=-\frac1c\partial_t\vect A=\frac{i\omega}{c}\vect A$, \ $\B=\nabla\times\vect A=i\vect k\times\vect A$. Por lo tanto $\B=\frac{c}{\omega}\vect k\times\E=\hat{\vect k}\times\E$ usando $\omega=ck$ (que sale de $\Box\vect A=0$): $|\B|=|\E|$, $\E\perp\B\perp\vect k$ \checkmark.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Olvidar el factor $1/2$ del promedio temporal en $\avg S=\frac{c}{8\pi}E_0^2$ (no aparece para polarización circular de módulo constante si $E$ denota ese módulo).
+\item Confundir el sentido de giro: en R\&L, \emph{derecha} = horario visto por el observador que recibe la onda = $V>0$ = $0<\beta<\pi/2$.
+\item Calcular $\chi$ con $\arctan(U/Q)$ sin mirar el signo de $Q$ (cuadrante).
+\item Sumar campos (amplitudes) de ondas \emph{incoherentes}: lo que se suma son los parámetros de Stokes (intensidades).
+\end{itemize}
+\end{nota}
+
+\end{document}

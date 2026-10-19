@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~4 --- Covariancia relativista y cinemática}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 4}{Covariancia relativista y cinemática}{transformaciones de Lorentz, campo de una carga en movimiento uniforme, emisión de partículas relativistas (R\&L \S4.1--4.9).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+Las fuentes astrofísicas más energéticas (chorros, sincrotrón, Compton inverso) contienen partículas con $\gamma\gg1$. Para tratarlas, R\&L desarrollan la relatividad especial con un objetivo práctico: \textbf{calcular la radiación en el sistema donde es fácil (el de reposo instantáneo de la partícula) y transformarla al del observador.}
+\begin{enumerate}
+  \item \textbf{Transformaciones de Lorentz} y sus consecuencias cinemáticas: dilatación del tiempo, contracción de longitudes, suma de velocidades. Para la radiación son claves tres efectos:
+  \begin{itemize}
+    \item \emph{aberración}: la emisión isótropa en el sistema propio se concentra en un cono de semiángulo $\sim1/\gamma$ hacia adelante (\textbf{beaming});
+    \item \emph{efecto Doppler}: $\omega=\omega'/[\gamma(1-\beta\cos\theta)]$, que incluye la dilatación temporal \emph{y} el retardo de la fuente que persigue su propia radiación;
+    \item \emph{compresión temporal}: lo que dura $\Delta t'$ en la fuente se recibe en $\Delta t_{\rm rec}=\gamma(1-\beta\cos\theta)\Delta t'$.
+  \end{itemize}
+  \item \textbf{Cuadrivectores} $(x^\mu,U^\mu,P^\mu,k^\mu)$: sus productos escalares son \emph{invariantes}, lo que resuelve problemas cinemáticos en una línea. La electrodinámica es covariante: $\E$ y $\B$ se mezclan en el tensor $F^{\mu\nu}$.
+  \item \textbf{Campo de una carga uniforme} (vía Lorentz desde el campo de Coulomb): el campo se comprime en el plano perpendicular a $\vect v$, con $E_\perp$ máximo $\gamma q/b^2$ durante $\Delta t\sim b/\gamma v$. El observador ve \textbf{un pulso que equivale a un paquete de radiación} con espectro plano hasta $\omega_{\max}\sim\gamma v/b$ (base del método de fotones virtuales para bremsstrahlung).
+  \item \textbf{Emisión de partículas relativistas}: la potencia total es un \textbf{invariante} y vale la fórmula de Larmor generalizada $P=\frac{2q^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$. La distribución angular está fuertemente concentrada hacia adelante en $\theta\sim1/\gamma$.
+  \item \textbf{Invariantes del transporte}: $I_\nu/\nu^3$, $S_\nu/\nu^3$, $j_\nu/\nu^2$ y $\nu\alpha_\nu$ son invariantes Lorentz.
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Las fórmulas que más se usan:} $\gamma=(1-\beta^2)^{-1/2}$; \ $\cos\theta=\frac{\cos\theta'+\beta}{1+\beta\cos\theta'}$; \ $\omega=\frac{\omega'}{\gamma(1-\beta\cos\theta)}$; \ $\theta_{\rm beam}\sim1/\gamma$; \ $P=\frac{2q^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$; \ $I_\nu/\nu^3$ invariante.
+\end{clave}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Transformaciones de Lorentz (\S4.1)}
+Sistema $K'$ moviéndose con velocidad $v$ a lo largo del eje $x$ de $K$ ($\beta=v/c$, $\gamma=(1-\beta^2)^{-1/2}$):
+\begin{equation}
+\boxed{x'=\gamma(x-vt),\quad y'=y,\quad z'=z,\quad t'=\gamma\Big(t-\frac{vx}{c^2}\Big)}
+\end{equation}
+La inversa se obtiene con $v\to-v$. Se deducen de los postulados (relatividad y constancia de $c$) y dejan invariante el intervalo $s^2=c^2t^2-x^2-y^2-z^2$.
+
+\paragraph{Consecuencias.}
+\begin{itemize}
+  \item \textbf{Contracción de longitudes}: una vara en reposo en $K'$ de longitud $L_0$ mide en $K$ $L=L_0/\gamma$ (sólo en la dirección del movimiento).
+  \item \textbf{Dilatación del tiempo}: un reloj en reposo en $K'$ marca $\Delta t'$ (tiempo propio); en $K$: $\Delta t=\gamma\Delta t'$.
+  \item \textbf{Suma de velocidades}: si una partícula tiene velocidad $\vect u'$ en $K'$,
+  \begin{equation}
+  u_\parallel=\frac{u_\parallel'+v}{1+vu_\parallel'/c^2},\qquad u_\perp=\frac{u_\perp'}{\gamma(1+vu_\parallel'/c^2)} .
+  \end{equation}
+\end{itemize}
+
+\paragraph{Aberración de la luz.} Aplicando la suma de velocidades a un fotón ($u'=c$) emitido a un ángulo $\theta'$ respecto de $\vect v$ en $K'$:
+\begin{equation}
+\boxed{\cos\theta=\frac{\cos\theta'+\beta}{1+\beta\cos\theta'},\qquad \tan\theta=\frac{\sin\theta'}{\gamma(\cos\theta'+\beta)}}
+\end{equation}
+Un fotón emitido a $\theta'=\pi/2$ en el sistema propio se ve a $\sin\theta=1/\gamma$, es decir $\theta\approx1/\gamma$ para $\gamma\gg1$: \textbf{la mitad de los fotones emitidos isótropamente quedan dentro de un cono de semiángulo $1/\gamma$ (beaming relativista).}
+
+\paragraph{Efecto Doppler.} Una fuente que se mueve con velocidad $v$ emite a intervalos $\Delta t'$ en su sistema propio, es decir $\Delta t=\gamma\Delta t'$ en $K$. Entre dos pulsos la fuente avanza $v\Delta t$ y se acerca al observador $v\Delta t\cos\theta$, de modo que los pulsos llegan separados por
+\begin{equation}
+\Delta t_{\rm rec}=\Delta t\,(1-\beta\cos\theta)=\gamma(1-\beta\cos\theta)\,\Delta t',\qquad
+\boxed{\omega=\frac{\omega'}{\gamma(1-\beta\cos\theta)}\equiv\mathcal D\,\omega'}
+\end{equation}
+con $\theta$ medido en el sistema del observador. Equivalentemente $\omega=\gamma(1+\beta\cos\theta')\omega'$. El factor $(1-\beta\cos\theta)$ es el efecto \emph{clásico} (la fuente persigue su radiación) y el $\gamma$ es la dilatación temporal: incluso a $\theta=90^\circ$ hay un \emph{Doppler transversal} $\omega=\omega'/\gamma$. Para $\theta=0$: $\mathcal D=\sqrt{\frac{1+\beta}{1-\beta}}\approx2\gamma$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig4_aberracion_doppler.pdf}
+\caption{Izquierda: aberración; los fotones emitidos hacia atrás en el sistema propio ($\theta'>90^\circ$) se ven hacia adelante. Derecha: factor Doppler; amplificación $\sim2\gamma$ hacia adelante y reducción $\sim1/(2\gamma)$ hacia atrás.}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.42\textwidth]{fig4_minkowski.pdf}
+\caption{Diagrama espacio-tiempo: los ejes de $K'$ se ``cierran'' hacia el cono de luz; el intervalo $s^2$ es invariante (hipérbola).}
+\end{figure}
+
+\subsection{Cuadrivectores (\S4.2)}
+Con métrica $\eta_{\mu\nu}={\rm diag}(-1,1,1,1)$ (convención de R\&L) y $x^\mu=(ct,\vect x)$, un cuadrivector transforma como $x^\mu$: $A'^\mu=\Lambda^\mu{}_\nu A^\nu$, y el producto escalar $A\cdot B=\eta_{\mu\nu}A^\mu B^\nu=-A^0B^0+\vect A\cdot\vect B$ es invariante.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Cuadrivector & Componentes & Invariante\\\midrule
+Posición & $x^\mu=(ct,\vect x)$ & $x\cdot x=-c^2\tau^2$\\
+Velocidad & $U^\mu=\dd x^\mu/\dd\tau=\gamma_u(c,\vect u)$ & $U\cdot U=-c^2$\\
+Momento & $P^\mu=mU^\mu=(E/c,\vect p)$ & $P\cdot P=-m^2c^2$ $\Rightarrow E^2=p^2c^2+m^2c^4$\\
+Onda/fotón & $k^\mu=(\omega/c,\vect k)$, \ $P^\mu=\hbar k^\mu$ & $k\cdot k=0$\\
+Corriente & $j^\mu=(c\rho,\vect j)$ & conservación $\partial_\mu j^\mu=0$\\
+Potencial & $A^\mu=(\phi,\vect A)$ & Lorenz: $\partial_\mu A^\mu=0$\\\bottomrule
+\end{tabular}
+\end{center}
+Aplicaciones: el \textbf{tiempo propio} $\dd\tau=\dd t/\gamma$ es invariante; la fase $k\cdot x=\vect k\cdot\vect x-\omega t$ es invariante, de donde salen Doppler y aberración de una sola vez ($k^\mu$ transforma como $x^\mu$):
+\begin{equation}
+\omega'=\gamma(\omega-vk_x),\qquad k_x'=\gamma\Big(k_x-\frac{v\omega}{c^2}\Big),\qquad k'_{y,z}=k_{y,z}.
+\end{equation}
+
+\subsection{Covariancia del electromagnetismo y transformación de campos (\S4.3--4.5)}
+Los campos forman el tensor antisimétrico $F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$ y las ecuaciones de Maxwell se escriben $\partial_\nu F^{\mu\nu}=\frac{4\pi}{c}j^\mu$, $\partial_\sigma F_{\mu\nu}+\partial_\mu F_{\nu\sigma}+\partial_\nu F_{\sigma\mu}=0$. De $F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta}$:
+\begin{equation}
+\boxed{\E'_\parallel=\E_\parallel,\quad \B'_\parallel=\B_\parallel,\quad \E'_\perp=\gamma(\E_\perp+\vb\times\B),\quad \B'_\perp=\gamma(\B_\perp-\vb\times\E)}
+\end{equation}
+Invariantes: $E^2-B^2$ y $\E\cdot\B$. \textbf{Interpretación física} (\S4.5): las componentes de $\E$ perpendiculares a $\vect v$ aumentan en $\gamma$ porque la densidad superficial de carga que las produce aumenta por la contracción de longitudes; las paralelas no cambian. Un campo puramente eléctrico en un sistema aparece con $\B=\vb\times\E$ en otro.
+
+\subsection{Campo de una carga en movimiento uniforme (\S4.6)}
+Carga $q$ con velocidad $v$ a lo largo de $x$; observador en $x=0$, a distancia $b$ (parámetro de impacto) sobre el eje $z$; máximo acercamiento en $t=0$. En el sistema $K'$ de la carga sólo hay campo de Coulomb. El punto de observación está en $x'=-vt'$, $z'=b$, con $t'=\gamma t$ ($x=0$). Transformando $\E'$ con las fórmulas anteriores ($\B'=0$):
+\begin{equation}
+\boxed{E_x=-\frac{q\gamma vt}{(\gamma^2v^2t^2+b^2)^{3/2}},\qquad E_z=\frac{q\gamma b}{(\gamma^2v^2t^2+b^2)^{3/2}},\qquad B_y=\beta E_z}
+\end{equation}
+\begin{itemize}
+  \item El campo transversal llega a $E_z^{\max}=\gamma q/b^2$ (aumentado $\gamma$ veces) pero sólo durante $\Delta t\sim\frac{b}{\gamma v}$ (comprimido $\gamma$ veces).
+  \item $E_x$ es antisimétrico en $t$ y de amplitud $\sim q/b^2$, no crece con $\gamma$: para $\gamma\gg1$ domina $E_z$.
+  \item Para $\beta\to1$, $|\B|\approx|\E|$ y $\E\perp\B\perp\vect v$: el observador ve un \textbf{pulso de radiación} que viaja con la carga. Esto coincide con el campo de velocidad de Liénard–Wiechert (Cap.~3), que apunta desde la posición actual y se concentra en el plano perpendicular.
+\end{itemize}
+\textbf{Espectro del pulso.} Transformando $E_z(t)$ (con $\int_0^\infty\cos(\omega t)(1+t^2)^{-3/2}\dd t=\omega K_1(\omega)$):
+\begin{equation}
+\hat E(\omega)=\frac{q}{\pi bv}\,x\,K_1(x),\qquad
+\boxed{\frac{\dd W}{\dd A\,\dd\omega}=\frac{q^2}{\pi^2b^2v^2}\,x^2K_1^2(x),\quad x\equiv\frac{\omega b}{\gamma v}}
+\end{equation}
+$K_1$ es la función de Bessel modificada. Como $x^2K_1^2(x)\to1$ para $x\ll1$ y $\to\frac{\pi}{2}xe^{-2x}$ para $x\gg1$, el espectro es \textbf{plano hasta $\omega\sim\gamma v/b$} y cae exponencialmente después: un pulso de duración $\Delta t$ tiene $\Delta\omega\sim1/\Delta t$ (Cap.~2).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{fig4_campo_uniforme.pdf}\\
+\includegraphics[width=0.85\textwidth]{fig4_lineas_campo.pdf}
+\caption{Arriba: campos medidos por un observador a distancia $b$ cuando pasa una carga con $\gamma=1.5,3,10$ (normalizados a $\gamma q/b^2$) y su espectro. Abajo: líneas de campo (contracción $\tan\theta=\gamma\tan\theta_0$).}
+\end{figure}
+
+\subsection{Mecánica relativista y cuadrifuerza de Lorentz (\S4.7)}
+Cuadriaceleración $a^\mu=\dd U^\mu/\dd\tau$, con $a\cdot U=0$. Ecuación de movimiento: $m\,\dd U^\mu/\dd\tau=F^\mu$; para la fuerza electromagnética $F^\mu=\frac{q}{c}F^{\mu\nu}U_\nu$, cuyas componentes son
+\begin{equation}
+\frac{\dd(\gamma mc^2)}{\dd t}=q\E\cdot\vect v,\qquad \frac{\dd(\gamma m\vect v)}{\dd t}=q\Big(\E+\frac{\vect v}{c}\times\B\Big).
+\end{equation}
+\textbf{Transformación de la aceleración} al sistema de reposo instantáneo $K'$ (Prob.~4.3): $a'_\parallel=\gamma^3a_\parallel$, \ $a'_\perp=\gamma^2a_\perp$. Y como $\vect F=\dd\vect p/\dd t$: $F_\parallel=\gamma^3ma_\parallel$, $F_\perp=\gamma ma_\perp$ (la ``masa'' longitudinal es $\gamma^3m$ y la transversal $\gamma m$).
+
+\subsection{Emisión de partículas relativistas (\S4.8)}
+\paragraph{Potencia total.} En el sistema de reposo instantáneo $K'$ la partícula es no relativista y vale Larmor. La emisión dipolar es simétrica adelante-atrás, así que el momento emitido es $\dd\vect p'=0$; entonces $\dd W=\gamma\dd W'$ (cuadrimomento) y $\dd t=\gamma\dd t'$ (tiempo propio):
+\begin{equation}
+\boxed{P=P'}\qquad\text{(la potencia total emitida es un invariante Lorentz)}
+\end{equation}
+En forma covariante, $P=\frac{2q^2}{3c^3}a_\mu a^\mu$, y en términos de las aceleraciones 3D en el sistema $K$ (usando $a'_\parallel=\gamma^3a_\parallel$, $a'_\perp=\gamma^2a_\perp$):
+\begin{equation}
+\boxed{P=\frac{2q^2}{3c^3}\,\gamma^4\big(a_\perp^2+\gamma^2a_\parallel^2\big)=\frac{2q^2}{3m^2c^3}\big(F_\parallel^2+\gamma^2F_\perp^2\big)}
+\end{equation}
+Para una fuerza dada, la componente \emph{perpendicular} a la velocidad radia $\gamma^2$ veces más (por eso el sincrotrón es tan eficiente y la aceleración lineal tan poco).
+
+\paragraph{Distribución angular.} Un paquete de energía $\dd W'$ emitido en $\dd\Omega'$ se transforma con $\dd W=\gamma(1+\beta\mu')\dd W'$ y $\dd\Omega=\dd\Omega'/[\gamma^2(1+\beta\mu')^2]$ ($\mu=\cos\theta$). Hay dos potencias posibles en $K$ según el intervalo de tiempo usado:
+\begin{gather}
+\frac{\dd P_e}{\dd\Omega}=\frac{1}{\gamma^4(1-\beta\mu)^3}\frac{\dd P'}{\dd\Omega'}\qquad(\text{emitida, }\dd t=\gamma\dd t'),\\
+\boxed{\frac{\dd P_r}{\dd\Omega}=\frac{1}{\gamma^4(1-\beta\mu)^4}\frac{\dd P'}{\dd\Omega'}}\qquad(\text{recibida, }\dd t_A=\gamma(1-\beta\mu)\dd t').
+\end{gather}
+La recibida es la que mide el observador (R\&L la usan como $P$). Con $\frac{\dd P'}{\dd\Omega'}=\frac{q^2a'^2}{4\pi c^3}\sin^2\Theta'$:
+\begin{itemize}
+\item \textbf{Aceleración paralela a la velocidad:}
+\begin{equation}
+\frac{\dd P_\parallel}{\dd\Omega}=\frac{q^2a_\parallel^2}{4\pi c^3}\,\frac{\sin^2\theta}{(1-\beta\cos\theta)^6}.
+\end{equation}
+(Se usó $\sin\Theta'=\sin\theta'=\frac{\sin\theta}{\gamma(1-\beta\cos\theta)}$ y $a'_\parallel=\gamma^3a_\parallel$. La potencia \emph{emitida} lleva un factor $(1-\beta\cos\theta)$ más, $\propto\sin^2\theta/(1-\beta\cos\theta)^5$ como en Jackson, y su integral sí da $P=\frac{2q^2}{3c^3}\gamma^6a_\parallel^2$.)
+\item \textbf{Aceleración perpendicular} (ángulo azimutal $\phi$ medido desde el plano $\vect v$–$\vect a$):
+\begin{equation}
+\frac{\dd P_\perp}{\dd\Omega}=\frac{q^2a_\perp^2}{4\pi c^3}\,\frac{1}{(1-\beta\cos\theta)^4}\left[1-\frac{\sin^2\theta\cos^2\phi}{\gamma^2(1-\beta\cos\theta)^2}\right].
+\end{equation}
+\item \textbf{Límite ultrarrelativista} ($\gamma\gg1$, $\theta\ll1$, usando $1-\beta\cos\theta\approx\frac{1+\gamma^2\theta^2}{2\gamma^2}$):
+\begin{equation}
+\frac{\dd P_\parallel}{\dd\Omega}\approx\frac{16q^2a_\parallel^2}{\pi c^3}\gamma^{10}\frac{\gamma^2\theta^2}{(1+\gamma^2\theta^2)^6},\qquad
+\frac{\dd P_\perp}{\dd\Omega}\approx\frac{4q^2a_\perp^2}{\pi c^3}\gamma^8\frac{1-2\gamma^2\theta^2\cos2\phi+\gamma^4\theta^4}{(1+\gamma^2\theta^2)^6}.
+\end{equation}
+Ambas dependen de $\theta$ sólo a través de $\gamma\theta$: \textbf{la radiación sale en un cono de semiángulo $\sim1/\gamma$.}
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig4_beaming.pdf}
+\caption{Patrones de emisión (potencia recibida) para aceleración paralela y perpendicular a $\vect v$. Para $\beta=0$ se recupera el dipolo $\sin^2\Theta$; al crecer $\beta$ todo se concentra hacia adelante. En el caso paralelo hay un cero exacto en $\theta=0$.}
+\end{figure}
+
+\subsection{Volumen de fase invariante e intensidad específica (\S4.9)}
+El elemento de volumen de fase $\dd^3x\,\dd^3p$ es invariante ($\dd^3x=\dd^3x'/\gamma$, $\dd^3p=\gamma\dd^3p'$), luego la función de distribución $f=\dd N/\dd^3x\dd^3p$ también. Como $I_\nu\propto\nu^3f$:
+\begin{equation}
+\boxed{\frac{I_\nu}{\nu^3},\quad\frac{S_\nu}{\nu^3},\quad\frac{j_\nu}{\nu^2},\quad\nu\,\alpha_\nu\quad\text{son invariantes Lorentz}}
+\end{equation}
+Consecuencias: $I_\nu(\nu)=\mathcal D^3I'_{\nu'}(\nu/\mathcal D)$ (amplificación Doppler de chorros); la intensidad integrada $I=\int I_\nu\dd\nu$ transforma como $\mathcal D^4$; un cuerpo negro visto desde un sistema en movimiento sigue siendo un cuerpo negro con $T=\mathcal D\,T'$ (dipolo del CMB, Prob.~4.13).
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Cinemática}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$x'=\gamma(x-vt)$, \ $t'=\gamma(t-vx/c^2)$ & $\gamma=(1-\beta^2)^{-1/2}$, \ $\beta\gamma=\sqrt{\gamma^2-1}$\\
+$L=L_0/\gamma$, \ $\Delta t=\gamma\Delta\tau$ & $1-\beta\approx\frac{1}{2\gamma^2}$ \ ($\gamma\gg1$)\\
+$u_\parallel=\dfrac{u'_\parallel+v}{1+vu'_\parallel/c^2}$ & $u_\perp=\dfrac{u'_\perp}{\gamma(1+vu'_\parallel/c^2)}$\\
+$\cos\theta=\dfrac{\cos\theta'+\beta}{1+\beta\cos\theta'}$ & $\tan\theta=\dfrac{\sin\theta'}{\gamma(\cos\theta'+\beta)}$; \ $\theta'=\frac\pi2\Rightarrow\sin\theta=\frac1\gamma$\\
+$\omega=\dfrac{\omega'}{\gamma(1-\beta\cos\theta)}=\gamma(1+\beta\cos\theta')\omega'$ & $\Delta t_{\rm rec}=\gamma(1-\beta\cos\theta)\Delta t'$\\
+$\dd\Omega=\dfrac{\dd\Omega'}{\gamma^2(1+\beta\cos\theta')^2}=\mathcal D^{-2}\dd\Omega'$ & $\mathcal D(\theta=0)=\sqrt{\frac{1+\beta}{1-\beta}}\approx2\gamma$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Cuadrivectores, mecánica y campos}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$U^\mu=\gamma(c,\vect u)$, \ $U\cdot U=-c^2$ & $P^\mu=(E/c,\vect p)$, \ $E^2=p^2c^2+m^2c^4$\\
+$k^\mu=(\omega/c,\vect k)$, \ $k\cdot k=0$ & $\omega'=\gamma(\omega-vk_x)$, \ $k'_x=\gamma(k_x-v\omega/c^2)$\\
+$a'_\parallel=\gamma^3a_\parallel$, \ $a'_\perp=\gamma^2a_\perp$ (reposo inst.) & $F_\parallel=\gamma^3ma_\parallel$, \ $F_\perp=\gamma ma_\perp$\\
+$\E'_\parallel=\E_\parallel$, \ $\E'_\perp=\gamma(\E_\perp+\vb\times\B)$ & $\B'_\parallel=\B_\parallel$, \ $\B'_\perp=\gamma(\B_\perp-\vb\times\E)$\\
+Invariantes: $E^2-B^2$, \ $\E\cdot\B$ & $\dd(\gamma mc^2)/\dd t=q\E\cdot\vect v$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Carga uniforme y emisión relativista}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$E_z=\dfrac{q\gamma b}{(\gamma^2v^2t^2+b^2)^{3/2}}$, \ $B_y=\beta E_z$ & $E_x=-\dfrac{q\gamma vt}{(\gamma^2v^2t^2+b^2)^{3/2}}$\\
+$E_{\max}=\gamma q/b^2$, \ $\Delta t\sim b/(\gamma v)$ & $\dfrac{\dd W}{\dd A\dd\omega}=\dfrac{q^2}{\pi^2b^2v^2}x^2K_1^2(x)$, \ $x=\dfrac{\omega b}{\gamma v}$\\
+$P=P'$ (invariante) & $P=\dfrac{2q^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$\\
+$\dfrac{\dd P_r}{\dd\Omega}=\dfrac{1}{\gamma^4(1-\beta\mu)^4}\dfrac{\dd P'}{\dd\Omega'}$ & $\dfrac{\dd P_e}{\dd\Omega}=\dfrac{1}{\gamma^4(1-\beta\mu)^3}\dfrac{\dd P'}{\dd\Omega'}$\\
+$\dfrac{\dd P_\parallel}{\dd\Omega}=\dfrac{q^2a_\parallel^2}{4\pi c^3}\dfrac{\sin^2\theta}{(1-\beta\mu)^6}$ & $\dfrac{\dd P_\perp}{\dd\Omega}=\dfrac{q^2a_\perp^2}{4\pi c^3}\dfrac{1}{(1-\beta\mu)^4}\Big[1-\dfrac{\sin^2\theta\cos^2\phi}{\gamma^2(1-\beta\mu)^2}\Big]$\\
+Cono de emisión $\theta\sim1/\gamma$ & $I_\nu/\nu^3$, $j_\nu/\nu^2$, $\nu\alpha_\nu$ invariantes; \ $T=\mathcal D\,T'$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--10 son problemas del final del Capítulo~4 del libro; los restantes son complementarios.
+
+\begin{ejercicio}{(R\&L 4.1) Tamaño de una fuente variable en expansión relativista}
+Una cáscara esférica ópticamente gruesa de radio $R(t)$ se expande con $\gamma\gg1$ y es energizada por una fuente puntual central. Si el observador ve una fluctuación de duración $\Delta t$, muestre que $R\lesssim2\gamma^2c\Delta t$ (en vez de $R\lesssim c\Delta t$). En el sistema de cada elemento, la emisión es isótropa.
+\begin{solucion}
+Cada elemento de la cáscara se mueve radialmente con $\gamma\gg1$, así que por aberración su emisión llega al observador sólo si su velocidad forma un ángulo $\theta\lesssim1/\gamma$ con la línea de visión: \textbf{sólo es visible un casquete de semiángulo $1/\gamma$} (Fig.~\ref{fig:cascaron}). Supongamos que todo el casquete se ilumina al mismo tiempo $t$ (la perturbación sale del centro). La luz del punto en $\theta$ debe recorrer una distancia extra $R(1-\cos\theta)$ respecto del punto en $\theta=0$:
+\[
+\Delta t\approx\frac{R}{c}(1-\cos\theta)\Big|_{\theta=1/\gamma}\approx\frac{R\theta^2}{2c}=\frac{R}{2\gamma^2c}\quad\Rightarrow\quad R\lesssim2\gamma^2c\Delta t .
+\]
+(Un argumento equivalente: el frente de la cáscara que se acerca casi a $c$ ``persigue'' a su propia luz, comprimiendo los tiempos en un factor $1-\beta\approx1/2\gamma^2$.) Con $\gamma=10$ la fuente puede ser 200 veces mayor que $c\Delta t$, aliviando el problema de la densidad de energía en cuásares y GRBs.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.55\textwidth]{fig4_cascaron.pdf}
+\caption{Ejercicio 1: sólo el casquete $\theta\lesssim1/\gamma$ contribuye; las diferencias de camino son $\sim R/2\gamma^2$.}\label{fig:cascaron}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 4.2) Distribución de estrellas para un observador en movimiento}
+Un observador en reposo respecto de las estrellas ve $\dd N=N\frac{\dd\Omega}{4\pi}$. Otro observador $K'$ se mueve con velocidad $\beta$ en dirección $x$. Encuentre $P(\theta',\phi')$ tal que $\dd N=P\,\dd\Omega'$, verifique la normalización y el caso $\beta=0$. ¿Hacia dónde se agrupan?
+\begin{solucion}
+Sea $\theta$ el ángulo entre $\hat{\vect x}$ y la dirección hacia una estrella en $K$. El fotón viaja en dirección $-\nv$: $u_x=-c\cos\theta$. Con la suma de velocidades al sistema $K'$: $u'_x=\frac{u_x-v}{1-vu_x/c^2}=-c\frac{\cos\theta+\beta}{1+\beta\cos\theta}$. Por lo tanto la dirección aparente $\theta'$ de la estrella cumple
+\[
+\cos\theta'=\frac{\cos\theta+\beta}{1+\beta\cos\theta}\quad\Longleftrightarrow\quad\cos\theta=\frac{\cos\theta'-\beta}{1-\beta\cos\theta'} .
+\]
+Diferenciando: $\dd\cos\theta=\frac{(1-\beta^2)}{(1-\beta\cos\theta')^2}\dd\cos\theta'$, y $\phi=\phi'$. Así
+\[
+\boxed{P(\theta',\phi')=\frac{N}{4\pi}\frac{1}{\gamma^2(1-\beta\cos\theta')^2}}
+\]
+Normalización: $\int P\dd\Omega'=\frac{N}{4\pi}(1-\beta^2)2\pi\int_{-1}^1\frac{\dd\mu'}{(1-\beta\mu')^2}=\frac{N}{2}(1-\beta^2)\frac{2}{1-\beta^2}=N$ \checkmark. Para $\beta=0$: $P=N/4\pi$ \checkmark. El máximo está en $\theta'=0$: las estrellas \textbf{se agrupan hacia la dirección del movimiento} (con densidad $\gamma^2(1+\beta)^2\approx4\gamma^2$ veces la media), y además se ven más azules (Doppler).
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig4_estrellas_cmb.pdf}
+\caption{Izquierda: Ejercicio 2. Derecha: Ejercicio 9, dipolo del CMB para la velocidad real del Sol.}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 4.3) Transformación de la aceleración}
+(a) Muestre que $a_x=\dfrac{a'_x}{\gamma^3\mathcal U^3}$ con $\mathcal U=1+vu'_x/c^2$ (y obtenga $a_y$). (b) Si $K'$ es el sistema de reposo instantáneo, $a'_\parallel=\gamma^3a_\parallel$, $a'_\perp=\gamma^2a_\perp$.
+\begin{solucion}
+\textbf{(a)} $u_x=\frac{u'_x+v}{\mathcal U}$. Diferenciando: $\dd u_x=\frac{\dd u'_x}{\mathcal U}-\frac{(u'_x+v)v\,\dd u'_x}{c^2\mathcal U^2}=\frac{\dd u'_x(1-v^2/c^2)}{\mathcal U^2}=\frac{\dd u'_x}{\gamma^2\mathcal U^2}$. Además $\dd t=\gamma(\dd t'+v\dd x'/c^2)=\gamma\mathcal U\dd t'$. Dividiendo:
+\[
+a_x=\frac{\dd u_x}{\dd t}=\frac{a'_x}{\gamma^3\mathcal U^3}.
+\]
+Análogamente, con $u_y=\frac{u'_y}{\gamma\mathcal U}$: $a_y=\frac{a'_y}{\gamma^2\mathcal U^2}-\frac{vu'_y}{c^2}\frac{a'_x}{\gamma^2\mathcal U^3}$.
+\textbf{(b)} En el sistema de reposo instantáneo $\vect u'=0$, $\mathcal U=1$: $a_\parallel=a'_\parallel/\gamma^3$ y $a_\perp=a'_\perp/\gamma^2$, es decir $a'_\parallel=\gamma^3a_\parallel$, $a'_\perp=\gamma^2a_\perp$. Sustituyendo en Larmor $P'=\frac{2q^2}{3c^3}(a'^2_\parallel+a'^2_\perp)$ y usando $P=P'$ se obtiene la fórmula de Larmor relativista.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.4) El viaje del cohete relativista}
+Un cohete parte de la Tierra con aceleración propia constante $g$; tras 10 años de tiempo propio invierte la aceleración y en 10 años más queda en reposo respecto de la Tierra; luego regresa del mismo modo (40 años de tiempo propio en total). (a) Muestre que $\frac{\dd}{\dd t}(\gamma\frac{\dd x}{\dd t})=g$. (b)--(d) Integre para obtener $\beta(t)$, $x(t)$ y la relación con el tiempo propio $\tau$. (e) ¿Qué distancia alcanzan? (f) ¿Cuánto dura el viaje para la Tierra? (g) Repita con $2g$.
+\begin{solucion}
+\textbf{(a)} En el sistema de reposo instantáneo la aceleración es $g$ (paralela): por el Ejercicio 3, $a=\ddot x=g/\gamma^3$. Como $\frac{\dd(\gamma\beta)}{\dd t}=\gamma^3\frac{\dd\beta}{\dd t}$, resulta $\frac{\dd}{\dd t}(\gamma\dot x)=g$.
+\textbf{(b)} $\gamma\beta=\frac{gt}{c}\Rightarrow\beta=\dfrac{gt/c}{\sqrt{1+(gt/c)^2}}$ (tiende a 1, nunca lo supera).
+\textbf{(c)} $x=\displaystyle\int_0^tc\beta\,\dd t=\frac{c^2}{g}\Big[\sqrt{1+(gt/c)^2}-1\Big]$ (hipérbola en el diagrama de Minkowski).
+\textbf{(d)} $\dd\tau=\dd t/\gamma=\frac{\dd t}{\sqrt{1+(gt/c)^2}}\Rightarrow\tau=\frac cg\,{\rm arcsinh}\frac{gt}{c}$, es decir
+\[
+t=\frac cg\sinh\frac{g\tau}{c},\qquad x=\frac{c^2}{g}\Big[\cosh\frac{g\tau}{c}-1\Big],\qquad\beta=\tanh\frac{g\tau}{c}.
+\]
+\textbf{(e)} Con $g=980$ cm\,s$^{-2}$: $c/g=0.97$ años, $g\tau/c=10.3$ para $\tau=10$ años. En la fase 1: $x_1=\frac{c^2}{g}(\cosh10.3-1)\approx1.48\times10^4$ años-luz. Por simetría, la fase de frenado recorre lo mismo: \textbf{distancia máxima $\approx3.0\times10^4$ años-luz} (¡del orden de la distancia al centro galáctico!).
+\textbf{(f)} En la fase 1, $t_1=\frac cg\sinh10.3\approx1.48\times10^4$ años. Las cuatro fases son simétricas: $t_{\rm total}=4t_1\approx5.9\times10^4$ años. Ningún amigo los recibirá.
+\textbf{(g)} Con $2g$: $g\tau/c=20.7$, $x_{\max}=2\frac{c^2}{2g}(\cosh20.7-1)\approx4.5\times10^8$ años-luz y $t_{\rm total}\approx9.0\times10^8$ años: la dependencia exponencial en $g\tau/c$ es dramática.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig4_cohete.pdf}
+\caption{Ejercicio 4: tiempo terrestre, distancia y velocidad durante la primera fase.}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 4.7) Movimiento superlumínico aparente}
+Un objeto emite una mancha (blob) con velocidad $v$ a un ángulo $\theta$ con la línea de visión. (a) Muestre que la velocidad transversal aparente es $v_{\rm app}=\dfrac{v\sin\theta}{1-(v/c)\cos\theta}$. (b) Muestre que puede exceder $c$, encuentre el ángulo del máximo y que $v_{\max}=\gamma v$.
+\begin{solucion}
+\textbf{(a)} La mancha emite en $t=0$ (posición inicial) y en $t=\Delta t$; en ese lapso se desplaza $v\Delta t\sin\theta$ transversalmente y $v\Delta t\cos\theta$ hacia el observador. La segunda señal recorre $v\Delta t\cos\theta$ menos, así que la separación de llegada es $\Delta t_{\rm obs}=\Delta t(1-\beta\cos\theta)$. Por lo tanto
+\[
+v_{\rm app}=\frac{v\Delta t\sin\theta}{\Delta t(1-\beta\cos\theta)}=\frac{v\sin\theta}{1-\beta\cos\theta}.
+\]
+\textbf{(b)} $\frac{\dd}{\dd\theta}\frac{\sin\theta}{1-\beta\cos\theta}=\frac{\cos\theta(1-\beta\cos\theta)-\beta\sin^2\theta}{(1-\beta\cos\theta)^2}=\frac{\cos\theta-\beta}{(\cdots)^2}=0\Rightarrow\cos\theta_m=\beta$. Allí $\sin\theta_m=1/\gamma$ y $v_{\max}=\frac{v/\gamma}{1-\beta^2}=\gamma v$. Como $\gamma\beta>1$ si $\beta>1/\sqrt2$, \textbf{se observa $v_{\rm app}>c$} sin violar la relatividad: es un efecto del tiempo de viaje de la luz. Ej.: 3C 273, $v_{\rm app}\approx10c\Rightarrow\gamma\gtrsim10$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig4_superluminal.pdf}
+\caption{Ejercicio 5: velocidad transversal aparente. Los puntos marcan el máximo $\gamma\beta$.}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 4.8) Velocidad relativa vía invariantes}
+Dos observadores con velocidades $\vect v_1$, $\vect v_2$ ($c=1$). Muestre que su velocidad relativa satisface $v^2=\dfrac{(1-\vect v_1\cdot\vect v_2)^2-(1-v_1^2)(1-v_2^2)}{(1-\vect v_1\cdot\vect v_2)^2}$.
+\begin{solucion}
+Cuadrivelocidades $U_i=\gamma_i(1,\vect v_i)$. El invariante $U_1\cdot U_2=-\gamma_1\gamma_2(1-\vect v_1\cdot\vect v_2)$. Evaluado en el sistema de reposo de 1, $U_1=(1,\vect0)$ y $U_2=\gamma(1,\vect v)$ con $v$ la velocidad relativa: $U_1\cdot U_2=-\gamma$. Igualando:
+\[
+\gamma=\gamma_1\gamma_2(1-\vect v_1\cdot\vect v_2)\ \Rightarrow\ v^2=1-\frac{1}{\gamma^2}=1-\frac{(1-v_1^2)(1-v_2^2)}{(1-\vect v_1\cdot\vect v_2)^2},
+\]
+que es la expresión pedida. (Comprobación: $\vect v_2=0\Rightarrow v=v_1$.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.10) Emisión isótropa en el sistema propio}
+Una partícula de masa $m$ y velocidad $\vect v$ en $K$ emite en su sistema propio $K'$ una energía $W'$ en forma de radiación isótropa. (a) ¿Hay fuerza de reacción? (b) ¿Cuál es el momento de la radiación en $K$? (c) ¿Se frena la partícula?
+\begin{solucion}
+\textbf{(a)} En $K'$ la radiación isótropa tiene momento total nulo: no hay retroceso, la partícula sigue en reposo en $K'$.
+\textbf{(b)} El cuadrimomento de la radiación en $K'$ es $(W'/c,\vect0)$. Transformando: $E_{\rm rad}=\gamma W'$, $\vect p_{\rm rad}=\gamma W'\vect v/c^2$ (dirigido hacia adelante).
+\textbf{(c)} No se frena: su velocidad es la misma en $K$ (sigue en reposo en $K'$). La conservación del momento se satisface porque la partícula pierde \emph{masa en reposo}: $m\to m-W'/c^2$, y su momento $\gamma m\vect v$ disminuye en $\gamma(W'/c^2)\vect v$, exactamente lo que se lleva la radiación. Energía: $\gamma mc^2$ disminuye en $\gamma W'$ \checkmark.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.11) Absorción de un fotón}
+Una partícula de masa $m$ en reposo absorbe un fotón de energía $h\nu$ y queda con masa $m'$ y velocidad $v'$. (a) Muestre que $\dfrac{m'}{m}=\Big(1+\dfrac{2h\nu}{mc^2}\Big)^{1/2}$. (b) Si la partícula se movía, vale lo mismo con $\nu\to\nu'$ (frecuencia Doppler en su sistema).
+\begin{solucion}
+\textbf{(a)} Cuadrimomento total conservado: $P^\mu_{\rm fin}=(mc+h\nu/c,\ h\nu/c)$. Su invariante es $-m'^2c^2$:
+\[
+m'^2c^2=\Big(mc+\frac{h\nu}{c}\Big)^2-\Big(\frac{h\nu}{c}\Big)^2=m^2c^2+2mh\nu\ \Rightarrow\ \frac{m'}{m}=\Big(1+\frac{2h\nu}{mc^2}\Big)^{1/2}.
+\]
+Velocidad: $\beta'=\frac{p c}{E}=\frac{h\nu}{mc^2+h\nu}$.
+\textbf{(b)} $m$ y $m'$ son invariantes; calculando en el sistema de reposo inicial de la partícula, el fotón tiene la frecuencia Doppler $\nu'=\gamma(1-\beta\cos\theta)\nu$ y se aplica (a) con $\nu'$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.13) Cuerpo negro visto en movimiento; dipolo del CMB}
+(a) Muestre que un observador que se mueve respecto de un campo de cuerpo negro de temperatura $T$ ve un cuerpo negro de temperatura $T'=\dfrac{T\sqrt{1-\beta^2}}{1+\beta\cos\theta'}$, donde $\theta'$ es el ángulo (en su sistema) entre su velocidad y la dirección de propagación de los fotones. (b) La isotropía del fondo de 2.7 K a $\lambda=3$ cm es de una parte en $10^3$; ¿cuál es la velocidad máxima de la Tierra respecto de ese fondo?
+\begin{solucion}
+\textbf{(a)} $I_\nu/\nu^3$ es invariante. Para un cuerpo negro $\frac{B_\nu(T)}{\nu^3}=\frac{2h}{c^2}\frac{1}{e^{h\nu/kT}-1}$ depende sólo de $\nu/T$. Si en $K$ es $B_\nu(T)$, en $K'$, a lo largo de cada rayo, $I'_{\nu'}/\nu'^3=B_\nu(T)/\nu^3$, que es un cuerpo negro con $\nu'/T'=\nu/T$, o sea $T'=T\nu'/\nu$. Con el Doppler para el observador que se mueve ($\nu'=\gamma\nu(1-\beta\cos\theta)$ y la inversa $\nu=\gamma\nu'(1+\beta\cos\theta')$):
+\[
+T'=\frac{T}{\gamma(1+\beta\cos\theta')}=\frac{T\sqrt{1-\beta^2}}{1+\beta\cos\theta'} .
+\]
+Los fotones que vienen de frente ($\theta'=\pi$, mirando hacia adelante) se ven más calientes: $T'_{\max}=T\sqrt{\frac{1+\beta}{1-\beta}}$.
+\textbf{(b)} A primer orden, $T'\approx T(1-\beta\cos\theta')$, así que $\frac{T_{\max}-T_{\min}}{T_{\max}+T_{\min}}\approx\beta$. A 3 cm, $h\nu/kT=\frac{(6.63\times10^{-27})(10^{10})}{(1.38\times10^{-16})(2.7)}\approx0.18\ll1$: régimen de Rayleigh–Jeans, $I\propto T$, de modo que la anisotropía en intensidad es la misma, $\beta$. Luego $\beta\lesssim10^{-3}\Rightarrow v\lesssim300$ km/s. (Hoy se mide el dipolo: $\Delta T\approx3.4$ mK, $v\approx370$ km/s.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.14) Potencia radiada en términos de la fuerza}
+Muestre que $P=\dfrac{2e^2}{3m^2c^3}(F_\parallel^2+\gamma^2F_\perp^2)$.
+\begin{solucion}
+$\vect p=\gamma m\vect v$. Para fuerza paralela $\dot\gamma=\gamma^3\beta\dot\beta$ y $\frac{\dd(\gamma v)}{\dd t}=\gamma^3\dot v$: $F_\parallel=\gamma^3ma_\parallel$. Para fuerza perpendicular $|\vect v|$ (y $\gamma$) no cambia: $F_\perp=\gamma ma_\perp$. Sustituyendo en $P=\frac{2e^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$:
+\[
+P=\frac{2e^2}{3c^3}\gamma^4\Big(\frac{F_\perp^2}{\gamma^2m^2}+\gamma^2\frac{F_\parallel^2}{\gamma^6m^2}\Big)=\frac{2e^2}{3m^2c^3}\big(F_\parallel^2+\gamma^2F_\perp^2\big).
+\]
+La fuerza perpendicular es $\gamma^2$ veces más eficaz para producir radiación $\Rightarrow$ en aceleradores lineales la pérdida radiativa es despreciable, mientras que en campos magnéticos (sincrotrón) domina.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Pulso de un protón relativista que pasa junto a un electrón}
+Un protón con $\gamma=10$ pasa a $b=10^{-8}$ cm de un electrón en reposo. Estime el campo máximo, la duración del pulso y la energía máxima de los ``fotones virtuales'' asociados.
+\begin{solucion}
+$E_{\max}=\gamma e/b^2=10\times4.8\times10^{-10}/10^{-16}=4.8\times10^{7}$ statvolt/cm. Duración $\Delta t\sim b/(\gamma c)=10^{-8}/(3\times10^{11})\approx3\times10^{-20}$ s. El espectro es plano hasta $\omega_{\max}\sim\gamma c/b=3\times10^{19}$ s$^{-1}$, es decir $\hbar\omega_{\max}\approx3\times10^{-8}$ erg $\approx20$ keV (rayos X). Para el electrón, el paso del protón equivale a una ráfaga de radiación con espectro $\frac{\dd W}{\dd A\dd\omega}\approx\frac{e^2}{\pi^2b^2c^2}$ hasta $\omega_{\max}$: base del método de Weizsäcker–Williams.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Amplificación Doppler en un chorro}
+Una mancha en un chorro tiene $\beta=0.99$ y se mueve a $\theta=10^\circ$ de la línea de visión. Calcule $\gamma$, el factor Doppler $\mathcal D$, la frecuencia observada de una línea emitida a $\nu'$, el factor de compresión temporal y la amplificación de la intensidad específica a frecuencia observada fija si $I'_{\nu'}\propto\nu'^{-\alpha}$ con $\alpha=0.7$.
+\begin{solucion}
+$\gamma=1/\sqrt{1-0.9801}=7.09$. $1-\beta\cos\theta=1-0.99\times0.9848=0.0250$, luego $\mathcal D=\frac{1}{7.09\times0.0250}=5.6$. Frecuencia observada $\nu=5.6\,\nu'$. Tiempos: $\Delta t_{\rm obs}=\Delta t'/\mathcal D$ (variabilidad 5.6 veces más rápida). Intensidad: por la invariancia de $I_\nu/\nu^3$, $I_\nu(\nu)=\mathcal D^3I'_{\nu'}(\nu/\mathcal D)=\mathcal D^3\,\mathcal D^{\alpha}\,I'_{\nu'}(\nu)=\mathcal D^{3+\alpha}I'(\nu)\approx5.6^{3.7}\approx580$. Un chorro que se aleja ($\theta=170^\circ$) tendría $\mathcal D=1/[7.09(1+0.975)]=0.071$ y se atenúa $\sim10^{-4}$: explica los chorros \emph{unilaterales}. Además, aquí $v_{\rm app}=\frac{0.99\sin10^\circ}{0.025}c=6.9c$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Transformación de campos: carga en reposo vista en movimiento}
+En $K'$ una carga en reposo produce $\E'=q\vect r'/r'^3$, $\B'=0$. Usando las transformaciones de los campos, muestre que en $K$ (donde la carga se mueve con $\vect v$) hay un campo magnético $\B=\vb\times\E$ y verifique que $E^2-B^2$ es invariante en el punto de máximo acercamiento.
+\begin{solucion}
+La transformación inversa ($K'\to K$, cambiando $\vb\to-\vb$) da $\B_\perp=\gamma(\B'_\perp+\vb\times\E')=\gamma\vb\times\E'_\perp$ y $\E_\perp=\gamma\E'_\perp$, $\E_\parallel=\E'_\parallel$. Como $\vb\times\E=\vb\times\E_\perp=\gamma\vb\times\E'_\perp$, resulta $\B=\vb\times\E$ \checkmark (para el observador del texto: $B_y=\beta E_z$). En el punto de máximo acercamiento: $E'=q/b^2$, $B'=0$ $\Rightarrow E'^2-B'^2=q^2/b^4$. En $K$: $E_z=\gamma q/b^2$, $B_y=\beta\gamma q/b^2$, $E^2-B^2=\gamma^2(1-\beta^2)q^2/b^4=q^2/b^4$ \checkmark.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Mezclar los ángulos: en $\omega=\omega'/[\gamma(1-\beta\cos\theta)]$ el ángulo es el del \emph{observador}; con el de la fuente es $\omega=\gamma(1+\beta\cos\theta')\omega'$.
+\item Olvidar el factor $(1-\beta\cos\theta)$ de la compresión temporal (no es sólo dilatación $\gamma$): es el que produce $v_{\rm app}>c$ y el beaming de potencia recibida.
+\item Usar $P$ emitida en lugar de recibida en la distribución angular: difieren en un factor $(1-\beta\mu)^{-1}$.
+\item Suponer que $I_\nu$ es invariante: lo es $I_\nu/\nu^3$.
+\item Aplicar Larmor no relativista a partículas con $\gamma\gg1$: falta $\gamma^4$ o $\gamma^6$.
+\end{itemize}
+\end{nota}
+
+\end{document}
