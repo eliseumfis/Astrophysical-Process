@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~7 --- Dispersión Compton}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 7}{Dispersión Compton y Compton inverso}{dispersión de Compton y Compton inverso (R\&L \S7.1--7.7).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+La dispersión de Thomson (Cap.~3) supone fotones de baja energía y electrones en reposo: no hay intercambio de energía. El Capítulo~7 levanta ambas hipótesis.
+\begin{enumerate}
+  \item \textbf{Efecto Compton} (electrón en reposo, fotón energético): el fotón \emph{cede} energía por el retroceso, $\epsilon_1=\epsilon/[1+\frac{\epsilon}{mc^2}(1-\cos\theta)]$, y la sección eficaz cae por debajo de $\sigma_T$ para $\epsilon\gtrsim mc^2$ (\textbf{Klein–Nishina}).
+  \item \textbf{Compton inverso} (electrón rápido, fotón blando): en el sistema del electrón el fotón tiene energía $\sim\gamma\epsilon$; se dispersa casi elásticamente (Thomson) y al volver al laboratorio gana otro factor $\gamma$. Resultado: \fbox{$\epsilon_1\sim\gamma^2\epsilon$} (en promedio $\frac43\gamma^2\epsilon$, máximo $4\gamma^2\epsilon$). Un electrón con $\gamma=10^4$ convierte fotones del CMB en rayos X.
+  \item \textbf{Potencia}: $P_{\rm compt}=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$, \emph{idéntica} en forma a la sincrotrón con $U_B\to U_{\rm ph}$: $\dfrac{P_{\rm sinc}}{P_{\rm compt}}=\dfrac{U_B}{U_{\rm ph}}$.
+  \item \textbf{Espectro}: para electrones en ley de potencias $\gamma^{-p}$, el espectro dispersado es $\propto\epsilon_1^{-(p-1)/2}$, el mismo índice que el sincrotrón.
+  \item \textbf{Dispersiones múltiples} en un gas térmico: cada dispersión cambia la energía en $\frac{\Delta\epsilon}{\epsilon}=\frac{4kT-\epsilon}{mc^2}$ (los fotones ganan si $\epsilon<4kT$). El \textbf{parámetro de Compton} $y=\frac{4kT}{mc^2}\max(\tau_{es},\tau_{es}^2)$ decide si el espectro cambia ($y\gtrsim1$: \emph{Comptonización}). La evolución detallada la da la \textbf{ecuación de Kompaneets}; los regímenes son cuerpo negro modificado, espectro de Wien saturado y leyes de potencias no saturadas.
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $\lambda_1-\lambda=\lambda_c(1-\cos\theta)$, $\lambda_c=h/mc=0.0243$ Å; \ $\epsilon_1\approx\frac43\gamma^2\epsilon$; \ $P=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$; \ $P_s/P_c=U_B/U_{\rm ph}$; \ $s=\frac{p-1}{2}$; \ $\frac{\Delta\epsilon}{\epsilon}=\frac{4kT-\epsilon}{mc^2}$; \ $y=\frac{4kT}{mc^2}\max(\tau,\tau^2)$; \ $\epsilon_f\approx\epsilon_ie^y$.
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig7_sed.pdf}
+\caption{Aplicación emblemática: la SED de dos jorobas de un blazar; los mismos electrones producen sincrotrón y, por Compton inverso, fotones $\sim\gamma^2$ veces más energéticos.}
+\end{figure}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Dispersión por electrones en reposo (\S7.1)}
+Para $h\nu\ll mc^2$ vale Thomson: $\epsilon_1=\epsilon$, $\frac{\dd\sigma_T}{\dd\Omega}=\frac12r_0^2(1+\cos^2\theta)$, $\sigma_T=\frac{8\pi}{3}r_0^2$.
+
+\paragraph{Cinemática.} El fotón tiene momento $\epsilon/c$. Conservando el cuadrimomento, $P_{\gamma i}+P_{ei}=P_{\gamma f}+P_{ef}$, y eliminando el electrón final (elevar al cuadrado $P_{ef}=P_{\gamma i}+P_{ei}-P_{\gamma f}$):
+\begin{equation}
+\boxed{\epsilon_1=\frac{\epsilon}{1+\frac{\epsilon}{mc^2}(1-\cos\theta)}},\qquad
+\boxed{\lambda_1-\lambda=\lambda_c(1-\cos\theta)},\quad \lambda_c=\frac{h}{mc}=0.02426\ \text{Å}.
+\end{equation}
+El cambio es del orden de $\lambda_c$: despreciable si $\lambda\gg\lambda_c$. Máximo a $\theta=\pi$: $\epsilon_1=\epsilon/(1+2\epsilon/mc^2)$, que tiende a $mc^2/2$ para $\epsilon\gg mc^2$.
+
+\paragraph{Sección eficaz de Klein–Nishina} (radiación no polarizada; resultado de la electrodinámica cuántica):
+\begin{equation}
+\frac{\dd\sigma}{\dd\Omega}=\frac{r_0^2}{2}\frac{\epsilon_1^2}{\epsilon^2}\Big(\frac{\epsilon}{\epsilon_1}+\frac{\epsilon_1}{\epsilon}-\sin^2\theta\Big),
+\end{equation}
+\begin{equation}
+\sigma=\sigma_T\frac34\Big[\frac{1+x}{x^3}\Big\{\frac{2x(1+x)}{1+2x}-\ln(1+2x)\Big\}+\frac{1}{2x}\ln(1+2x)-\frac{1+3x}{(1+2x)^2}\Big],\quad x\equiv\frac{h\nu}{mc^2},
+\end{equation}
+\begin{equation}
+\sigma\approx\sigma_T\Big(1-2x+\frac{26x^2}{5}+\dots\Big)\ (x\ll1),\qquad \sigma\approx\frac38\sigma_T\,x^{-1}\Big(\ln2x+\frac12\Big)\ (x\gg1).
+\end{equation}
+Efecto principal: \textbf{reducir} la sección eficaz a altas energías y concentrar la dispersión hacia adelante.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig7_klein_nishina.pdf}
+\caption{Klein–Nishina: sección eficaz total y diferencial. Para $x\to0$ se recupera Thomson, simétrico adelante–atrás.}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.6\textwidth]{fig7_desplazamiento.pdf}
+\caption{Energía del fotón dispersado por un electrón en reposo.}
+\end{figure}
+
+\paragraph{Electrones en movimiento: transferencia de energía.} Sean $K$ el laboratorio y $K'$ el reposo del electrón. Por Doppler (Cap.~4):
+\begin{equation}
+\epsilon'=\epsilon\gamma(1-\beta\cos\theta),\qquad \epsilon_1=\epsilon'_1\gamma(1+\beta\cos\theta'_1),\qquad \epsilon_1'\approx\epsilon'\Big[1-\frac{\epsilon'}{mc^2}(1-\cos\Theta)\Big].
+\end{equation}
+Si $\gamma\epsilon\ll mc^2$ (Thomson en $K'$), las energías están en razón $\epsilon:\epsilon'\!:\epsilon_1\approx1:\gamma:\gamma^2$ (los ángulos típicos son $\sim\pi/2$). Esto es el \textbf{Compton inverso}: un fotón de baja energía se convierte en uno de alta energía. Si $\gamma\epsilon\gtrsim mc^2$, actúan los dos efectos cuánticos (retroceso y Klein–Nishina) y $\epsilon_1\lesssim\gamma mc^2+\epsilon$ (conservación de energía).
+
+\subsection{Potencia de Compton inverso para una dispersión (\S7.2)}
+Para un campo de fotones isótropo de densidad $n(\epsilon)$ y usando que $v\,\dd\epsilon/\epsilon$ es invariante (con $v\,\dd\epsilon=n\,\dd^3p$) y que la potencia emitida es invariante:
+\[
+\frac{\dd E_1}{\dd t}=c\sigma_T\gamma^2\int(1-\beta\cos\theta)^2\epsilon v\,\dd\epsilon,\qquad\avg{(1-\beta\cos\theta)^2}=1+\frac13\beta^2 .
+\]
+Restando la energía de los fotones iniciales, $c\sigma_TU_{\rm ph}$, y usando $\gamma^2-1=\gamma^2\beta^2$:
+\begin{equation}
+\boxed{P_{\rm compt}=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}},\qquad U_{\rm ph}=\int\epsilon v\,\dd\epsilon .
+\end{equation}
+Con la corrección de transferencia de energía en el sistema propio: $P_{\rm compt}=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}\Big[1-\frac{63}{10}\frac{\gamma\avg{\epsilon^2}}{mc^2\avg\epsilon}\Big]$.
+\begin{itemize}
+  \item Comparación con sincrotrón ($P_{\rm sinc}=\frac43\sigma_Tc\gamma^2\beta^2U_B$):
+  \begin{equation}
+  \boxed{\frac{P_{\rm sinc}}{P_{\rm compt}}=\frac{U_B}{U_{\rm ph}}}
+  \end{equation}
+  válido para cualquier velocidad, siempre que haya Thomson en el sistema del electrón.
+  \item Ley de potencias $N(\gamma)=C\gamma^{-p}$, $\gamma_{\min}<\gamma<\gamma_{\max}$: $P_{\rm tot}=\frac43\sigma_TcU_{\rm ph}C(3-p)^{-1}(\gamma_{\max}^{3-p}-\gamma_{\min}^{3-p})$.
+  \item Electrones térmicos no relativistas ($\avg{\beta^2}=3kT/mc^2$): $P_{\rm tot}=\Big(\dfrac{4kT}{mc^2}\Big)c\sigma_Tn_eU_{\rm ph}$.
+\end{itemize}
+
+\subsection{Espectros de Compton inverso para una dispersión (\S7.3)}
+\paragraph{Fotones monoenergéticos, electrones de un solo $\beta$.} Con dispersión isótropa y elástica en $K'$, la función de emisión del haz es una función ``triangular'' entre $\epsilon_1/\epsilon_0=\frac{1-\beta}{1+\beta}$ y $\frac{1+\beta}{1-\beta}$ (Fig.~\ref{fig:esp1}). Conserva el número de fotones y su energía media aumenta en $\frac43\gamma^2\beta^2\epsilon_0$ por dispersión.
+
+\paragraph{Límite ultrarrelativista.} Con $x\equiv\dfrac{\epsilon_1}{4\gamma^2\epsilon_0}$:
+\begin{equation}
+j(\epsilon_1)=\frac{3N\sigma_TF_0}{4\gamma^2\epsilon_0}f(x),\qquad f_{\rm iso}(x)=\frac23(1-x),\qquad f_{\rm exacto}(x)=2x\ln x+x+1-2x^2\quad(0<x<1).
+\end{equation}
+La energía máxima es $\epsilon_{1,\max}=4\gamma^2\epsilon_0$ (choque frontal y retro-dispersión) y la media $\frac43\gamma^2\epsilon_0$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig7_espectro_simple.pdf}
+\caption{Espectros de una dispersión: forma universal $f(x)$ para $\gamma\gg1$ (izquierda) y casos de $\beta$ moderado (derecha).}\label{fig:esp1}
+\end{figure}
+
+\paragraph{Electrones en ley de potencias.} Para $N(\gamma)=C\gamma^{-p}$ y un espectro de fotones $v(\epsilon)$ con energía típica $\bar\epsilon$:
+\begin{equation}
+\frac{\dd E}{\dd V\,\dd t\,\dd\epsilon_1}=\pi cr_0^2CA(p)\,\epsilon_1^{-(p-1)/2}\int\epsilon^{(p-1)/2}v(\epsilon)\dd\epsilon,\qquad A(p)=2^{p+3}\frac{p^2+4p+11}{(p+3)^2(p+5)(p+1)},
+\end{equation}
+\begin{equation}
+\boxed{s=\frac{p-1}{2}}\qquad\text{(igual que en sincrotrón), válido para }4\gamma_{\min}^2\bar\epsilon\ll\epsilon_1\ll4\gamma_{\max}^2\bar\epsilon .
+\end{equation}
+Para fotones de cuerpo negro:
+\[
+\frac{\dd E}{\dd V\dd t\dd\epsilon_1}=\frac{C8\pi^2r_0^2}{h^3c^2}(kT)^{(p+5)/2}F(p)\,\epsilon_1^{-(p-1)/2},\qquad F(p)=A(p)\,\Gamma\Big(\frac{p+5}{2}\Big)\zeta\Big(\frac{p+5}{2}\Big).
+\]
+
+\subsection{Dispersiones repetidas en un medio térmico: parámetro $y$ (\S7.4)}
+Definición:
+\begin{equation}
+y\equiv\Big(\begin{array}{c}\text{cambio fraccional medio}\\\text{de energía por dispersión}\end{array}\Big)\times\Big(\begin{array}{c}\text{número medio}\\\text{de dispersiones}\end{array}\Big).
+\end{equation}
+Si $y\gtrsim1$ cambian significativamente la energía y el espectro.
+
+\paragraph{Cambio de energía por dispersión.} No relativista: retroceso $\frac{\Delta\epsilon}{\epsilon}=-\frac{\epsilon}{mc^2}$ más una ganancia por Doppler $\frac{\alpha kT}{mc^2}$. El coeficiente $\alpha$ se fija pidiendo que en equilibrio (distribución de Wien/Bose–Einstein, $\avg\epsilon=3kT$, $\avg{\epsilon^2}=12(kT)^2$) no haya transferencia neta: $\alpha=4$. Así
+\begin{equation}
+\boxed{(\Delta\epsilon)_{NR}=\frac{\epsilon}{mc^2}\big(4kT-\epsilon\big)}
+\end{equation}
+Si $\epsilon<4kT$ el fotón gana energía (Compton inverso); si $\epsilon>4kT$ la cede a los electrones. Ultrarrelativista: $(\Delta\epsilon)_R\approx\frac43\gamma^2\epsilon$ con $\avg{\gamma^2}=12(kT/mc^2)^2$, es decir $(\Delta\epsilon)_R\approx16\epsilon(kT/mc^2)^2$.
+
+\paragraph{Número de dispersiones.} Por la caminata aleatoria del Cap.~1: $N\approx\max(\tau_{es},\tau_{es}^2)$, con $\tau_{es}\approx\rho\kappa_{es}R$ y $\kappa_{es}=\sigma_T/m_p=0.40$ cm$^2$/g (H ionizado). Por lo tanto
+\begin{equation}
+\boxed{y_{NR}=\frac{4kT}{mc^2}\max(\tau_{es},\tau_{es}^2)},\qquad y_R=16\Big(\frac{kT}{mc^2}\Big)^2\max(\tau_{es},\tau_{es}^2).
+\end{equation}
+Un fotón blando ($\epsilon_i\ll kT$) sale con $\epsilon_f\approx\epsilon_ie^{y}$ (mientras $\epsilon_f\lesssim4kT$). Con absorción, se usa una profundidad efectiva $\tau_*(\nu)\approx\big[\kappa_{es}/\kappa_a(\nu)\big]^{1/2}/(1+\kappa_a/\kappa_{es})^{1/2}$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.6\textwidth]{fig7_amplificacion.pdf}
+\caption{Ganancia de energía $e^y$ de un fotón blando en una nube térmica; aumenta muy rápido con $\tau_{es}$ cuando $\tau_{es}>1$.}
+\end{figure}
+
+\subsection{Dispersiones repetidas por electrones relativistas de baja $\tau$ (\S7.5)}
+Amplificación media por dispersión $A=\epsilon_1/\epsilon\approx\frac43\avg{\gamma^2}=16(kT/mc^2)^2$. Tras $k$ dispersiones $\epsilon_k\approx\epsilon_iA^k$, con probabilidad $\sim\tau_{es}^k$. Eliminando $k$:
+\begin{equation}
+I(\epsilon_k)\approx I(\epsilon_i)\Big(\frac{\epsilon_k}{\epsilon_i}\Big)^{-\alpha},\qquad \alpha=\frac{-\ln\tau_{es}}{\ln A}:
+\end{equation}
+\textbf{una ley de potencias producida por electrones térmicos} (no hace falta una distribución no térmica). La amplificación es importante si $\alpha\lesssim1$, es decir $A\tau_{es}\gtrsim1$ ($\Leftrightarrow y_R\gtrsim1$).
+
+\subsection{Electrones no relativistas: la ecuación de Kompaneets (\S7.6)}
+Para la densidad de ocupación de fotones $n(\omega)$ isótropa, la ecuación de Boltzmann con dispersión (incluyendo emisión estimulada, factores $1+n$) se expande a segundo orden en el pequeño cambio de energía $\Delta=\hbar(\omega_1-\omega)/kT$ (Fokker–Planck). Con $x=\hbar\omega/kT$ y $t_c=n_e\sigma_Tct$ (tiempo en unidades del tiempo entre dispersiones):
+\begin{equation}
+\boxed{\frac{\partial n}{\partial t_c}=\Big(\frac{kT}{mc^2}\Big)\frac{1}{x^2}\frac{\partial}{\partial x}\Big[x^4\Big(\frac{\partial n}{\partial x}+n+n^2\Big)\Big]}
+\end{equation}
+\begin{itemize}
+  \item $\partial n/\partial x$: difusión en energía por efecto Doppler (calentamiento); $n$: retroceso (enfriamiento); $n^2$: emisión estimulada.
+  \item Conserva el número de fotones ($\int nx^2\dd x$). Solución estacionaria: Bose–Einstein $n=1/(e^{x+\mu}-1)$; si $n\ll1$, Wien $n\propto e^{-x}$.
+  \item Fotones blandos: la energía total crece como $E(t)\approx E(0)\exp\big(\frac{4kT}{mc^2}t_c\big)$, análogo a $\epsilon_f=\epsilon_ie^y$.
+  \item Ingredientes de la deducción (Prob.~7.4): $\Delta=\frac{x\,\vect p\cdot(\nv_1-\nv)}{mc}+O(kT/mc^2)$ y $I_2=\avg{\Delta^2}$-integral $=2x^2n_e\sigma_T\frac{kT}{mc^2}$, más conservación del número de fotones y equilibrio Bose–Einstein para fijar el término de primer orden.
+\end{itemize}
+
+\subsection{Regímenes espectrales (\S7.7)}
+Medio térmico con emisión/absorción libre–libre y dispersión. Frecuencias características: $x_0$ (donde $\kappa_{ff}=\kappa_{es}$), $x_t$ (donde el medio se vuelve efectivamente delgado) y $x_{\rm coh}$ (donde $y(\nu)=1$).
+\begin{itemize}
+  \item \textbf{$y\ll1$: cuerpo negro modificado.} Sólo dispersión coherente: $I_\nu\approx\dfrac{2B_\nu}{1+\sqrt{(\kappa_{ff}+\kappa_{es})/\kappa_{ff}}}$; para $\kappa_{es}\gg\kappa_{ff}$, $I_\nu\approx2B_\nu\sqrt{\kappa_{ff}/\kappa_{es}}\propto\nu$ en vez de $\nu^2$ (RJ).
+  \item \textbf{$y\gg1$: Comptonización saturada.} Los fotones alcanzan el equilibrio con los electrones: \textbf{espectro de Wien} $I_\nu^W=\frac{2h\nu^3}{c^2}e^{-\alpha}e^{-h\nu/kT}$, con energía media $3kT$. La potencia bremsstrahlung se amplifica por $A(\rho,T)=\frac34[\ln(2.25/x_{\rm coh})]^2$.
+  \item \textbf{$y\sim1$: Comptonización no saturada} con fuente de fotones blandos: $n\propto x^m$, $I_\nu\propto\nu^{3+m}$ con
+  \begin{equation}
+  m(m+3)-\frac4y=0\quad\Rightarrow\quad\boxed{m=-\frac32\pm\sqrt{\frac94+\frac4y}}
+  \end{equation}
+  (raíz $+$ si $y\gg1$, raíz $-$ si $y\ll1$); y corte exponencial para $h\nu\gtrsim kT$. La pendiente y el corte dan $T$ y $\tau_{es}$ (espectros de rayos X de binarias y núcleos activos).
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig7_comptonizacion.pdf}
+\caption{Comptonización no saturada: leyes de potencias $I_\nu\propto\nu^{3+m}$ con corte en $kT$, que tienden al espectro de Wien cuando $y\to\infty$.}
+\end{figure}
+
+\subsection{Complemento: aplicaciones astrofísicas}
+\begin{itemize}
+  \item \textbf{Efecto Sunyaev–Zel'dovich}: los fotones del CMB atraviesan el gas caliente de un cúmulo ($kT\sim5$--$10$ keV, $\tau_{es}\sim10^{-2}$); con $y_{SZ}=\int\frac{kT}{mc^2}n_e\sigma_T\dd\ell$, en RJ $\Delta T/T=-2y_{SZ}$ (decremento) y exceso a $\nu>218$ GHz.
+  \item \textbf{Catástrofe Compton}: en una fuente sincrotrón compacta los propios fotones sincrotrón son dispersados (autocompton, SSC); si $T_b\gtrsim10^{12}$ K, $U_{\rm ph}>U_B$ y las pérdidas Compton dominan $\Rightarrow$ límite $T_b\lesssim10^{12}$ K.
+  \item \textbf{Pérdidas sobre el CMB}: $U_{\rm CMB}=4.2\times10^{-13}(1+z)^4$ erg/cm$^3$, equivalente a un campo $B_{\rm CMB}=3.25(1+z)^2\,\mu$G.
+  \item \textbf{Coronas de discos de acreción}: electrones a $kT\sim100$ keV comptonizan fotones del disco y producen colas de ley de potencias en rayos X.
+\end{itemize}
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Compton en reposo y Klein–Nishina}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\epsilon_1=\dfrac{\epsilon}{1+\frac{\epsilon}{mc^2}(1-\cos\theta)}$ & $\lambda_1-\lambda=\lambda_c(1-\cos\theta)$, \ $\lambda_c=0.0243$ Å\\
+$\dfrac{\dd\sigma}{\dd\Omega}=\dfrac{r_0^2}{2}\dfrac{\epsilon_1^2}{\epsilon^2}\Big(\dfrac{\epsilon}{\epsilon_1}+\dfrac{\epsilon_1}{\epsilon}-\sin^2\theta\Big)$ & $\sigma\approx\sigma_T(1-2x)$ ($x\ll1$); \ $\sigma\approx\frac38\sigma_Tx^{-1}(\ln2x+\frac12)$\\
+$\epsilon'=\gamma\epsilon(1-\beta\cos\theta)$, \ $\epsilon_1=\gamma\epsilon'_1(1+\beta\cos\theta'_1)$ & Thomson en $K'$ si $\gamma\epsilon\ll mc^2$\\
+$\epsilon:\epsilon':\epsilon_1\approx1:\gamma:\gamma^2$ & $\epsilon_{1,\max}=4\gamma^2\epsilon$, \ $\avg{\epsilon_1}=\frac43\gamma^2\epsilon$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Potencia y espectro de una dispersión}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$P_{\rm compt}=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$ & $P_{\rm sinc}/P_{\rm compt}=U_B/U_{\rm ph}$\\
+Térmico NR: $P=\frac{4kT}{mc^2}c\sigma_Tn_eU_{\rm ph}$ & $N\propto\gamma^{-p}\Rightarrow j(\epsilon_1)\propto\epsilon_1^{-(p-1)/2}$\\
+$f(x)=2x\ln x+x+1-2x^2$, \ $x=\dfrac{\epsilon_1}{4\gamma^2\epsilon_0}$ & $f_{\rm iso}=\frac23(1-x)$\\
+$U_{\rm CMB}=4.2\times10^{-13}(1+z)^4$ erg/cm$^3$ & $\avg{\epsilon_{\rm CMB}}=2.7kT=6.3\times10^{-4}$ eV
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Dispersiones múltiples}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\dfrac{\Delta\epsilon}{\epsilon}=\dfrac{4kT-\epsilon}{mc^2}$ (NR) & $\dfrac{\Delta\epsilon}{\epsilon}\approx\frac43\avg{\gamma^2}=16\Big(\dfrac{kT}{mc^2}\Big)^2$ (R)\\
+$N_{\rm disp}\approx\max(\tau_{es},\tau_{es}^2)$, \ $\kappa_{es}=0.40$ cm$^2$/g & $y=\dfrac{4kT}{mc^2}\max(\tau,\tau^2)$; \ $\epsilon_f\approx\epsilon_ie^y$\\
+$\alpha=-\ln\tau_{es}/\ln A$, \ $A=16(kT/mc^2)^2$ & Kompaneets: $\partial_{t_c}n=\frac{kT}{mc^2}x^{-2}\partial_x[x^4(n'+n+n^2)]$\\
+Wien: $I_\nu=\frac{2h\nu^3}{c^2}e^{-\alpha}e^{-h\nu/kT}$ & $I_\nu\propto\nu^{3+m}$, \ $m=-\frac32\pm\sqrt{\frac94+\frac4y}$\\
+SZ: $y_{SZ}=\frac{kT}{mc^2}\tau_{es}$, \ $\Delta T/T=-2y_{SZ}$ (RJ) & $m_ec^2=511$ keV; \ $T_b\lesssim10^{12}$ K
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--4 son los problemas del final del Capítulo~7 del libro; los restantes son complementarios.
+
+\begin{ejercicio}{(R\&L 7.1) Comptonización de fotones blandos}
+Una nube de electrones no relativistas a temperatura $T$ es gruesa a la dispersión ($\tau_{es}\gg1$) y muy delgada a la absorción. Se inyectan fotones blandos de energía $\epsilon_i\ll kT$ que salen con energía $\epsilon_f\gg\epsilon_i$; $\epsilon_f$ crece rápidamente con $\tau_{es}$ hasta un valor crítico $\tau_{\rm crit}$ en que el proceso ``satura''. (a) Expresión aproximada para $\epsilon_f(\epsilon_i,\tau_{es},T)$. (b) $\tau_{\rm crit}$. (c) Un solo parámetro que determine si el Compton inverso es importante.
+\begin{solucion}
+\textbf{(a)} Para $\epsilon\ll4kT$, cada dispersión multiplica la energía por $1+\frac{4kT}{mc^2}$. En un medio grueso el fotón sufre $N\approx\tau_{es}^2$ dispersiones antes de escapar:
+\[
+\epsilon_f\approx\epsilon_i\Big(1+\frac{4kT}{mc^2}\Big)^{\tau_{es}^2}\approx\epsilon_i\exp\Big(\frac{4kT}{mc^2}\tau_{es}^2\Big)=\epsilon_ie^{y}.
+\]
+\textbf{(b)} La ganancia se detiene cuando $\epsilon\to4kT$ (allí $\Delta\epsilon=0$; los fotones alcanzan la distribución de Wien con $\avg\epsilon=3kT$). Saturación: $\epsilon_ie^{y}\approx4kT$:
+\[
+\tau_{\rm crit}\approx\Big[\frac{mc^2}{4kT}\ln\Big(\frac{4kT}{\epsilon_i}\Big)\Big]^{1/2}.
+\]
+\textbf{(c)} El parámetro de Compton $y=\frac{4kT}{mc^2}\tau_{es}^2$ (o $\max(\tau,\tau^2)$): Compton inverso importante si $y\gtrsim1$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 7.2) Fuente de rayos X: cota sobre la masa}
+Para la fuente del Prob.~5.2 ($kT\approx30$ keV, $\tau_{es}\approx9(M/M_\odot)^{-1/2}$), determine la masa central mínima para que los efectos de Compton inverso en el mecanismo de emisión sean despreciables.
+\begin{solucion}
+$\frac{4kT}{mc^2}=\frac{4\times30}{511}=0.235$. Si $\tau_{es}>1$: $y=0.235\,\tau_{es}^2<1\Rightarrow\tau_{es}<2.06$. Con $\tau_{es}=9.3(M/M_\odot)^{-1/2}$:
+\[
+\Big(\frac{M}{M_\odot}\Big)^{1/2}>\frac{9.3}{2.06}\ \Rightarrow\ M\gtrsim20\,M_\odot .
+\]
+(Si $\tau_{es}<1$, $y=0.235\,\tau_{es}<1$ automáticamente.) Para masas menores el espectro estaría comptonizado y no se podría interpretar como bremsstrahlung puro.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 7.3) Validez del límite de Thomson}
+Muestre que la energía del fotón en el sistema del electrón es $\ll mc^2$ para: (a) electrones con $\gamma\sim10^4$ dispersando fotones sincrotrón producidos en $B\sim0.1$ G (fuentes de radio compactas); (b) electrones con $\gamma\sim10^4$ dispersando fotones del CMB (3 K).
+\begin{solucion}
+En el sistema del electrón $\epsilon'\sim\gamma\epsilon$.
+\textbf{(a)} Fotones sincrotrón de electrones con $\gamma\sim10^4$: $\nu\approx4.2\times10^6\gamma^2B=4.2\times10^{13}$ Hz, $\epsilon=h\nu\approx0.17$ eV. Entonces $\epsilon'\approx10^4\times0.17$ eV $=1.7$ keV $\approx3.4\times10^{-3}mc^2\ll mc^2$ \checkmark.
+\textbf{(b)} $\epsilon\approx2.7kT=2.7(8.6\times10^{-5})(2.7)$ eV $=6.3\times10^{-4}$ eV; $\epsilon'\approx6.3$ eV $\approx1.2\times10^{-5}mc^2$ \checkmark.
+En ambos casos vale Thomson y las fórmulas de \S7.2--7.3. Los fotones dispersados tienen $\epsilon_1\sim\gamma^2\epsilon$: (a) $\sim17$ MeV ($\gamma$), (b) $\sim60$--$80$ keV (rayos X).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 7.4) Ingredientes de la ecuación de Kompaneets}
+Deduzca (a) $\Delta\approx\frac{x\,\vect p\cdot(\nv_1-\nv)}{mc}$, (b) $I_2=2x^2n_e\sigma_T\frac{kT}{mc^2}$, (c) la forma $\frac{\partial n}{\partial t}=\frac{1}{x^2}\frac{\partial}{\partial x}(x^2j)$ con $j=g(x)[n'+n(1+n)]$, y de ahí la ecuación de Kompaneets.
+\begin{solucion}
+\textbf{(a)} A primer orden en $\beta$ (despreciando el retroceso, de orden $\hbar\omega/mc^2$ y $kT/mc^2$), el Doppler de ida y vuelta da $\frac{\omega_1}{\omega}\approx\frac{1-\vb\cdot\nv}{1-\vb\cdot\nv_1}\approx1+\vb\cdot(\nv_1-\nv)$. Así $\Delta=\frac{\hbar(\omega_1-\omega)}{kT}=x\,\vb\cdot(\nv_1-\nv)=\frac{x\,\vect p\cdot(\nv_1-\nv)}{mc}$.
+\textbf{(b)} $I_2=\int\dd^3p\,f_e\int\frac{\dd\sigma}{\dd\Omega}\dd\Omega\,\Delta^2$. Para electrones isótropos, $\avg{(\vb\cdot\vect u)^2}=\frac{\avg{\beta^2}}{3}|\vect u|^2$ con $\vect u=\nv_1-\nv$, $|\vect u|^2=2(1-\cos\theta)$ y $\avg{\beta^2}=\frac{3kT}{mc^2}$: $\avg{\Delta^2}=x^2\frac{kT}{mc^2}2(1-\cos\theta)$. Con Thomson, $\int\frac{\dd\sigma}{\dd\Omega}(1-\cos\theta)\dd\Omega=\sigma_T$ (el término en $\cos\theta$ se anula por simetría). Resultado: $I_2=2x^2n_e\sigma_T\frac{kT}{mc^2}$ \checkmark.
+\textbf{(c)} La dispersión conserva fotones: $\frac{\dd}{\dd t}\int nx^2\dd x=0$, luego $\partial_tn$ debe ser la divergencia de un flujo en el espacio de $x$: $\partial_tn=-x^{-2}\partial_x(x^2j)$ (signo absorbido en $g$). En equilibrio con los electrones ($j=0$) la solución debe ser Bose–Einstein, $n=(e^{x+\mu}-1)^{-1}$, que cumple $n'=-n(1+n)$; por eso $j\propto n'+n(1+n)$. La función $g(x)$ se fija comparando el coeficiente de $n''$ con el término de difusión de Fokker–Planck, $\frac12I_2\,n''$: $g=-cx^2n_e\sigma_T\frac{kT}{mc^2}$. Sustituyendo:
+\[
+\frac{\partial n}{\partial t_c}=\frac{kT}{mc^2}\frac{1}{x^2}\frac{\partial}{\partial x}\big[x^4(n'+n+n^2)\big].
+\]
+Además $I_1=n_e\sigma_Tx(4-x)\frac{kT}{mc^2}$ (deriva media): ganancia si $x<4$, que reproduce $\Delta\epsilon=\frac{\epsilon}{mc^2}(4kT-\epsilon)$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Efecto Compton en rayos X y $\gamma$}
+(a) Un fotón de 20 keV se dispersa a $90^\circ$ por un electrón en reposo: energía final y $\Delta\lambda$. (b) Un fotón de 511 keV se retro-dispersa ($\theta=180^\circ$). (c) ¿Cuánto vale $\sigma/\sigma_T$ en (b)?
+\begin{solucion}
+\textbf{(a)} $\epsilon_1=\frac{20}{1+20/511}=19.25$ keV; $\Delta\lambda=\lambda_c(1-\cos90^\circ)=0.0243$ Å (el fotón incidente tiene $\lambda=0.62$ Å: cambio del 4\%).
+\textbf{(b)} $\epsilon_1=\frac{511}{1+2}=170$ keV.
+\textbf{(c)} $x=1$: de la fórmula de Klein–Nishina, $\sigma\approx0.43\,\sigma_T$ (ver figura): la sección eficaz ya se redujo a menos de la mitad.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Compton inverso sobre el CMB en una radiogalaxia}
+En el lóbulo de una radiogalaxia ($B=3\,\mu$G) hay electrones con $\gamma=10^4$. (a) ¿A qué energía dispersan los fotones del CMB? (b) ¿Qué domina las pérdidas, sincrotrón o Compton? (c) ¿Y a $z=1$?
+\begin{solucion}
+\textbf{(a)} $\avg{\epsilon_1}=\frac43\gamma^2\avg\epsilon=\frac43(10^8)(6.3\times10^{-4}\ {\rm eV})\approx84$ keV (rayos X duros).
+\textbf{(b)} $U_B=\frac{(3\times10^{-6})^2}{8\pi}=3.6\times10^{-13}$ erg/cm$^3$ y $U_{\rm CMB}=4.2\times10^{-13}$ erg/cm$^3$: $\frac{P_{\rm sinc}}{P_{\rm compt}}=\frac{U_B}{U_{\rm CMB}}=0.86$. Son comparables; Compton domina levemente.
+\textbf{(c)} $U_{\rm CMB}\propto(1+z)^4$: a $z=1$ es 16 veces mayor, y el Compton domina por $\sim19$: las radiofuentes lejanas se ``apagan'' en radio y brillan en rayos X. (Medir el flujo X por IC y el radio por sincrotrón de los mismos electrones da $B$ sin suponer equipartición.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Klein–Nishina en Compton inverso}
+Electrones con $\gamma=10^6$ dispersan (a) fotones del CMB y (b) fotones ópticos de 2 eV. ¿Thomson o Klein–Nishina? Energía típica de los fotones dispersados.
+\begin{solucion}
+\textbf{(a)} $\gamma\epsilon=10^6\times6.3\times10^{-4}$ eV $=630$ eV $\ll511$ keV: Thomson. $\epsilon_1\approx\frac43\gamma^2\epsilon\approx8\times10^{8}$ eV $\approx0.8$ GeV.
+\textbf{(b)} $\gamma\epsilon=2\times10^6$ eV $>mc^2$: Klein–Nishina. La sección eficaz se reduce ($x\approx4$ en el sistema del electrón, $\sigma\approx0.2\sigma_T$) y el fotón se lleva casi toda la energía del electrón: $\epsilon_1\lesssim\gamma mc^2\approx0.5$ TeV (no los $\frac43\gamma^2\epsilon\approx3$ TeV de Thomson).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Efecto Sunyaev–Zel'dovich}
+Un cúmulo tiene $kT=8.6$ keV y $\tau_{es}=0.01$. Calcule $y_{SZ}$, el cambio de temperatura del CMB en Rayleigh–Jeans y la ganancia media de energía de un fotón del CMB que se dispersa.
+\begin{solucion}
+$y_{SZ}=\frac{kT}{mc^2}\tau_{es}=\frac{8.6}{511}(0.01)=1.7\times10^{-4}$. En RJ, $\frac{\Delta T}{T}=-2y_{SZ}=-3.4\times10^{-4}\Rightarrow\Delta T\approx-0.92$ mK. Un fotón que se dispersa gana $\frac{\Delta\epsilon}{\epsilon}\approx\frac{4kT}{mc^2}=6.7\%$; como sólo el 1\% se dispersa, la energía total del CMB aumenta en $4y_{SZ}$, pero a bajas frecuencias hay \emph{menos} fotones (decremento) y a $\nu>218$ GHz un exceso. Es independiente del corrimiento al rojo del cúmulo.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Límite de temperatura de brillo (catástrofe Compton)}
+Para una fuente sincrotrón autoabsorbida con pico en $\nu$, muestre que $U_{\rm ph}/U_B\propto T_b^5\nu$ y estime la $T_b$ en que $U_{\rm ph}=U_B$ a 1 GHz.
+\begin{solucion}
+En la parte gruesa, $I_\nu\approx\frac{2\nu^2}{c^2}kT_b$, de modo que $U_{\rm ph}\approx\frac{4\pi}{c}I_\nu\nu=\frac{8\pi kT_b\nu^3}{c^3}$. Los electrones que emiten a $\nu$ tienen $\gamma\approx\frac{3kT_b}{mc^2}$ y $\nu\approx4.2\times10^6\gamma^2B$, así $B\approx\frac{\nu}{4.2\times10^6\gamma^2}\propto\nu T_b^{-2}$ y $U_B\propto\nu^2T_b^{-4}$. Luego $\frac{U_{\rm ph}}{U_B}\propto\frac{T_b\nu^3}{\nu^2T_b^{-4}}=T_b^5\nu$. Numéricamente (a 1 GHz) $U_{\rm ph}=U_B$ para $T_b\approx8\times10^{11}$ K. Por la dependencia $T_b^5$, superar este valor hace que las pérdidas Compton (y el SSC de segundo orden) crezcan catastróficamente: \textbf{$T_b\lesssim10^{12}$ K}. Fuentes con $T_b$ aparente mayor requieren beaming Doppler (Cap.~6).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Potencia Compton térmica vs bremsstrahlung}
+En un plasma de $n_e=10^{15}$ cm$^{-3}$, $T=10^8$ K, inmerso en un campo de radiación con $U_{\rm ph}=10^{4}$ erg/cm$^3$, compare la potencia Compton inverso transferida a los fotones con la emisión bremsstrahlung.
+\begin{solucion}
+Compton: $P_C=\frac{4kT}{mc^2}c\sigma_Tn_eU_{\rm ph}=\frac{4(8.6)}{511}(3\times10^{10})(6.65\times10^{-25})(10^{15})(10^4)\approx1.3\times10^{4}$ erg\,s$^{-1}$cm$^{-3}$.
+Bremsstrahlung: $\epsilon^{ff}=1.4\times10^{-27}(10^4)(10^{30})(1.2)=1.7\times10^{7}$ erg\,s$^{-1}$cm$^{-3}$.
+Aquí domina el bremsstrahlung; el Compton domina cuando $U_{\rm ph}\gtrsim10^7$ erg/cm$^3$ (p.\,ej. cerca de un disco de acreción luminoso). Notar que el cociente es $\propto U_{\rm ph}/(n_eT^{-1/2})$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Confundir Compton (el fotón pierde energía, electrón en reposo) con Compton inverso (el fotón gana, electrón rápido).
+\item Usar $\epsilon_1\sim\gamma^2\epsilon$ cuando $\gamma\epsilon\gtrsim mc^2$: ahí vale Klein–Nishina y $\epsilon_1\lesssim\gamma mc^2$.
+\item Olvidar el $\max(\tau,\tau^2)$ en $y$ (en medio grueso el número de dispersiones es $\tau^2$, no $\tau$).
+\item En $\Delta\epsilon/\epsilon=(4kT-\epsilon)/mc^2$: el fotón \emph{gana} sólo si $\epsilon<4kT$.
+\item El índice espectral IC de una ley de potencias es $(p-1)/2$, como el sincrotrón; por eso ambos espectros son paralelos en una SED.
+\end{itemize}
+\end{nota}
+
+\end{document}

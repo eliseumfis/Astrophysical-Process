@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~6 --- Radiación sincrotrón}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 6}{Radiación sincrotrón}{radiación de sincrotrón, distribución espectral, jets (R\&L \S6.1--6.9 + complemento sobre chorros relativistas).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+Una partícula cargada en un campo magnético gira en una hélice. Si es no relativista emite \emph{radiación ciclotrón} a la frecuencia de giro. Si es ultrarrelativista ($\gamma\gg1$) emite \textbf{radiación sincrotrón}, la fuente de casi todo el continuo de radio no térmico del universo (remanentes de supernova, radiogalaxias, chorros, pulsares).
+\begin{enumerate}
+  \item \textbf{Potencia total} (Larmor relativista con $a_\perp=\omega_Bv_\perp$): $P=\frac43\sigma_Tc\beta^2\gamma^2U_B$, con $U_B=B^2/8\pi$. Crece como $\gamma^2B^2$ y es $\propto1/m^2$: \textbf{radían los electrones}, no los protones.
+  \item \textbf{Espectro de un electrón}: por el beaming, el observador sólo ve la emisión cuando el cono de semiángulo $1/\gamma$ apunta hacia él. El pulso dura $\Delta t\sim1/(\gamma^3\omega_B\sin\alpha)$ (un factor $\gamma^2$ por el ancho del cono y otro $\gamma^2$ por la compresión temporal $1-\beta\approx1/2\gamma^2$), de modo que el espectro se extiende hasta la \textbf{frecuencia crítica} $\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\frac{3\gamma^2eB\sin\alpha}{2mc}$. La forma es universal: $P(\omega)\propto F(\omega/\omega_c)$, con $F\propto x^{1/3}$ a baja frecuencia y $\propto x^{1/2}e^{-x}$ a alta.
+  \item \textbf{Ley de potencias}: si $N(\gamma)\propto\gamma^{-p}$, cada $\gamma$ emite cerca de $\nu_c\propto\gamma^2$ y la suma da $P_\nu\propto\nu^{-s}$ con \fbox{$s=(p-1)/2$}.
+  \item \textbf{Polarización}: lineal y alta, perpendicular a la proyección de $\vect B$: $\Pi=\frac{p+1}{p+7/3}\approx70\%$.
+  \item \textbf{Autoabsorción}: a baja frecuencia la fuente se vuelve gruesa y $S_\nu\propto\nu^{5/2}$ (no $\nu^2$, porque la ``temperatura'' de los electrones depende de $\nu$).
+  \item \textbf{Chorros (complemento)}: plasma relativista que radia sincrotrón; el beaming (Cap.~4) produce amplificación Doppler, chorros unilaterales y movimiento superlumínico.
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $P=\frac43\sigma_Tc\gamma^2\beta^2U_B$; \ $\nu_c=\frac{3}{4\pi}\gamma^2\frac{eB}{mc}\sin\alpha=4.2\times10^6\gamma^2B\sin\alpha$ Hz; \ $s=\frac{p-1}{2}$; \ $\Pi=\frac{p+1}{p+7/3}$; \ grueso $\propto\nu^{5/2}$; \ $t_{1/2}=\frac{5.1\times10^8}{\gamma B_\perp^2}$ s.
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.36\textwidth]{fig6_helice.pdf}\hfill
+\includegraphics[width=0.6\textwidth]{fig6_espectro_pl.pdf}
+\caption{Izquierda: movimiento helicoidal. Derecha: espectro típico de una fuente sincrotrón con electrones en ley de potencias: autoabsorbido, delgado y enfriado.}
+\end{figure}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Potencia total emitida (\S6.1)}
+Ecuaciones de movimiento (sólo campo magnético):
+\[
+\frac{\dd}{\dd t}(\gamma m\vect v)=\frac qc\vect v\times\B,\qquad \frac{\dd}{\dd t}(\gamma mc^2)=q\vect v\cdot\E=0 .
+\]
+Luego $\gamma$ y $|\vect v|$ son constantes, $v_\parallel$ es constante y la proyección perpendicular es un círculo: movimiento \textbf{helicoidal} con ángulo de paso (\emph{pitch angle}) $\alpha$ entre $\vect v$ y $\B$. La frecuencia de giro es
+\begin{equation}
+\boxed{\omega_B=\frac{qB}{\gamma mc}}
+\end{equation}
+(convención de R\&L: incluye $\gamma$; la frecuencia de Larmor no relativista es $\omega_L=qB/mc$).
+La aceleración es perpendicular a $\vect v$: $a_\perp=\omega_Bv_\perp$. Con la fórmula del Cap.~4, $P=\frac{2q^2}{3c^3}\gamma^4a_\perp^2$:
+\begin{equation}
+P=\frac{2q^4B^2\gamma^2\beta^2\sin^2\alpha}{3m^2c^3}=\frac23r_0^2c\beta_\perp^2\gamma^2B^2 .
+\end{equation}
+Promediando sobre una distribución isótropa de ángulos de paso, $\avg{\sin^2\alpha}=2/3$:
+\begin{equation}
+\boxed{P=\frac43\sigma_Tc\beta^2\gamma^2U_B},\qquad U_B=\frac{B^2}{8\pi},\qquad P\approx1.06\times10^{-15}\gamma^2B^2\ {\rm erg\,s^{-1}}\ (\beta\approx1).
+\end{equation}
+Como $r_0\propto1/m$, un protón con el mismo $\gamma$ radia $(m_e/m_p)^2\approx3\times10^{-7}$ veces menos.
+
+\subsection{Espectro: discusión cualitativa (\S6.2)}
+El observador ve radiación sólo cuando el cono de emisión (semiángulo $\sim1/\gamma$) incluye la línea de visión: un \textbf{pulso por vuelta}. La partícula recorre el arco $\Delta s$ en el que la dirección de la velocidad cambia $\Delta\theta=2/\gamma$. Del movimiento, el radio de curvatura es $a=\frac{v}{\omega_B\sin\alpha}$, así que
+\[
+\Delta s=\frac{2a}{\gamma}=\frac{2v}{\gamma\omega_B\sin\alpha},\qquad t_2-t_1=\frac{2}{\gamma\omega_B\sin\alpha}.
+\]
+Pero la partícula viaja casi hacia el observador, detrás de su propia radiación: los tiempos de llegada difieren en
+\begin{equation}
+\Delta t^A=t_2^A-t_1^A=\frac{2}{\gamma\omega_B\sin\alpha}\Big(1-\frac vc\Big)\approx\frac{1}{\gamma^3\omega_B\sin\alpha}\qquad\Big(1-\beta\approx\frac{1}{2\gamma^2}\Big).
+\end{equation}
+El pulso es $\gamma^3$ veces más corto que el período, y el espectro se extiende hasta $\sim1/\Delta t^A$. Se define la \textbf{frecuencia crítica}
+\begin{equation}
+\boxed{\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\frac{3\gamma^2qB\sin\alpha}{2mc},\qquad \nu_c=\frac{\omega_c}{2\pi}=\frac{3\gamma^2qB\sin\alpha}{4\pi mc}\approx4.2\times10^6\,\gamma^2B\sin\alpha\ {\rm Hz}}
+\end{equation}
+Como el campo depende de $\theta$ sólo vía $\gamma\theta$, y $\gamma\theta\propto\omega_ct$, el campo en el tiempo es $E(t)\propto g(\omega_ct)$ y su espectro depende de $\omega$ sólo a través de $\omega/\omega_c$. Normalizando con la potencia total:
+\begin{equation}
+\boxed{P(\omega)=\frac{\sqrt3}{2\pi}\frac{q^3B\sin\alpha}{mc^2}\,F\!\Big(\frac{\omega}{\omega_c}\Big)},\qquad P(\nu)=2\pi P(\omega).
+\end{equation}
+Notar que $P(\omega)$ no depende de $\gamma$ salvo a través de $\omega_c$.
+
+\subsection{Índice espectral para electrones en ley de potencias (\S6.3)}
+Muchas fuentes tienen un espectro $P(\omega)\propto\omega^{-s}$ ($s$: índice espectral). Si
+\begin{equation}
+N(\gamma)\,\dd\gamma=C\gamma^{-p}\dd\gamma,\qquad\gamma_1<\gamma<\gamma_2,
+\end{equation}
+entonces $P_{\rm tot}(\omega)=C\int P(\omega)\gamma^{-p}\dd\gamma\propto\int F(\omega/\omega_c)\gamma^{-p}\dd\gamma$. Cambiando a $x=\omega/\omega_c$ ($\omega_c\propto\gamma^2$):
+\begin{equation}
+P_{\rm tot}(\omega)\propto\omega^{-(p-1)/2}\int_{x_1}^{x_2}F(x)\,x^{(p-3)/2}\dd x\ \approx\ \omega^{-(p-1)/2}\cdot\text{cte}\quad\Longrightarrow\quad\boxed{s=\frac{p-1}{2}}
+\end{equation}
+válido si $x_1\approx0$ y $x_2\approx\infty$, es decir para $\nu_c(\gamma_1)\ll\nu\ll\nu_c(\gamma_2)$. Ej.: $p=2.4\Rightarrow s=0.7$, típico de radiofuentes.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig6_suma_electrones.pdf}
+\caption{Cada electrón emite un espectro $F(\nu/\nu_c)$ angosto centrado cerca de $\nu_c\propto\gamma^2$ (gris); la suma con pesos $\gamma^{-p}$ es una ley de potencias.}
+\end{figure}
+
+\subsection{Espectro y polarización detallados (\S6.4)}
+Separando el campo en las componentes paralela y perpendicular a la proyección de $\B$ en el plano del cielo y usando funciones de Bessel modificadas, se obtiene
+\begin{equation}
+P_\perp(\omega)=\frac{\sqrt3q^3B\sin\alpha}{4\pi mc^2}\big[F(x)+G(x)\big],\qquad P_\parallel(\omega)=\frac{\sqrt3q^3B\sin\alpha}{4\pi mc^2}\big[F(x)-G(x)\big],
+\end{equation}
+\begin{equation}
+\boxed{F(x)=x\int_x^\infty K_{5/3}(\xi)\,\dd\xi,\qquad G(x)=xK_{2/3}(x),\qquad x=\frac{\omega}{\omega_c}}
+\end{equation}
+Asintóticas:
+\begin{equation}
+F(x)\approx\frac{4\pi}{\sqrt3\,\Gamma(1/3)}\Big(\frac x2\Big)^{1/3}\ (x\ll1),\qquad F(x)\approx\Big(\frac\pi2\Big)^{1/2}e^{-x}x^{1/2}\ (x\gg1).
+\end{equation}
+El máximo de $F$ está en $x\approx0.29$. Integrales útiles: $\int_0^\infty x^\mu F(x)\dd x=\frac{2^{\mu+1}}{\mu+2}\Gamma\big(\frac\mu2+\frac73\big)\Gamma\big(\frac\mu2+\frac23\big)$ y $\int_0^\infty x^\mu G(x)\dd x=2^\mu\Gamma\big(\frac\mu2+\frac43\big)\Gamma\big(\frac\mu2+\frac23\big)$. Con ellas, para una ley de potencias:
+\begin{equation}
+P_{\rm tot}(\omega)=\frac{\sqrt3q^3CB\sin\alpha}{2\pi mc^2(p+1)}\Gamma\Big(\frac p4+\frac{19}{12}\Big)\Gamma\Big(\frac p4-\frac1{12}\Big)\Big(\frac{mc\,\omega}{3qB\sin\alpha}\Big)^{-(p-1)/2}.
+\end{equation}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig6_Fx.pdf}
+\caption{La función $F(x)$ que da la forma del espectro de un electrón, $G(x)$, y sus asintóticas.}
+\end{figure}
+
+\subsection{Polarización (\S6.5)}
+La radiación de una carga es elípticamente polarizada, pero para cualquier distribución suave de ángulos de paso la parte circular se cancela (conos a ambos lados de la línea de visión). Queda polarización \textbf{lineal}, con $\E$ perpendicular a la proyección de $\B$ sobre el cielo (por eso la polarización traza el campo magnético):
+\begin{equation}
+\Pi(\omega)=\frac{P_\perp-P_\parallel}{P_\perp+P_\parallel}=\frac{G(x)}{F(x)}\quad(\text{un solo }\gamma),\qquad
+\boxed{\Pi=\frac{p+1}{p+7/3}}\quad(\text{ley de potencias}).
+\end{equation}
+Integrada en frecuencia, para un solo $\gamma$: $\Pi=75\%$. Para $p=2.5$: $\Pi\approx72\%$. Los valores observados son menores por campos desordenados y rotación de Faraday.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.5\textwidth]{fig6_polarizacion.pdf}
+\caption{Grado de polarización lineal para una ley de potencias en campo uniforme.}
+\end{figure}
+
+\subsection{Transición de ciclotrón a sincrotrón (\S6.6)}
+Para $v\ll c$ el campo es sinusoidal a $\omega_B$: una sola línea (ciclotrón). Al crecer $v/c$ aparecen armónicos $2\omega_B,3\omega_B,\dots$ con intensidades $\propto(v/c)^{2(\ell-1)}$ (Prob.~3.7). Para $\beta\to1$ el campo es una serie de pulsos agudos separados por $2\pi/\omega_B$ y el espectro tiene muchísimos armónicos cuya envolvente es $F(x)$; con resolución finita (o un poco de dispersión en $\gamma$ o $\alpha$) se ve un continuo.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{fig6_ciclotron_sincrotron.pdf}
+\caption{Campo de radiación exacto (Liénard–Wiechert) de una carga en órbita circular, observado en el plano orbital, y su potencia por armónico. Para $\beta=0.9$ ya hay decenas de armónicos.}
+\end{figure}
+
+\subsection{Potencia recibida y emitida (\S6.7)}
+Si el electrón tiene velocidad hacia el observador a lo largo de $\B$ ($v_\parallel=v\cos\alpha$), los pulsos le llegan comprimidos: el período observado es $T_A=\frac{2\pi}{\omega_B}(1-\beta\cos^2\alpha)\approx\frac{2\pi}{\omega_B}\sin^2\alpha$. Por eso la separación de armónicos es $\omega_B/\sin^2\alpha$ y la potencia recibida $P_r=P_e/\sin^2\alpha$. Para una distribución estacionaria de partículas (unas se acercan y otras se alejan) los promedios coinciden: \textbf{en la práctica se usa la potencia emitida}.
+
+\subsection{Autoabsorción sincrotrón (\S6.8)}
+Tratando los estados del electrón libre como niveles (celdas de volumen $h^3$ en el espacio de fases) y usando las relaciones de Einstein, el coeficiente de absorción (que incluye la emisión estimulada) es
+\begin{equation}
+\alpha_\nu=-\frac{c^2}{8\pi\nu^2}\int\dd E\,P(\nu,E)E^2\frac{\partial}{\partial E}\Big[\frac{N(E)}{E^2}\Big].
+\end{equation}
+Comprobaciones: (i) para una distribución térmica reproduce Kirchhoff, $\alpha_\nu=j_\nu/B_\nu$ (en RJ); (ii) es siempre positivo para $N(E)$ arbitraria $\Rightarrow$ \textbf{no hay máser sincrotrón en el vacío} (\S6.9). Para una ley de potencias $N(E)=CE^{-p}$:
+\begin{equation}
+\alpha_\nu=\frac{\sqrt3q^3}{8\pi m}\Big(\frac{3q}{2\pi m^3c^5}\Big)^{p/2}C(B\sin\alpha)^{(p+2)/2}\Gamma\Big(\frac{3p+2}{12}\Big)\Gamma\Big(\frac{3p+22}{12}\Big)\nu^{-(p+4)/2}\ \propto\ \boxed{\nu^{-(p+4)/2}}
+\end{equation}
+Función fuente:
+\begin{equation}
+\boxed{S_\nu=\frac{j_\nu}{\alpha_\nu}=\frac{P(\nu)}{4\pi\alpha_\nu}\propto\nu^{5/2}}\qquad(\text{independiente de }p).
+\end{equation}
+Interpretación: $S_\nu\approx\frac{2\nu^2}{c^2}kT_{\rm eff}$ con $kT_{\rm eff}\sim\bar E$, la energía de los electrones que emiten a $\nu$: $\bar E\propto\gamma\propto\nu^{1/2}$ (pues $\nu_c\propto\gamma^2$). Así $S_\nu\propto\nu^2\nu^{1/2}=\nu^{5/2}$. Una fuente homogénea tiene:
+\begin{equation}
+S_\nu\propto\begin{cases}\nu^{5/2}, & \text{ópticamente gruesa (baja }\nu)\\ \nu^{-(p-1)/2}, & \text{ópticamente delgada (alta }\nu)\end{cases}
+\end{equation}
+\textbf{Temperatura de brillo}: en la parte gruesa, $T_b\approx\gamma mc^2/3k$ con $\gamma$ de los electrones que emiten a $\nu$. El pico del espectro permite estimar el campo: $B\propto\theta^4\nu_p^5S_p^{-2}$ ($\theta$ = tamaño angular).
+
+\subsection{Pérdidas radiativas y envejecimiento espectral}
+Un electrón pierde energía según $\frac{\dd\gamma}{\dd t}=-A\gamma^2$ con $A=\frac{2e^4B_\perp^2}{3m^3c^5}$, de modo que (Prob.~6.1)
+\begin{equation}
+\gamma(t)=\frac{\gamma_0}{1+A\gamma_0t},\qquad t_{1/2}=\frac{1}{A\gamma_0}=\frac{5.1\times10^8}{\gamma_0B_\perp^2}\ {\rm s}.
+\end{equation}
+Los electrones más energéticos se enfrían antes. Con inyección continua de una ley $\gamma^{-p}$, por encima de la energía de quiebre (donde $t_{\rm cool}=$ edad) el espectro de electrones se vuelve $\gamma^{-(p+1)}$ y el de radiación $\nu^{-p/2}$: un \textbf{quiebre de enfriamiento} $\Delta s=1/2$ cuya frecuencia indica la edad de la fuente. Sin inyección, se produce un corte exponencial.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.6\textwidth]{fig6_enfriamiento.pdf}
+\caption{Enfriamiento de un electrón con $\gamma_0=10^6$ en campos típicos de una radiogalaxia, del Cangrejo y de una fuente compacta.}
+\end{figure}
+
+\subsection{Complemento: chorros (jets) relativistas}
+Los chorros de núcleos activos, microcuásares y GRBs son flujos colimados de plasma con $\gamma\sim2$--$50$ que emiten sincrotrón desde radio hasta rayos X (y Compton inverso a energías mayores, Cap.~7). Las herramientas son las del Cap.~4:
+\begin{itemize}
+  \item \textbf{Factor Doppler} $\mathcal D=[\gamma(1-\beta\cos\theta)]^{-1}$. Por la invariancia de $I_\nu/\nu^3$, una mancha discreta con $S'_\nu\propto\nu^{-s}$ se amplifica como $S_\nu=\mathcal D^{3+s}S'_\nu$; un chorro continuo (estacionario) como $\mathcal D^{2+s}$.
+  \item \textbf{Cociente chorro/contrachorro}: $R=\Big(\dfrac{1+\beta\cos\theta}{1-\beta\cos\theta}\Big)^{2+s}$ (o $3+s$). Explica por qué muchas radiofuentes muestran un solo chorro.
+  \item \textbf{Movimiento superlumínico}: $\beta_{\rm app}=\dfrac{\beta\sin\theta}{1-\beta\cos\theta}\le\gamma\beta$.
+  \item \textbf{Variabilidad}: tamaño $R\lesssim c\,\Delta t\,\mathcal D$.
+  \item \textbf{Energía mínima / equipartición}: la luminosidad sincrotrón fija $U_eU_B^{3/4}$ aprox.; minimizando $U_e+U_B$ se obtiene $U_B\approx\frac34U_e$ y $B_{\min}\propto(L/V)^{2/7}$.
+  \item \textbf{Límite de Compton inverso}: en fuentes compactas $T_b\lesssim10^{12}$ K en el sistema propio (Cap.~7); valores aparentes mayores son evidencia de beaming ($T_{b,\rm obs}=\mathcal D\,T'_b$).
+  \item \textbf{SED de blazares}: dos jorobas, sincrotrón (radio–X) y Compton inverso (X–$\gamma$).
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig6_jet.pdf}
+\caption{Izquierda: cociente de brillo chorro/contrachorro. Derecha: amplificación Doppler de una mancha ($\alpha=s=0.7$).}
+\end{figure}
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Movimiento y potencia}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\omega_B=\dfrac{qB}{\gamma mc}$ (R\&L), \ $\nu_L=\dfrac{eB}{2\pi m_ec}=2.8\times10^6B$ Hz & radio de giro $a=\dfrac{v}{\omega_B\sin\alpha}$\ (curvatura)\\
+$P=\dfrac{2q^4B^2\gamma^2\beta^2\sin^2\alpha}{3m^2c^3}$ & $P=\frac43\sigma_Tc\beta^2\gamma^2U_B=1.06\times10^{-15}\gamma^2B^2$ erg/s\\
+$\dfrac{\dd\gamma}{\dd t}=-A\gamma^2$, \ $A=\dfrac{2e^4B_\perp^2}{3m^3c^5}=1.94\times10^{-9}B_\perp^2$ & $t_{1/2}=\dfrac{5.1\times10^8}{\gamma B_\perp^2}$ s\\
+Ciclotrón ($v\ll c$): $P=\dfrac{2e^4B^2v_\perp^2}{3m^2c^5}$, a $\nu_L$ & Electrón/protón: $P\propto m^{-2}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Espectro}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\Delta t^A\approx(\gamma^3\omega_B\sin\alpha)^{-1}$ & $\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\dfrac{3\gamma^2qB\sin\alpha}{2mc}$\\
+$\nu_c=4.2\times10^6\gamma^2B\sin\alpha$ Hz & máximo de $F$ en $\nu=0.29\,\nu_c$\\
+$P(\omega)=\dfrac{\sqrt3q^3B\sin\alpha}{2\pi mc^2}F(\omega/\omega_c)$ & $F(x)=x\int_x^\infty K_{5/3}$, \ $G=xK_{2/3}$\\
+$F\approx2.15\,x^{1/3}$ ($x\ll1$) & $F\approx1.25\,x^{1/2}e^{-x}$ ($x\gg1$)\\
+$N(\gamma)\propto\gamma^{-p}\Rightarrow P_\nu\propto\nu^{-(p-1)/2}$ & enfriado: $P_\nu\propto\nu^{-p/2}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Polarización, autoabsorción y chorros}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\Pi=G/F$ (un $\gamma$); \ integrado: $75\%$ & $\Pi=\dfrac{p+1}{p+7/3}$ (ley de potencias)\\
+$\alpha_\nu\propto CB^{(p+2)/2}\nu^{-(p+4)/2}$ & $S_\nu\propto\nu^{5/2}B^{-1/2}$ (grueso)\\
+$T_b\approx\gamma mc^2/3k$, \ $mc^2/k=5.93\times10^9$ K & $B\propto\theta^4\nu_p^5S_p^{-2}$\\
+$\mathcal D=[\gamma(1-\beta\cos\theta)]^{-1}$, \ $S_\nu=\mathcal D^{3+s}S'_\nu$ & $R_{\rm jet}=\Big(\dfrac{1+\beta\cos\theta}{1-\beta\cos\theta}\Big)^{2+s}$\\
+$\beta_{\rm app}=\dfrac{\beta\sin\theta}{1-\beta\cos\theta}$, máx. $\gamma\beta$ & No hay máser sincrotrón en el vacío ($\alpha_\nu>0$)
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--5 son los problemas del final del Capítulo~6 del libro; los restantes son complementarios.
+
+\begin{ejercicio}{(R\&L 6.1) Enfriamiento sincrotrón}
+Muestre que la energía de un electrón ultrarrelativista disminuye como $\gamma=\gamma_0(1+A\gamma_0t)^{-1}$, $A=\frac{2e^4B_\perp^2}{3m^3c^5}$, que el tiempo para perder la mitad de la energía es $t_{1/2}=(A\gamma_0)^{-1}\approx5.1\times10^8/(\gamma_0B_\perp^2)$ s, y explique por qué esto no contradice $\gamma=$ cte de las ecuaciones (6.1).
+\begin{solucion}
+$\frac{\dd(\gamma mc^2)}{\dd t}=-P=-\frac{2e^4B_\perp^2\gamma^2\beta^2}{3m^2c^3}$; con $\beta\approx1$: $\frac{\dd\gamma}{\dd t}=-\frac{2e^4B_\perp^2}{3m^3c^5}\gamma^2=-A\gamma^2$. Separando: $\frac{\dd\gamma}{\gamma^2}=-A\dd t\Rightarrow\frac1\gamma-\frac1{\gamma_0}=At\Rightarrow\gamma=\frac{\gamma_0}{1+A\gamma_0t}$.
+La mitad de la energía: $1+A\gamma_0t_{1/2}=2\Rightarrow t_{1/2}=\frac{1}{A\gamma_0}$. Numéricamente $A=\frac{2(4.8\times10^{-10})^4}{3(9.11\times10^{-28})^3(3\times10^{10})^5}B_\perp^2=1.94\times10^{-9}B_\perp^2$, y $t_{1/2}=\frac{5.2\times10^8}{\gamma_0B_\perp^2}$ s \checkmark.
+\textbf{Reconciliación:} las ecuaciones (6.1) desprecian la \emph{reacción de radiación}: describen el movimiento en un campo puramente magnético, que no hace trabajo. La pérdida de energía es un efecto de orden superior (fuerza de reacción de radiación, Cap.~3), pequeño en una vuelta ($\Delta\gamma/\gamma\ll1$ por período), de modo que el movimiento es helicoidal con $\gamma$ que decrece lentamente.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 6.2) Compresión de una región con electrones relativistas}
+Una región de tamaño $l$ con electrones relativistas y campo $B$ se comprime isótropamente. Muestre que (a) $B\propto l^{-2}$; (b) si la compresión es lenta, $p\propto l^{-1}$ y el flujo magnético a través de las órbitas se conserva; (c) $P\propto l^{-6}$, $\nu_c\propto l^{-4}$ y $t_{1/2}\propto l^5$.
+\begin{solucion}
+\textbf{(a)} Plasma de alta conductividad: flujo congelado, $Bl^2=$ cte $\Rightarrow B\propto l^{-2}$.
+\textbf{(b)} Para variación lenta frente al período de giro, $p_\perp^2/B$ es un invariante adiabático (equivale a conservar el flujo $\pi a^2B$ a través de la órbita, pues $a=p_\perp c/(eB)$ y $\pi a^2B\propto p_\perp^2/B$). Así $p_\perp\propto B^{1/2}\propto l^{-1}$. Con compresión isótropa (y dispersión de ángulos de paso) todas las componentes escalan igual: $p\propto l^{-1}$ — es la compresión adiabática de un gas relativista ($p\propto V^{-1/3}$).
+\textbf{(c)} $\gamma\propto p\propto l^{-1}$. $P\propto\gamma^2B^2\propto l^{-2}l^{-4}=l^{-6}$; $\nu_c\propto\gamma^2B\propto l^{-2}l^{-2}=l^{-4}$; $t_{1/2}\propto\frac{1}{\gamma B^2}\propto l\cdot l^4=l^5$. Comprimir por un factor 2 aumenta la potencia por electrón 64 veces y desplaza el espectro 16 veces hacia arriba en frecuencia: la compresión por ondas de choque ``enciende'' la emisión.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 6.3) Electrones atrapados en una botella magnética}
+Electrones ultrarrelativistas rebotan entre dos espejos magnéticos (puntos 1 y 2) manteniendo su ángulo de paso; la línea de visión forma un ángulo $\alpha$ con $\B$. Muestre que un electrón produce radiación observable sólo durante una fracción $\frac12\sin^2\alpha$ del tiempo.
+\begin{solucion}
+El observador ve al electrón sólo si su velocidad apunta dentro de $1/\gamma$ de la línea de visión, lo que exige ángulo de paso $\approx\alpha$ y que se mueva \emph{hacia} el lado del observador (en la mitad de vuelta en que se aleja, su cono rodea a $-\B$ y no incluye la línea de visión, salvo $\alpha=90^\circ$). Sea $T_b$ el período de rebote (tiempo del laboratorio), con $T_b/2$ en cada sentido.
+En la fase de acercamiento, la componente de la velocidad hacia el observador es $v\cos\alpha$ a lo largo de $\B$ (la componente de giro promedia cero), y la radiación de esa fase llega comprimida en un tiempo $\frac{T_b}{2}(1-\beta\cos^2\alpha)\approx\frac{T_b}{2}\sin^2\alpha$. En la fase de alejamiento se estira: dura $\frac{T_b}{2}(1+\cos^2\alpha)$. El tiempo total en el observador por ciclo es $\frac{T_b}{2}(\sin^2\alpha+1+\cos^2\alpha)=T_b$, como debe ser. La fracción del tiempo en que se recibe radiación es
+\[
+\frac{\frac{T_b}{2}\sin^2\alpha}{T_b}=\frac12\sin^2\alpha .
+\]
+(La energía recibida en ese lapso es la misma que la emitida: coherente con \S6.7, la potencia recibida promedio coincide con la emitida.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 6.4) Tamaño, campo y distancia de una fuente sincrotrón}
+El espectro observado (Fig.~6.14 del libro) crece como $\nu^2$ hasta $\nu_1$, como $\nu^{5/2}$ entre $\nu_1$ y $\nu_2$, tiene su máximo $F_0$ en $\nu_2$ y cae como ley de potencias después. Modelo: esfera de radio $R$, campo $B$, a distancia $d$, con hidrógeno térmico interpuesto que absorbe por ligado–libre. Datos: $S_\nu=A(B/B_0)^{-1/2}(\nu/\nu_0)^{5/2}$, $\alpha_\nu^s=C(B/B_0)^{(p+2)/2}(\nu/\nu_0)^{-(p+4)/2}$, $\alpha_\nu^{bf}=D(\nu/\nu_0)^{-3}$. (a) Encuentre $R$ y $B$ en términos de $\Omega=\pi R^2/d^2$ y las constantes. (b) Usando $D$ y $\nu_1$, encuentre $\Omega$ y $d$.
+\begin{solucion}
+\textbf{Interpretación:} entre $\nu_1$ y $\nu_2$ la fuente sincrotrón es gruesa ($\nu^{5/2}$); en $\nu_2$ su profundidad óptica es $\sim1$; sobre $\nu_2$ es delgada. Bajo $\nu_1$ el baño de hidrógeno se vuelve grueso y lo que se ve es su emisión térmica ($\nu^2$, RJ).
+\textbf{(a)} En la parte gruesa $F_\nu=\Omega S_\nu$. En el máximo:
+\[
+F_0=\Omega A\Big(\frac{B}{B_0}\Big)^{-1/2}\Big(\frac{\nu_2}{\nu_0}\Big)^{5/2}\ \Rightarrow\ \boxed{B=B_0\Big[\frac{\Omega A}{F_0}\Big(\frac{\nu_2}{\nu_0}\Big)^{5/2}\Big]^2}
+\]
+Y $\tau_s(\nu_2)=\alpha^s_{\nu_2}R=1$:
+\[
+\boxed{R=\frac1C\Big(\frac{B}{B_0}\Big)^{-(p+2)/2}\Big(\frac{\nu_2}{\nu_0}\Big)^{(p+4)/2}}=\frac1C\Big(\frac{\nu_2}{\nu_0}\Big)^{(p+4)/2}\Big[\frac{\Omega A}{F_0}\Big(\frac{\nu_2}{\nu_0}\Big)^{5/2}\Big]^{-(p+2)} .
+\]
+\textbf{(b)} El baño llena el espacio hasta la fuente; se vuelve grueso en $\nu_1$: $\tau_{bf}(\nu_1)=D(\nu_1/\nu_0)^{-3}d=1$:
+\[
+\boxed{d=\frac1D\Big(\frac{\nu_1}{\nu_0}\Big)^{3}}
+\]
+Con (a), $R=K\,\Omega^{-(p+2)}$, donde $K\equiv\frac1C\big(\frac{\nu_2}{\nu_0}\big)^{(p+4)/2}\big[\frac{A}{F_0}\big(\frac{\nu_2}{\nu_0}\big)^{5/2}\big]^{-(p+2)}$. Sustituyendo en $\Omega=\pi R^2/d^2$:
+\[
+\Omega=\frac{\pi K^2\Omega^{-2(p+2)}}{d^2}\ \Rightarrow\ \boxed{\Omega=\Big(\frac{\pi K^2}{d^2}\Big)^{1/(2p+5)}}
+\]
+y luego $B$ y $R$ de (a). Moraleja: el máximo de autoabsorción da $B$ si se conoce el tamaño angular ($B\propto\Omega^2\nu_2^5F_0^{-2}$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 6.5) Polarización sincrotrón}
+(a) Deduzca $\Pi=\frac{p+1}{p+7/3}$ para $N(\gamma)=C\gamma^{-p}$. (b) Muestre que la polarización de la emisión integrada en frecuencia de partículas de un mismo $\gamma$ es 75\%.
+\begin{solucion}
+\textbf{(a)} Para la ley de potencias, igual que en \S6.3, $P_{\perp,\parallel}^{\rm tot}(\omega)\propto\omega^{-(p-1)/2}\int x^{\mu}[F(x)\pm G(x)]\dd x$ con $\mu=\frac{p-3}{2}$. Luego
+\[
+\Pi=\frac{\int x^\mu G\,\dd x}{\int x^\mu F\,\dd x}=\frac{2^\mu\Gamma(\frac\mu2+\frac43)\Gamma(\frac\mu2+\frac23)}{\frac{2^{\mu+1}}{\mu+2}\Gamma(\frac\mu2+\frac73)\Gamma(\frac\mu2+\frac23)}=\frac{\mu+2}{2}\cdot\frac{1}{\frac\mu2+\frac43}=\frac{\mu+2}{\mu+\frac83},
+\]
+usando $\Gamma(z+1)=z\Gamma(z)$ con $z=\frac\mu2+\frac43$. Con $\mu=\frac{p-3}{2}$: $\mu+2=\frac{p+1}{2}$, $\mu+\frac83=\frac{3p+7}{6}$, de donde $\Pi=\frac{3(p+1)}{3p+7}=\frac{p+1}{p+7/3}$ \checkmark.
+\textbf{(b)} Integrando en frecuencia para un $\gamma$ fijo es el caso $\mu=0$: $\Pi=\frac{2}{8/3}=\frac34=75\%$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{La Nebulosa del Cangrejo}
+En la Nebulosa del Cangrejo $B\approx3\times10^{-4}$ G. Estime el $\gamma$ de los electrones que emiten (a ángulo de paso $90^\circ$) en radio (1 GHz), en el óptico ($5\times10^{14}$ Hz) y en rayos X (1 keV), y sus tiempos de vida. ¿Qué concluye, sabiendo que la nebulosa tiene $\sim970$ años?
+\begin{solucion}
+$\nu\approx\nu_c=4.2\times10^6\gamma^2B\Rightarrow\gamma=\sqrt{\nu/(4.2\times10^6B)}=\sqrt{\nu/1260}$. Con $t_{1/2}=\frac{5.1\times10^8}{\gamma B^2}=\frac{5.7\times10^{15}}{\gamma}$ s:
+\begin{center}
+\begin{tabular}{lccc}\toprule
+Banda & $\nu$ [Hz] & $\gamma$ & $t_{1/2}$\\\midrule
+Radio & $10^9$ & $9\times10^2$ & $2\times10^5$ años\\
+Óptico & $5\times10^{14}$ & $6.3\times10^5$ & $\approx290$ años\\
+X (1 keV) & $2.4\times10^{17}$ & $1.4\times10^7$ & $\approx13$ años\\\bottomrule
+\end{tabular}
+\end{center}
+Los electrones que emiten en óptico y en rayos X viven mucho menos que la nebulosa: \textbf{deben ser inyectados/acelerados continuamente} (por el viento del pulsar central, que efectivamente pierde $\sim5\times10^{38}$ erg/s). Además, la nebulosa en rayos X es más pequeña que en radio, como se espera.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Índice espectral y polarización de una radiofuente}
+Una radiogalaxia tiene $S_\nu\propto\nu^{-0.7}$ entre 0.1 y 10 GHz y, a 30 GHz, $S_\nu\propto\nu^{-1.2}$. (a) ¿Cuál es $p$? (b) ¿Polarización máxima esperada? (c) Interprete el quiebre y estime la edad si $B=10\,\mu$G.
+\begin{solucion}
+\textbf{(a)} $s=\frac{p-1}{2}=0.7\Rightarrow p=2.4$.
+\textbf{(b)} $\Pi_{\max}=\frac{3.4}{4.73}=72\%$ (se observa menos por campos desordenados y despolarización de Faraday).
+\textbf{(c)} Cambio de índice $\Delta s=0.5$: quiebre por enfriamiento (inyección continua). Frecuencia de quiebre $\nu_b\approx30$ GHz $\Rightarrow\gamma_b=\sqrt{3\times10^{10}/(4.2\times10^6\times10^{-5})}\approx2.7\times10^4$. Edad $\approx t_{1/2}(\gamma_b)=\frac{5.1\times10^8}{2.7\times10^4\times10^{-10}}\approx1.9\times10^{14}$ s $\approx6\times10^6$ años (despreciando las pérdidas por Compton inverso sobre el CMB, que en realidad son comparables, Cap.~7).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Temperatura de brillo de una fuente autoabsorbida}
+Una fuente compacta tiene su máximo a $\nu_p=5$ GHz con $B=10^{-2}$ G. Estime $\gamma$ de los electrones que emiten en el máximo y la temperatura de brillo.
+\begin{solucion}
+$\gamma=\sqrt{\nu_p/(4.2\times10^6B)}=\sqrt{5\times10^9/4.2\times10^4}\approx345$. $T_b\approx\frac{\gamma mc^2}{3k}=\frac{345\times5.93\times10^9}{3}\approx7\times10^{11}$ K. Está cerca del límite de $\sim10^{12}$ K a partir del cual las pérdidas por Compton inverso (autocompton) superan a las sincrotrón (Cap.~7). Si se midiera $T_b\gg10^{12}$ K, implicaría beaming relativista.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Chorro y contrachorro}
+Un chorro con $s=0.7$ es 100 veces más brillante que su contrachorro (no detectado bajo ese límite) y muestra $\beta_{\rm app}=2$. Encuentre $\beta$ y $\theta$ (chorro continuo, exponente $2+s$).
+\begin{solucion}
+$\big(\frac{1+\beta\cos\theta}{1-\beta\cos\theta}\big)^{2.7}=100\Rightarrow\frac{1+x}{1-x}=100^{1/2.7}=5.5$, con $x=\beta\cos\theta=\frac{4.5}{6.5}=0.69$.
+Superlumínico: $\beta_{\rm app}=\frac{\beta\sin\theta}{1-x}=2\Rightarrow\beta\sin\theta=2(0.31)=0.62$.
+Entonces $\beta^2=0.69^2+0.62^2=0.86\Rightarrow\beta=0.93$ ($\gamma\approx2.7$) y $\tan\theta=0.62/0.69\Rightarrow\theta\approx42^\circ$. (Si el cociente es un límite inferior, $\beta\cos\theta\ge0.69$.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Líneas de ciclotrón en pulsares de rayos X}
+En el espectro de un pulsar de rayos X en una binaria se observa una línea de absorción a 30 keV. Interpretándola como ciclotrón (fundamental, electrones no relativistas), estime $B$.
+\begin{solucion}
+$h\nu_L=h\frac{eB}{2\pi mc}=\hbar\frac{eB}{mc}=11.6\,\Big(\frac{B}{10^{12}\,{\rm G}}\Big)$ keV. Luego $B\approx\frac{30}{11.6}\times10^{12}\approx2.6\times10^{12}$ G (corregido por corrimiento al rojo gravitacional, algo mayor). Es la medida más directa de campos de estrellas de neutrones.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Convención de $\omega_B$: en R\&L $\omega_B=qB/\gamma mc$; así $\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\frac32\gamma^2(qB/mc)\sin\alpha$. No multiplicar dos veces por $\gamma$.
+\item El espectro de un electrón no es una línea en $\omega_c$: es ancho, con máximo en $0.29\,\omega_c$; pero para estimaciones $\nu\approx\nu_c$ basta.
+\item $s=(p-1)/2$, no $p/2$ (este último es el régimen enfriado).
+\item Autoabsorción: $\nu^{5/2}$, no $\nu^2$ (este último es para emisión térmica en RJ).
+\item La polarización es perpendicular a la proyección de $\B$ (no paralela).
+\end{itemize}
+\end{nota}
+
+\end{document}

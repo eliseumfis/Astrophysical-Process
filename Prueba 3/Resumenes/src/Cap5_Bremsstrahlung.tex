@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Cap.~5 --- Bremsstrahlung, regiones HII y gas caliente}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Capítulo 5}{Bremsstrahlung, regiones HII y gas caliente del ISM}{bremsstrahlung y regiones HII; otros tipos de emisión asociados al gas caliente del medio interestelar (R\&L \S5.1--5.4 + complementos).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el capítulo en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+\emph{Bremsstrahlung} (``radiación de frenado'', o emisión \emph{libre–libre}) es la radiación de una carga acelerada por el campo de Coulomb de otra. En un plasma ionizado los electrones pasan junto a los iones, se desvían, y cada desvío emite un pulso. El capítulo construye la emisión en tres pasos:
+\begin{enumerate}
+  \item \textbf{Una colisión} (electrón de velocidad $v$, parámetro de impacto $b$): pulso de aceleración de duración $\tau\sim b/v$ $\Rightarrow$ por Larmor/dipolo (Cap.~3) el espectro es \textbf{plano} hasta $\omega\sim v/b$ y cae después.
+  \item \textbf{Muchas colisiones, una sola velocidad}: integrar sobre $b$ da un logaritmo $\ln(b_{\max}/b_{\min})$ que se encapsula en el \textbf{factor de Gaunt} $g_{ff}\sim1$.
+  \item \textbf{Promedio maxwelliano} (bremsstrahlung \emph{térmico}):
+  \[
+  \epsilon_\nu^{ff}=6.8\times10^{-38}\,Z^2n_en_iT^{-1/2}e^{-h\nu/kT}\bar g_{ff},\qquad \epsilon^{ff}=1.4\times10^{-27}T^{1/2}Z^2n_en_i\bar g_B .
+  \]
+  Espectro plano hasta $h\nu\sim kT$ y corte exponencial: \textbf{la posición del corte mide la temperatura}.
+\end{enumerate}
+\textbf{Absorción libre–libre}: por Kirchhoff, $\alpha_\nu^{ff}=j_\nu/B_\nu\propto T^{-1/2}n^2\nu^{-3}(1-e^{-h\nu/kT})$, que en Rayleigh–Jeans es $\propto T^{-3/2}\nu^{-2}$: \textbf{los plasmas se vuelven ópticamente gruesos a bajas frecuencias} ($I_\nu\to B_\nu\propto\nu^2$). Su media de Rosseland es la ley de Kramers $\propto\rho T^{-7/2}$.
+
+\textbf{Aplicaciones}: (i) \emph{regiones HII} ($T\approx10^4$ K): continuo de radio libre–libre, grueso ($S_\nu\propto\nu^2$) bajo $\nu_t\sim0.1$--$1$ GHz y delgado ($\propto\nu^{-0.1}$) arriba; (ii) \emph{gas caliente} ($10^6$--$10^8$ K: medio interestelar caliente, coronas, cúmulos de galaxias): emite rayos X por bremsstrahlung y líneas de iones muy ionizados; su enfriamiento se describe con una función $\Lambda(T)$.
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $\epsilon_\nu\propto n^2T^{-1/2}e^{-h\nu/kT}$ (plano, corte en $kT$); $\epsilon\propto n^2T^{1/2}$; $\alpha_\nu\propto n^2T^{-3/2}\nu^{-2}$ (RJ); $t_{\rm cool}\propto T^{1/2}/n$; región HII: $T_b=T_e(1-e^{-\tau_\nu})$; $\tau_\nu\propto{\rm EM}\,\nu^{-2.1}$.
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_espectro_brems.pdf}
+\caption{Izquierda: emisividad térmica por par electrón–ion para tres temperaturas; las líneas punteadas marcan $h\nu=kT$. Derecha: intensidad de una nube con autoabsorción creciente; a baja frecuencia sigue a $B_\nu\propto\nu^2$.}
+\end{figure}
+
+%======================================================================
+\section{Resumen por secciones}
+%======================================================================
+\subsection{Emisión de electrones de una sola velocidad (\S5.1)}
+\paragraph{Hipótesis.} Electrón ligero (los iones casi no se aceleran: radiación $\propto q^4/m^2$), no relativista ($v\ll c\Rightarrow$ aproximación dipolar), y colisiones de \emph{pequeño ángulo} (trayectoria casi recta). Un electrón–electrón no da radiación dipolar ($\ddot{\vect d}\propto\sum m\dot{\vect v}=0$).
+
+\paragraph{Una colisión.} Ion $Ze$ en reposo, electrón con velocidad $v$ y parámetro de impacto $b$. Momento dipolar $\vect d=-e\vect R$, $\ddot{\vect d}=-e\dot{\vect v}$. Con el espectro dipolar del Cap.~3, $\frac{\dd W}{\dd\omega}=\frac{8\pi}{3c^3}|\hat{\ddot d}(\omega)|^2$ y
+\[
+\hat{\ddot d}(\omega)=-\frac{e}{2\pi}\int\dot{\vect v}\,e^{i\omega t}\dd t\approx
+\begin{cases}-\dfrac{e}{2\pi}\Delta v, & \omega\tau\ll1\\[4pt] 0, & \omega\tau\gg1\end{cases}\qquad \tau=\frac bv \ \text{(tiempo de colisión)}.
+\]
+El cambio de velocidad (perpendicular) es $\Delta v=\frac{2Ze^2}{mbv}$. Por lo tanto
+\begin{equation}
+\boxed{\frac{\dd W(b)}{\dd\omega}=\begin{cases}\dfrac{8Z^2e^6}{3\pi c^3m^2v^2b^2}, & b\ll v/\omega\\[4pt] 0, & b\gg v/\omega\end{cases}}
+\end{equation}
+
+\paragraph{Muchas colisiones.} Con densidades $n_e$, $n_i$, el flujo de electrones sobre un ion es $n_ev$ y el área de un anillo $2\pi b\,\dd b$:
+\begin{equation}
+\frac{\dd W}{\dd\omega\,\dd V\,\dd t}=n_en_i\,2\pi v\int_{b_{\min}}^{b_{\max}}\frac{\dd W(b)}{\dd\omega}b\,\dd b=\frac{16e^6}{3c^3m^2v}n_en_iZ^2\ln\frac{b_{\max}}{b_{\min}} .
+\end{equation}
+\begin{itemize}
+  \item $b_{\max}\approx v/\omega$: más allá, el pulso es demasiado lento y no contribuye a la frecuencia $\omega$.
+  \item $b_{\min}$: el mayor de (a) el valor clásico donde la aproximación de pequeño ángulo falla, $b^{(1)}_{\min}=\frac{4Ze^2}{\pi mv^2}$ ($\Delta v\sim v$), y (b) el cuántico por el principio de incertidumbre, $b^{(2)}_{\min}=\frac{h}{mv}$. Se usa el clásico si $\frac12mv^2\ll Z^2\,{\rm Ry}$ ($Z^2\times13.6$ eV) y el cuántico en caso contrario.
+\end{itemize}
+Se acostumbra escribir el resultado exacto (cuántico) con el \textbf{factor de Gaunt} $g_{ff}(v,\omega)$:
+\begin{equation}
+\boxed{\frac{\dd W}{\dd\omega\,\dd V\,\dd t}=\frac{16\pi e^6}{3\sqrt3\,c^3m^2v}\,n_en_iZ^2\,g_{ff}(v,\omega)},\qquad g_{ff}=\frac{\sqrt3}{\pi}\ln\frac{b_{\max}}{b_{\min}}\sim1 .
+\end{equation}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\textwidth]{fig5_colision.pdf}
+\caption{Una colisión produce un pulso de aceleración de duración $b/v$, cuyo espectro es plano hasta $\omega\sim v/b$.}
+\end{figure}
+
+\subsection{Bremsstrahlung térmico: emisión (\S5.2)}
+Para una distribución maxwelliana, $\dd P\propto v^2e^{-mv^2/2kT}\dd v$. El límite inferior de la integral sobre velocidades viene de que un fotón $h\nu$ requiere $\frac12mv^2\ge h\nu$ (\emph{efecto de discretitud del fotón}), y produce el factor $e^{-h\nu/kT}$. Resultado:
+\begin{align}
+\frac{\dd W}{\dd V\,\dd t\,\dd\nu}&=\frac{2^5\pi e^6}{3mc^3}\Big(\frac{2\pi}{3km}\Big)^{1/2}T^{-1/2}Z^2n_en_i\,e^{-h\nu/kT}\,\bar g_{ff},\\
+\Aboxed{\epsilon_\nu^{ff}&=6.8\times10^{-38}\,Z^2n_en_iT^{-1/2}e^{-h\nu/kT}\,\bar g_{ff}\quad[{\rm erg\,s^{-1}\,cm^{-3}\,Hz^{-1}}]}
+\end{align}
+\begin{itemize}
+  \item $T^{-1/2}$: viene de $\dd W/\dd\omega\propto v^{-1}$ y $\avg{v^{-1}}\propto T^{-1/2}$.
+  \item $\bar g_{ff}(T,\nu)$ es el Gaunt promediado en velocidades: $\approx1$--$5$ (en rayos X $\sim1$; en radio, para $T\sim10^4$ K, $\sim5$).
+  \item Espectro ``plano'' en log-log hasta $h\nu\sim kT$, luego corte exponencial.
+\end{itemize}
+Integrando sobre frecuencias, la potencia total por unidad de volumen es
+\begin{equation}
+\frac{\dd W}{\dd t\,\dd V}=\Big(\frac{2\pi kT}{3m}\Big)^{1/2}\frac{2^5\pi e^6}{3hmc^3}Z^2n_en_i\bar g_B,\qquad
+\boxed{\epsilon^{ff}=1.4\times10^{-27}\,T^{1/2}n_en_iZ^2\,\bar g_B\quad[{\rm erg\,s^{-1}\,cm^{-3}}]}
+\end{equation}
+con $\bar g_B\approx1.1$--$1.5$ (tomar $1.2$ da precisión del 20\%).
+
+\subsection{Absorción libre–libre (\S5.3)}
+Por la ley de Kirchhoff para emisión térmica, $j_\nu^{ff}=\alpha_\nu^{ff}B_\nu(T)$ con $4\pi j_\nu=\epsilon_\nu$:
+\begin{align}
+\alpha_\nu^{ff}&=\frac{4e^6}{3mhc}\Big(\frac{2\pi}{3km}\Big)^{1/2}T^{-1/2}Z^2n_en_i\nu^{-3}\big(1-e^{-h\nu/kT}\big)\bar g_{ff},\\
+\Aboxed{\alpha_\nu^{ff}&=3.7\times10^{8}\,T^{-1/2}Z^2n_en_i\,\nu^{-3}\big(1-e^{-h\nu/kT}\big)\bar g_{ff}\quad[{\rm cm^{-1}}]}
+\end{align}
+\begin{itemize}
+  \item $h\nu\gg kT$: $\alpha_\nu\propto\nu^{-3}$.
+  \item $h\nu\ll kT$ (Rayleigh–Jeans, el caso de radio): $1-e^{-h\nu/kT}\approx h\nu/kT$ y
+  \begin{equation}
+  \boxed{\alpha_\nu^{ff}=0.018\,T^{-3/2}Z^2n_en_i\,\nu^{-2}\,\bar g_{ff}}
+  \end{equation}
+  La absorción es grande a baja frecuencia: todo plasma se vuelve ópticamente grueso en radio, y allí $I_\nu=B_\nu\approx2\nu^2kT/c^2$.
+  \item Media de Rosseland: $\alpha_R^{ff}=1.7\times10^{-25}\,T^{-7/2}Z^2n_en_i\,\bar g_R$, es decir la \textbf{ley de Kramers}: $\kappa\propto\rho T^{-7/2}$ (interiores estelares).
+\end{itemize}
+
+\subsection{Bremsstrahlung relativista (\S5.4)}
+Método de los \textbf{cuantos virtuales} (Weizsäcker–Williams): en el sistema del electrón, el ion pasa a velocidad $\approx c$ y su campo es un pulso transversal ($\E\approx\B$, Cap.~4) que equivale a un paquete de radiación con espectro
+\[
+\frac{\dd W'}{\dd A'\dd\omega'}=\frac{(Ze)^2}{\pi^2b'^2c}\Big(\frac{b'\omega'}{\gamma c}\Big)^2K_1^2\Big(\frac{b'\omega'}{\gamma c}\Big).
+\]
+El electrón lo dispersa (Thomson si $\hbar\omega'\ll mc^2$, Klein–Nishina si no) y se transforma de vuelta al sistema del ion ($\omega\approx\gamma\omega'$, $b=b'$). Para un gas térmico relativista:
+\begin{equation}
+\frac{\dd W}{\dd V\,\dd t}\approx1.4\times10^{-27}\,T^{1/2}Z^2n_en_i\bar g_B\,\big(1+4.4\times10^{-10}\,T\big),
+\end{equation}
+corrección del 44\% a $T=10^9$ K.
+
+\subsection{Complemento: regiones HII}
+\textbf{Qué son.} Gas ionizado alrededor de estrellas O y B tempranas. Los fotones con $h\nu>13.6$ eV ionizan el hidrógeno; la fotoionización calienta y las líneas prohibidas ([OII], [OIII], [NII]...) enfrían, de modo que se llega a $T_e\approx(0.7$--$1.2)\times10^4$ K casi independientemente de la estrella.
+
+\textbf{Esfera de Strömgren.} En equilibrio de ionización, las fotoionizaciones igualan a las recombinaciones (caso B, $\alpha_B\approx2.6\times10^{-13}$ cm$^3$s$^{-1}$ a $10^4$ K):
+\begin{equation}
+Q_\star=\frac{4\pi}{3}R_S^3\,n_en_p\,\alpha_B\quad\Rightarrow\quad R_S=\Big(\frac{3Q_\star}{4\pi n^2\alpha_B}\Big)^{1/3},
+\end{equation}
+con $Q_\star$ el número de fotones ionizantes por segundo. El borde de ionización es muy delgado (camino libre medio de un fotón ionizante en HI $\sim10^{-4}$ pc).
+
+\textbf{Continuo de radio libre–libre.} La profundidad óptica a lo largo de la línea de visión se escribe con la \textbf{medida de emisión} ${\rm EM}=\int n_e^2\,\dd\ell$ [pc\,cm$^{-6}$]. Usando $\alpha_\nu^{ff}$ en RJ con un Gaunt de radio:
+\begin{equation}
+\tau_\nu\approx8.24\times10^{-2}\,\Big(\frac{T_e}{\rm K}\Big)^{-1.35}\Big(\frac{\nu}{\rm GHz}\Big)^{-2.1}\Big(\frac{\rm EM}{\rm pc\,cm^{-6}}\Big)\qquad(\text{Altenhoff/Mezger--Henderson}).
+\end{equation}
+Por la solución de transporte para un medio isotermo y RJ, la temperatura de brillo es
+\begin{equation}
+\boxed{T_b=T_e\big(1-e^{-\tau_\nu}\big)}\qquad\Rightarrow\qquad
+\begin{cases}\tau\gg1: & T_b=T_e,\ \ S_\nu\propto\nu^2\\ \tau\ll1: & T_b=T_e\tau_\nu\propto\nu^{-2.1},\ \ S_\nu\propto\nu^{-0.1}\end{cases}
+\end{equation}
+La frecuencia de \emph{turnover} $\nu_t$ ($\tau=1$) separa ambos regímenes. En la parte gruesa se mide $T_e$ directamente; en la delgada se mide EM y por ende $n_e$ (si se conoce el tamaño).
+
+\textbf{Líneas.} Las regiones HII también emiten líneas de recombinación (H$\alpha$, H$\beta$; en radio H$n\alpha$ como H109$\alpha$) cuyo cociente con el continuo libre–libre da $T_e$, y líneas prohibidas cuyos cocientes son diagnósticos de densidad ([SII] 6716/6731) y temperatura ([OIII] 4363/5007).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_hii_radio.pdf}
+\caption{Espectro de radio de una región HII con $T_e=10^4$ K para tres frecuencias de turnover.}
+\end{figure}
+
+\subsection{Complemento: emisión del gas caliente del medio interestelar}
+\textbf{Fases.} En el modelo de tres fases (McKee \& Ostriker), el \emph{medio ionizado caliente} (HIM) tiene $T\sim10^{5.5}$--$10^{7}$ K, $n\sim3\times10^{-3}$ cm$^{-3}$ y llena una fracción grande del volumen; lo producen las supernovas y los vientos estelares (burbujas, remanentes de supernova, superburbujas). A mayor escala, el \emph{medio intracúmulo} (ICM) de los cúmulos de galaxias tiene $T\sim10^7$--$10^8$ K y $n\sim10^{-3}$ cm$^{-3}$.
+
+\textbf{Mecanismos de emisión del gas caliente} (ópticamente delgado, en equilibrio colisional):
+\begin{itemize}
+  \item \textbf{Bremsstrahlung térmico} (libre–libre): continuo de rayos X con corte en $kT$; domina para $T\gtrsim2\times10^7$ K.
+  \item \textbf{Líneas por excitación colisional} de iones muy ionizados: O\,VI (1032/1038 Å, UV) a $T\sim3\times10^5$ K; O\,VII, O\,VIII ($\sim0.5$--$0.65$ keV) a $\sim10^6$ K; Fe\,L ($\sim1$ keV); Fe\,XXV/XXVI ($6.7$/$6.97$ keV) a $T\gtrsim10^7$ K. Dominan el enfriamiento entre $10^5$ y $10^7$ K.
+  \item \textbf{Recombinación radiativa} (libre–ligado): continuo con bordes en los potenciales de ionización.
+  \item \textbf{Emisión de dos fotones} (estados metaestables 2s de H y He).
+\end{itemize}
+\textbf{Función de enfriamiento.} La potencia emitida por unidad de volumen se escribe $\mathcal L=n_en_H\Lambda(T)$. Bremsstrahlung da $\Lambda_{ff}\approx1.4\times10^{-27}\bar g\,T^{1/2}$; las líneas producen un máximo de $\Lambda\sim10^{-22}$ erg\,cm$^3$s$^{-1}$ hacia $10^5$ K (aprox. $\Lambda\approx1.1\times10^{-22}(T/10^6\,{\rm K})^{-0.7}$ para $10^5\lesssim T\lesssim10^{7.3}$ K, abundancia solar).
+
+\textbf{Tiempo de enfriamiento.} Energía térmica $\frac32(n_e+n_i)kT\approx3nkT$ dividida por $n^2\Lambda$:
+\begin{equation}
+t_{\rm cool}=\frac{3kT}{n\Lambda(T)}\ \xrightarrow{\ \rm brems\ }\ \frac{3k\,T^{1/2}}{1.4\times10^{-27}\bar g\,n}\approx2.5\times10^{18}\Big(\frac{T}{10^8\,{\rm K}}\Big)^{1/2}\Big(\frac{n}{10^{-3}\,{\rm cm^{-3}}}\Big)^{-1}\ {\rm s}.
+\end{equation}
+El HIM se enfría en $\sim10^7$--$10^8$ años; el ICM en $\gtrsim t_{\rm Hubble}$ salvo en los núcleos densos (``cooling flows''). La pendiente negativa de $\Lambda(T)$ entre $10^5$ y $10^7$ K produce \emph{inestabilidad térmica} (origen de fases múltiples).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig5_enfriamiento.pdf}
+\caption{Función de enfriamiento esquemática: las líneas dominan a $10^5$--$10^7$ K y el bremsstrahlung a altas temperaturas.}
+\end{figure}
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Una colisión y muchas colisiones (no relativista)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\Delta v=\dfrac{2Ze^2}{mbv}$, \ $\tau\sim b/v$ & $\dfrac{\dd W}{\dd\omega}=\dfrac{8Z^2e^6}{3\pi c^3m^2v^2b^2}$ \ ($b\ll v/\omega$)\\
+$\dfrac{\dd W}{\dd\omega\dd V\dd t}=\dfrac{16\pi e^6}{3\sqrt3c^3m^2v}n_en_iZ^2g_{ff}$ & $g_{ff}=\dfrac{\sqrt3}{\pi}\ln\dfrac{b_{\max}}{b_{\min}}$, \ $b_{\max}=\dfrac v\omega$\\
+$b_{\min}^{\rm clás}=\dfrac{4Ze^2}{\pi mv^2}$, \ $b_{\min}^{\rm cuánt}=\dfrac{h}{mv}$ & cuántico si $\frac12mv^2\gg Z^2\times13.6$ eV
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Bremsstrahlung térmico (cgs)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\epsilon_\nu^{ff}=6.8\times10^{-38}Z^2n_en_iT^{-1/2}e^{-h\nu/kT}\bar g_{ff}$ & $\epsilon^{ff}=1.4\times10^{-27}T^{1/2}Z^2n_en_i\bar g_B$\\
+$\alpha_\nu^{ff}=3.7\times10^8T^{-1/2}Z^2n_en_i\nu^{-3}(1-e^{-h\nu/kT})\bar g_{ff}$ & RJ: $\alpha_\nu^{ff}=0.018\,T^{-3/2}Z^2n_en_i\nu^{-2}\bar g_{ff}$\\
+Kirchhoff: $j_\nu=\alpha_\nu B_\nu$, \ $\epsilon_\nu=4\pi j_\nu$ & Rosseland: $\alpha_R=1.7\times10^{-25}T^{-7/2}Z^2n_en_i\bar g_R$\\
+Relativista: $\epsilon\times(1+4.4\times10^{-10}T)$ & $\bar g_B\approx1.2$; \ $\bar g_{ff}\sim1$ (X), $\sim5$ (radio, $10^4$ K)
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Regiones HII y gas caliente}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$R_S=\Big(\dfrac{3Q_\star}{4\pi n^2\alpha_B}\Big)^{1/3}$, \ $\alpha_B=2.6\times10^{-13}$ & ${\rm EM}=\int n_e^2\dd\ell$ [pc cm$^{-6}$]\\
+$\tau_\nu\approx0.0824\,T_e^{-1.35}\nu_{\rm GHz}^{-2.1}\,{\rm EM}$ & $T_b=T_e(1-e^{-\tau_\nu})$\\
+Grueso: $S_\nu\propto\nu^2$ & Delgado: $S_\nu\propto\nu^{-0.1}$\\
+$\mathcal L=n_en_H\Lambda(T)$ & $t_{\rm cool}=\dfrac{3kT}{n\Lambda}$, \ brems: $\propto T^{1/2}/n$\\
+$L_X=\epsilon^{ff}V$ (ópt. delgado) & $kT$ [keV] $=8.62\times10^{-8}\,T$ [K]
+\end{tabular}
+\end{formula}
+
+\begin{nota}[Constantes]
+$k=1.381\times10^{-16}$ erg/K; \ $h=6.626\times10^{-27}$ erg\,s; \ 1 keV $=1.602\times10^{-9}$ erg $\leftrightarrow1.16\times10^7$ K $\leftrightarrow2.42\times10^{17}$ Hz; \ 1 pc $=3.086\times10^{18}$ cm; \ 1 año $=3.156\times10^7$ s; \ $\sigma_T=6.65\times10^{-25}$ cm$^2$; \ $\sigma=5.67\times10^{-5}$ cgs.
+\end{nota}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1 y 2 son los problemas del Capítulo~5 del libro; los demás son complementarios (el Prob.~7.2 del libro, que continúa el 5.2, está en el resumen del Cap.~7).
+
+\begin{ejercicio}{(R\&L 5.1) Esfera isoterma en colapso}
+Una esfera de hidrógeno ionizado de masa $M_0$ constante, densidad uniforme y temperatura constante $T_0$ colapsa gravitacionalmente con radio decreciente $R(t)$; se enfría por bremsstrahlung. En $t=t_0$ es ópticamente delgada. (a) Luminosidad mientras es delgada, en función de $M_0$, $R(t)$, $T_0$. (b) Luminosidad después de volverse gruesa. (c) Relación implícita para el instante $t_1$ en que se vuelve gruesa. (d) Curva cualitativa $L(t)$.
+\begin{solucion}
+\textbf{(a)} $n_e=n_i=n=\dfrac{M_0}{m_p\frac43\pi R^3}$. Con $\epsilon^{ff}=1.4\times10^{-27}T_0^{1/2}n^2\bar g_B$:
+\[
+L_{\rm thin}=\epsilon^{ff}\frac43\pi R^3=1.4\times10^{-27}\bar g_B\,T_0^{1/2}\frac{3M_0^2}{4\pi m_p^2R^3}\ \propto\ \frac{M_0^2T_0^{1/2}}{R(t)^3}.
+\]
+La luminosidad \textbf{aumenta} a medida que la esfera se contrae.
+\textbf{(b)} Ópticamente gruesa, emite como cuerpo negro desde su superficie: $L_{\rm thick}=4\pi R(t)^2\sigma T_0^4$, que \textbf{disminuye} con el colapso.
+\textbf{(c)} Se vuelve gruesa cuando la profundidad óptica (media de Rosseland, apropiada para la emisión total) llega a 1: $\alpha_R R=1$ con $\alpha_R=1.7\times10^{-25}T_0^{-7/2}n^2\bar g_R$:
+\[
+1.7\times10^{-25}\,T_0^{-7/2}\bar g_R\Big(\frac{3M_0}{4\pi m_pR(t_1)^3}\Big)^2R(t_1)=1\ \Rightarrow\ R(t_1)=\Big[1.7\times10^{-25}\bar g_RT_0^{-7/2}\Big(\frac{3M_0}{4\pi m_p}\Big)^2\Big]^{1/5}.
+\]
+Con $R(t)$ conocido (p.\,ej. caída libre), esto define $t_1$. Criterio equivalente en orden de magnitud: $L_{\rm thin}(t_1)\approx L_{\rm thick}(t_1)$ (un cuerpo no puede emitir más que un cuerpo negro a su temperatura).
+\textbf{(d)} $L$ sube $\propto R^{-3}$ hasta $t_1$ y luego baja $\propto R^2$ (Fig.~\ref{fig:colapso}).
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\textwidth]{fig5_colapso.pdf}
+\caption{Ejercicio 1: la luminosidad real es el mínimo de las ramas delgada y gruesa.}\label{fig:colapso}
+\end{figure}
+
+\begin{ejercicio}{(R\&L 5.2) Fuente de rayos X por bremsstrahlung}
+Se recibe de una fuente a distancia $L$ un flujo de rayos X $F$ con el espectro de la Fig.~5.5 del libro (plano desde $\sim0.1$ keV, corte en $h\nu\approx30$ keV). Se propone bremsstrahlung de una nube caliente, ópticamente delgada, en equilibrio hidrostático alrededor de una masa $M$, con espesor $\Delta R\sim R$. Encuentre $R$ y $\rho$ en función de las observaciones y de $M$. Para $F=10^{-8}$ erg\,cm$^{-2}$s$^{-1}$, $L=10$ kpc, ¿qué restricciones hay sobre $M$ para que la nube sea efectivamente delgada? ¿Importa la dispersión por electrones?
+\begin{solucion}
+\textbf{Temperatura:} del corte, $kT\approx30$ keV $\Rightarrow T\approx3.5\times10^8$ K.
+\textbf{Radio:} equilibrio hidrostático con $\Delta R\sim R$: $\frac{P}{R}\sim\rho\frac{GM}{R^2}$ con $P=2nkT$, $\rho=nm_p$ $\Rightarrow kT\sim\frac{GMm_p}{R}$:
+\[
+R\sim\frac{GMm_p}{kT}=\frac{(6.67\times10^{-8})(2\times10^{33})(1.67\times10^{-24})}{4.8\times10^{-8}}\frac{M}{M_\odot}\approx4.6\times10^{9}\,\frac{M}{M_\odot}\ {\rm cm}.
+\]
+\textbf{Densidad:} luminosidad $L_X=4\pi L^2F=4\pi(3.1\times10^{22})^2(10^{-8})=1.2\times10^{38}$ erg/s. Igualando con $\epsilon^{ff}\frac43\pi R^3$ (con $\bar g=1.2$):
+\[
+n=\Big(\frac{L_X}{1.4\times10^{-27}\bar gT^{1/2}\frac43\pi R^3}\Big)^{1/2}\approx3\times10^{15}\Big(\frac{M}{M_\odot}\Big)^{-3/2}\ {\rm cm^{-3}},
+\]
+\[
+\rho=nm_p\approx5\times10^{-9}\Big(\frac{M}{M_\odot}\Big)^{-3/2}\ {\rm g\,cm^{-3}}.
+\]
+\textbf{Autoabsorción:} el espectro sigue plano hasta $0.1$ keV, así que debe ser delgado allí. Con $\nu=2.4\times10^{16}$ Hz y $h\nu/kT=3.3\times10^{-3}$:
+\[
+\tau_{ff}=\alpha_\nu R=3.7\times10^8T^{-1/2}n^2\nu^{-3}(1-e^{-h\nu/kT})\bar g\,R\approx2\times10^{-7}\Big(\frac{M}{M_\odot}\Big)^{-2}.
+\]
+Delgado si $M\gtrsim5\times10^{-4}M_\odot$: \textbf{no es restricción relevante}.
+\textbf{Dispersión por electrones:} $\tau_{es}=n\sigma_TR\approx(3\times10^{15})(6.65\times10^{-25})(4.6\times10^9)(M/M_\odot)^{-1/2}\approx9\,(M/M_\odot)^{-1/2}$. Para $M\lesssim80M_\odot$, $\tau_{es}>1$: \textbf{la dispersión sí importa}: los fotones se difunden (y alarga el camino efectivo, aumentando la absorción) y, como el gas está a $30$ keV, pueden ganar energía por Compton inverso (Comptonización). La condición de que eso no deforme el espectro se analiza en el Prob.~7.2 ($M\gtrsim20M_\odot$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Absorción libre–libre y ley de Kramers}
+(a) A partir de $\epsilon_\nu^{ff}$ y la ley de Kirchhoff, obtenga $\alpha_\nu^{ff}$ y su límite de Rayleigh–Jeans. (b) Muestre que la opacidad media resulta $\kappa\propto\rho T^{-7/2}$.
+\begin{solucion}
+\textbf{(a)} $j_\nu=\epsilon_\nu/4\pi$ y $B_\nu=\frac{2h\nu^3}{c^2}\frac{1}{e^{h\nu/kT}-1}$. Luego $\alpha_\nu=\frac{\epsilon_\nu}{4\pi B_\nu}\propto\frac{T^{-1/2}n^2e^{-h\nu/kT}(e^{h\nu/kT}-1)}{\nu^3}=T^{-1/2}n^2\nu^{-3}(1-e^{-h\nu/kT})$. Con las constantes: $3.7\times10^8T^{-1/2}Z^2n_en_i\nu^{-3}(1-e^{-h\nu/kT})\bar g$. En RJ, $1-e^{-x}\approx x=\frac{h\nu}{kT}$: $\alpha_\nu=3.7\times10^8\frac{h}{k}T^{-3/2}n^2\nu^{-2}\bar g=3.7\times10^8\times4.8\times10^{-11}T^{-3/2}n^2\nu^{-2}\bar g\approx0.018\,T^{-3/2}n^2\nu^{-2}\bar g$ \checkmark.
+\textbf{(b)} En la media de Rosseland domina $h\nu\sim$ unos pocos $kT$, de modo que $\nu^{-3}\to(kT/h)^{-3}$: $\alpha_R\propto T^{-1/2}n^2T^{-3}=n^2T^{-7/2}$. La opacidad por masa $\kappa=\alpha/\rho\propto\rho T^{-7/2}$ (ley de Kramers).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Esfera de Strömgren}
+Una estrella O7 emite $Q_\star=10^{49}$ fotones ionizantes por segundo en un medio de $n_H=100$ cm$^{-3}$. Calcule el radio de la región HII y la masa ionizada.
+\begin{solucion}
+$R_S=\Big(\frac{3\times10^{49}}{4\pi\times10^4\times2.6\times10^{-13}}\Big)^{1/3}=\big(9.2\times10^{56}\big)^{1/3}\ {\rm cm}\approx9.7\times10^{18}\ {\rm cm}\approx3.1$ pc.
+Masa: $M=\frac43\pi R_S^3n_Hm_p=\frac43\pi(9.7\times10^{18})^3(100)(1.67\times10^{-24})\approx6\times10^{35}$ g $\approx3\times10^2M_\odot$. Notar $R_S\propto n^{-2/3}$: en gas más denso la región es mucho más pequeña.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Espectro de radio de una región HII tipo Orión}
+Una región HII tiene $T_e=10^4$ K, $n_e=10^3$ cm$^{-3}$ y espesor $0.5$ pc. (a) Medida de emisión. (b) Frecuencia de turnover. (c) Temperatura de brillo a 5 GHz y a 100 MHz. (d) Emisividad total libre–libre.
+\begin{solucion}
+\textbf{(a)} ${\rm EM}=n_e^2L=10^6\times0.5=5\times10^5$ pc\,cm$^{-6}$.
+\textbf{(b)} $\tau_\nu=0.0824\,(10^4)^{-1.35}\,\nu_{\rm GHz}^{-2.1}\,(5\times10^5)=0.164\,\nu_{\rm GHz}^{-2.1}$. $\tau=1\Rightarrow\nu_t=0.164^{1/2.1}\approx0.42$ GHz. (Con la fórmula de R\&L en RJ y $\bar g\approx5$ se obtiene $0.37$ GHz, consistente.)
+\textbf{(c)} A 5 GHz: $\tau=0.164/5^{2.1}=5.6\times10^{-3}$, $T_b=T_e\tau\approx56$ K (delgada). A 100 MHz: $\tau=0.164\times0.1^{-2.1}\approx21$, $T_b\approx T_e=10^4$ K (gruesa).
+\textbf{(d)} $\epsilon^{ff}=1.4\times10^{-27}(10^4)^{1/2}(10^3)^2(1.2)=1.7\times10^{-19}$ erg\,s$^{-1}$cm$^{-3}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Rayos X de un cúmulo de galaxias}
+El medio intracúmulo tiene $T=10^8$ K, $n_e\approx n_p=10^{-3}$ cm$^{-3}$ en una esfera de radio $0.5$ Mpc. (a) ¿Dónde está el corte del espectro? (b) Luminosidad de bremsstrahlung. (c) Tiempo de enfriamiento. (d) ¿Por qué las líneas de Fe a 6.7 keV todavía se ven?
+\begin{solucion}
+\textbf{(a)} $kT=8.62\times10^{-8}\times10^8=8.6$ keV: espectro plano hasta $\sim10$ keV y corte exponencial; la medida del corte da $T$.
+\textbf{(b)} $V=\frac43\pi(1.54\times10^{24})^3=1.5\times10^{73}$ cm$^3$. $L_X=1.4\times10^{-27}(10^4)(10^{-6})(1.2)V\approx2.6\times10^{44}$ erg/s, del orden de lo observado en cúmulos ricos.
+\textbf{(c)} $t_{\rm cool}=\frac{3kT^{1/2}}{1.4\times10^{-27}\bar gn}=\frac{3(1.38\times10^{-16})(10^4)}{1.68\times10^{-30}}=2.5\times10^{18}$ s $\approx8\times10^{10}$ años $>t_{\rm Hubble}$: el gas no se enfría (salvo en el núcleo, donde $n$ es mayor).
+\textbf{(d)} Aun a $10^8$ K el hierro no está totalmente ionizado: Fe\,XXV (tipo He) y Fe\,XXVI (tipo H) emiten líneas K por excitación colisional; su intensidad mide la abundancia de Fe.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Enfriamiento del medio interestelar caliente}
+Para el HIM, con $T=10^6$ K y $n=3\times10^{-3}$ cm$^{-3}$, estime el tiempo de enfriamiento (a) sólo con bremsstrahlung y (b) incluyendo líneas, $\Lambda\approx1.1\times10^{-22}$ erg\,cm$^3$s$^{-1}$. ¿Qué mecanismo domina?
+\begin{solucion}
+\textbf{(a)} $\Lambda_{ff}=1.4\times10^{-27}(1.2)(10^3)=1.7\times10^{-24}$; $t_{\rm cool}=\frac{3kT}{n\Lambda}=\frac{3(1.38\times10^{-16})(10^6)}{(3\times10^{-3})(1.7\times10^{-24})}=8\times10^{16}$ s $\approx2.6\times10^9$ años.
+\textbf{(b)} Con $\Lambda\approx1.1\times10^{-22}$: $t_{\rm cool}\approx1.3\times10^{15}$ s $\approx4\times10^7$ años.
+A $10^6$ K las líneas (O\,VII, O\,VIII, Fe\,L, ...) dominan el enfriamiento por un factor $\sim65$. El HIM debe ser recalentado continuamente por supernovas.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Espectro de una sola colisión y parámetros de impacto}
+Para electrones de un plasma de $T=10^4$ K, estime $b_{\min}$ clásico y cuántico, decida cuál usar, y estime la frecuencia máxima emitida en una colisión con $b=10^{-7}$ cm.
+\begin{solucion}
+$v\approx\sqrt{3kT/m}=6.7\times10^7$ cm/s. Clásico: $b^{(1)}_{\min}=\frac{4e^2}{\pi mv^2}=\frac{4(2.3\times10^{-19})}{\pi(9.1\times10^{-28})(4.5\times10^{15})}\approx7\times10^{-8}$ cm. Cuántico: $\frac{h}{mv}=\frac{6.6\times10^{-27}}{(9.1\times10^{-28})(6.7\times10^7)}\approx1.1\times10^{-7}$ cm. Son comparables, como corresponde a $\frac32kT\approx1.3$ eV $\lesssim13.6$ eV (régimen clásico, marginal). Con $b=10^{-7}$ cm: $\omega_{\max}\sim v/b=6.7\times10^{14}$ s$^{-1}$, $\nu\sim10^{14}$ Hz, del orden de $kT/h=2\times10^{14}$ Hz, como debe ser.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Confundir $\epsilon_\nu$ (por Hz, $\propto T^{-1/2}$) con $\epsilon$ (total, $\propto T^{1/2}$).
+\item Olvidar que $\epsilon\propto n_en_i$ (cuadrático en la densidad): $L\propto n^2V$ y $t_{\rm cool}\propto1/n$.
+\item Usar $\alpha_\nu\propto\nu^{-3}$ en radio: allí vale RJ, $\alpha_\nu\propto\nu^{-2}T^{-3/2}$.
+\item Pensar que un espectro libre–libre delgado es exactamente plano: es plano salvo el logaritmo del Gaunt ($\nu^{-0.1}$ en radio) y el corte en $kT$.
+\item En regiones HII, olvidar que a baja frecuencia $T_b\to T_e$ (ópticamente grueso).
+\end{itemize}
+\end{nota}
+
+\end{document}
