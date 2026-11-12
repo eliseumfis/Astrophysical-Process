@@ -214,7 +214,7 @@ Cono de emisión $\theta\sim1/\gamma$ & $I_\nu/\nu^3$, $j_\nu/\nu^2$, $\nu\alpha
 %======================================================================
 \section{Ejercicios resueltos}
 %======================================================================
-Los ejercicios 1--10 son problemas del final del Capítulo~4 del libro; los restantes son complementarios.
+Los ejercicios 1--16 son \textbf{todos} los problemas del final del Capítulo~4 del libro, con la misma numeración; los restantes son complementarios.
 
 \begin{ejercicio}{(R\&L 4.1) Tamaño de una fuente variable en expansión relativista}
 Una cáscara esférica ópticamente gruesa de radio $R(t)$ se expande con $\gamma\gg1$ y es energizada por una fuente puntual central. Si el observador ve una fluctuación de duración $\Delta t$, muestre que $R\lesssim2\gamma^2c\Delta t$ (en vez de $R\lesssim c\Delta t$). En el sistema de cada elemento, la emisión es isótropa.
@@ -249,7 +249,7 @@ Normalización: $\int P\dd\Omega'=\frac{N}{4\pi}(1-\beta^2)2\pi\int_{-1}^1\frac{
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{fig4_estrellas_cmb.pdf}
-\caption{Izquierda: Ejercicio 2. Derecha: Ejercicio 9, dipolo del CMB para la velocidad real del Sol.}
+\caption{Izquierda: Ejercicio 2. Derecha: Ejercicio 13, dipolo del CMB para la velocidad real del Sol.}
 \end{figure}
 
 \begin{ejercicio}{(R\&L 4.3) Transformación de la aceleración}
@@ -274,9 +274,9 @@ Un cohete parte de la Tierra con aceleración propia constante $g$; tras 10 año
 \[
 t=\frac cg\sinh\frac{g\tau}{c},\qquad x=\frac{c^2}{g}\Big[\cosh\frac{g\tau}{c}-1\Big],\qquad\beta=\tanh\frac{g\tau}{c}.
 \]
-\textbf{(e)} Con $g=980$ cm\,s$^{-2}$: $c/g=0.97$ años, $g\tau/c=10.3$ para $\tau=10$ años. En la fase 1: $x_1=\frac{c^2}{g}(\cosh10.3-1)\approx1.48\times10^4$ años-luz. Por simetría, la fase de frenado recorre lo mismo: \textbf{distancia máxima $\approx3.0\times10^4$ años-luz} (¡del orden de la distancia al centro galáctico!).
+\textbf{(e)} Con $g=980$ cm\,s$^{-2}$: $c/g=0.97$ años, $g\tau/c=10.32$ para $\tau=10$ años. En la fase 1: $x_1=\frac{c^2}{g}(\cosh10.32-1)\approx1.46\times10^4$ años-luz. Por simetría, la fase de frenado recorre lo mismo: \textbf{distancia máxima $\approx2.9\times10^4$ años-luz} (¡del orden de la distancia al centro galáctico!).
 \textbf{(f)} En la fase 1, $t_1=\frac cg\sinh10.3\approx1.48\times10^4$ años. Las cuatro fases son simétricas: $t_{\rm total}=4t_1\approx5.9\times10^4$ años. Ningún amigo los recibirá.
-\textbf{(g)} Con $2g$: $g\tau/c=20.7$, $x_{\max}=2\frac{c^2}{2g}(\cosh20.7-1)\approx4.5\times10^8$ años-luz y $t_{\rm total}\approx9.0\times10^8$ años: la dependencia exponencial en $g\tau/c$ es dramática.
+\textbf{(g)} Con $2g$: $g\tau/c=20.63$, $x_{\max}=2\frac{c^2}{2g}(\cosh20.63-1)\approx4.4\times10^8$ años-luz y $t_{\rm total}=4\frac{c}{2g}\sinh20.63\approx8.9\times10^8$ años: la dependencia exponencial en $g\tau/c$ es dramática.
 \end{solucion}
 \end{ejercicio}
 
@@ -284,6 +284,52 @@ t=\frac cg\sinh\frac{g\tau}{c},\qquad x=\frac{c^2}{g}\Big[\cosh\frac{g\tau}{c}-1
 \centering\includegraphics[width=0.95\textwidth]{fig4_cohete.pdf}
 \caption{Ejercicio 4: tiempo terrestre, distancia y velocidad durante la primera fase.}
 \end{figure}
+
+\begin{ejercicio}{(R\&L 4.5) $A^\alpha B^\alpha$ no es un escalar}
+Muestre que $A^\alpha B^\alpha$ (suma sobre dos índices superiores) no es en general un escalar, donde $A^\alpha$ y $B^\alpha$ son componentes de cuadrivectores.
+\begin{solucion}
+Bajo una transformación de Lorentz, $A'^\alpha=\Lambda^\alpha{}_\mu A^\mu$, de modo que
+\[
+A'^\alpha B'^\alpha=\sum_\alpha\Lambda^\alpha{}_\mu\Lambda^\alpha{}_\nu A^\mu B^\nu=(\Lambda^{T}\Lambda)_{\mu\nu}A^\mu B^\nu .
+\]
+Sería invariante para todo par de vectores sólo si $\Lambda^T\Lambda=\mathbb 1$, es decir, si $\Lambda$ fuese ortogonal. Eso vale para las rotaciones, pero no para los boosts. La condición de Lorentz es otra: $\Lambda^T\eta\Lambda=\eta$, y garantiza la invariancia de $A_\alpha B^\alpha=\eta_{\mu\nu}A^\mu B^\nu$.
+
+\textbf{Contraejemplo explícito.} Boost en $x$: $A'^0=\gamma(A^0-\beta A^1)$, $A'^1=\gamma(A^1-\beta A^0)$. Entonces
+\[
+A'^0B'^0+A'^1B'^1=\gamma^2\Big[(1+\beta^2)(A^0B^0+A^1B^1)-2\beta(A^0B^1+A^1B^0)\Big].
+\]
+Para $A=B=(1,0,0,0)$, en $K$ vale $A^\alpha A^\alpha=1$, y en $K'$ vale $\gamma^2(1+\beta^2)\neq1$. En cambio, $A_\alpha A^\alpha=-1$ en ambos sistemas. Por eso sólo se contraen pares de índices uno arriba y otro abajo.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.6) El ``pequeño grupo'' de un fotón}
+En un sistema $K$ un fotón tiene $P_\mu=(-E,E,0,0)$ ($c=1$). Las transformaciones de Lorentz que dejan invariantes las componentes de $P$ forman el ``pequeño grupo de $P$''; un ejemplo es una rotación en el plano $y$-$z$. Encuentre una sucesión de boosts y rotaciones puros cuyo producto \emph{no} sea una rotación en el plano $y$-$z$ pero \emph{sí} pertenezca al pequeño grupo de $P$.
+\begin{solucion}
+Trabajamos con las componentes contravariantes $P^\mu=(E,E,0,0)$: un fotón que viaja según $+x$. Si $\Lambda P^\mu=P^\mu$, también quedan invariantes las $P_\mu=\eta_{\mu\nu}P^\nu$, transformadas con $\eta\Lambda\eta$. Denotamos por $B_i(\zeta)$ un boost del sistema con rapidez $\zeta$ a lo largo de $i$ ($\beta=\tanh\zeta$) y por $R_z(\varphi)$ una rotación en el plano $x$-$y$. La idea es \textbf{desviar el fotón con un boost transversal, devolverlo a la dirección $x$ con una rotación, y corregir su energía con un boost longitudinal}.
+
+\textbf{Paso 1: boost en $y$ con rapidez $\eta$.} $B_y(\eta)$: $t'=t\cosh\eta-y\sinh\eta$, $y'=y\cosh\eta-t\sinh\eta$. Entonces
+\[
+P\to(E\cosh\eta,\ E,\ -E\sinh\eta,\ 0).
+\]
+Por aberración, el fotón tiene ahora más energía y apunta en otra dirección dentro del plano $x$-$y$, con $|\vect p|=E\cosh\eta$.
+
+\textbf{Paso 2: rotación en el plano $x$-$y$} de ángulo $\varphi$, con $\cos\varphi=1/\cosh\eta$ y $\sin\varphi=\tanh\eta$, que lleva el momento de vuelta al eje $x$:
+\[
+P\to(E\cosh\eta,\ E\cosh\eta,\ 0,\ 0).
+\]
+\textbf{Paso 3: boost en $x$} con rapidez $\zeta$, que reduce la energía por el factor Doppler $e^{-\zeta}$. Elegimos $e^{\zeta}=\cosh\eta$, es decir $\zeta=\ln\cosh\eta$:
+\[
+P\to(E\cosh\eta\,e^{-\zeta},\ E\cosh\eta\,e^{-\zeta},0,0)=(E,E,0,0)\ \checkmark
+\]
+El producto $\Lambda=B_x(\ln\cosh\eta)\,R_z(\varphi)\,B_y(\eta)$ deja $P$ invariante. Multiplicando las matrices (verificado numéricamente) se obtiene la forma cerrada, con $a\equiv-\tanh\eta$ y orden $(t,x,y,z)$:
+\[
+\Lambda=\begin{pmatrix}1+\frac{a^2}{2}&-\frac{a^2}{2}&a&0\\[2pt]\frac{a^2}{2}&1-\frac{a^2}{2}&a&0\\[2pt]a&-a&1&0\\0&0&0&1\end{pmatrix},
+\qquad
+\Lambda\begin{pmatrix}E\\E\\0\\0\end{pmatrix}=\begin{pmatrix}E\\E\\0\\0\end{pmatrix}.
+\]
+\textbf{No es una rotación:} aplicado a la cuadrivelocidad de un observador en reposo, $U=(1,0,0,0)$, da $(1+\frac{a^2}{2},\frac{a^2}{2},a,0)\neq U$. Mezcla tiempo y espacio, cosa que ninguna rotación hace. Esta transformación se llama \emph{rotación nula}. Junto con las rotaciones en $y$-$z$, forma el pequeño grupo del fotón, isomorfo al grupo euclídeo del plano $E(2)$. Físicamente, $\Lambda$ cambia los vectores de polarización del fotón sólo en un término proporcional a $P$, es decir, por una transformación de gauge.
+\end{solucion}
+\end{ejercicio}
 
 \begin{ejercicio}{(R\&L 4.7) Movimiento superlumínico aparente}
 Un objeto emite una mancha (blob) con velocidad $v$ a un ángulo $\theta$ con la línea de visión. (a) Muestre que la velocidad transversal aparente es $v_{\rm app}=\dfrac{v\sin\theta}{1-(v/c)\cos\theta}$. (b) Muestre que puede exceder $c$, encuentre el ángulo del máximo y que $v_{\max}=\gamma v$.
@@ -298,7 +344,7 @@ v_{\rm app}=\frac{v\Delta t\sin\theta}{\Delta t(1-\beta\cos\theta)}=\frac{v\sin\
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.66\textwidth]{fig4_superluminal.pdf}
-\caption{Ejercicio 5: velocidad transversal aparente. Los puntos marcan el máximo $\gamma\beta$.}
+\caption{Ejercicio 7: velocidad transversal aparente. Los puntos marcan el máximo $\gamma\beta$.}
 \end{figure}
 
 \begin{ejercicio}{(R\&L 4.8) Velocidad relativa vía invariantes}
@@ -309,6 +355,23 @@ Cuadrivelocidades $U_i=\gamma_i(1,\vect v_i)$. El invariante $U_1\cdot U_2=-\gam
 \gamma=\gamma_1\gamma_2(1-\vect v_1\cdot\vect v_2)\ \Rightarrow\ v^2=1-\frac{1}{\gamma^2}=1-\frac{(1-v_1^2)(1-v_2^2)}{(1-\vect v_1\cdot\vect v_2)^2},
 \]
 que es la expresión pedida. (Comprobación: $\vect v_2=0\Rightarrow v=v_1$.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.9) Ley de Ohm covariante}
+En tres dimensiones la ley de Ohm es $\vect j=\sigma\E$. Suponiendo que $\sigma$ es un escalar, escriba una forma tensorial (de cuatro dimensiones) de la ley de Ohm usando la cuadricorriente $j^\mu$, el tensor de Maxwell $F^{\mu\nu}$ y la cuadrivelocidad $U^\mu$ del elemento conductor.
+\begin{solucion}
+\textbf{Estrategia:} escribir una ecuación tensorial que en el sistema de reposo del conductor se reduzca a $\vect j=\sigma\E$; entonces es válida en todos los sistemas. En ese sistema, $U^\mu=(c,\vect0)$ y $U_\nu=(-c,\vect0)$. Con $F^{i0}=-E_i$ [de la Ec.~(4.59), $F_{i0}=E_i$, y al subir un índice temporal cambia el signo]:
+\[
+\frac{\sigma}{c}F^{i\nu}U_\nu=\frac{\sigma}{c}F^{i0}(-c)=\sigma E_i\ \checkmark,\qquad \frac\sigma cF^{0\nu}U_\nu=0 .
+\]
+El vector $\frac\sigma cF^{\mu\nu}U_\nu$ reproduce la ley de Ohm espacial, pero su componente temporal es nula. En cambio, $j^0=c\rho'$, y un conductor en reposo puede tener carga neta $\rho'$, que no tiene por qué anularse. Hay que comparar entonces sólo la parte de $j^\mu$ perpendicular a $U^\mu$. El proyector $h^\mu{}_\nu=\delta^\mu_\nu+U^\mu U_\nu/c^2$ elimina la componente temporal en el sistema propio. La ley de Ohm covariante es
+\[
+\boxed{\,j^\mu+\frac{1}{c^2}(U_\nu j^\nu)\,U^\mu=\frac{\sigma}{c}F^{\mu\nu}U_\nu\,}
+\]
+En el sistema propio, $U_\nu j^\nu=-c^2\rho'$, y la componente $\mu=0$ da $c\rho'-c\rho'=0$, igual al lado derecho, mientras que la $\mu=i$ da $j^i=\sigma E^i$ \checkmark. Ambos lados son cuadrivectores, así que la ecuación vale en todo sistema. Si el conductor es neutro en su sistema propio ($\rho'=0$), basta $j^\mu=\frac{\sigma}{c}F^{\mu\nu}U_\nu$.
+
+\textbf{En el laboratorio} ($U^\mu=\gamma(c,\vect v)$), la ecuación equivale a $\vect j'=\sigma\E'$ en el sistema propio, con el campo eléctrico propio $\E'=\gamma\big(\E+\frac{\vect v}{c}\times\B\big)-\frac{\gamma^2}{\gamma+1}\frac{(\vect v\cdot\E)\vect v}{c^2}$. A primer orden en $v/c$ queda $\vect j=\sigma\big(\E+\frac{\vect v}{c}\times\B\big)+\rho\vect v$, la forma usada en magnetohidrodinámica, donde $\rho\vect v$ es la corriente de convección. (Se verificó numéricamente: se aplicó un boost arbitrario a $j'^\mu=(c\rho',\sigma\E')$ y se comprobó la ecuación en el laboratorio.)
 \end{solucion}
 \end{ejercicio}
 
@@ -333,6 +396,41 @@ Velocidad: $\beta'=\frac{p c}{E}=\frac{h\nu}{mc^2+h\nu}$.
 \end{solucion}
 \end{ejercicio}
 
+\begin{ejercicio}{(R\&L 4.12) Efecto Poynting--Robertson}
+Un grano de polvo orbita una estrella en órbita circular con velocidad $v$. Absorbe fotones estelares, se calienta y reemite el exceso de energía isótropamente en su sistema de reposo. (a) Muestre que al absorber un fotón (que viaja radialmente) el momento angular del grano respecto de la estrella no cambia. (b) Muestre que al emitir, la velocidad no cambia pero el momento angular disminuye en el factor $m/m'$; con $l_0$ y $l$ el momento angular antes y después, muestre que $l=l_0\big(1+\frac{2h\gamma\nu}{mc^2}\big)^{-1/2}$. (c) Para $v\ll c$ y $h\nu\ll mc^2$, muestre que el cambio por fotón es $\Delta l=-l_0h\nu/mc^2$. (d) Un grano de masa $m\sim10^{-11}$ g y sección eficaz $\sigma\sim10^{-8}$ cm$^2$ orbita el Sol a 1 UA. Suponiendo que la órbita sigue siendo circular, encuentre el tiempo que tarda en caer al Sol.
+\begin{solucion}
+\textbf{(a)} El momento angular es $\vect l=\vect r\times\vect p$. El fotón tiene momento radial, $\vect p_\gamma\parallel\vect r$, así que $\vect r\times\vect p_\gamma=0$. Por conservación del momento, $\vect p_{\rm grano}\to\vect p_{\rm grano}+\vect p_\gamma$, y $\vect l$ no cambia, aunque la masa del grano aumenta de $m$ a $m'$. (El grano recibe sólo un pequeño impulso radial).
+
+\textbf{(b)} Por el Ejercicio~10, la emisión isótropa en el sistema propio no cambia la velocidad del grano: ni su módulo ni su dirección. Lo que cambia es la masa en reposo, que vuelve de $m'$ a $m$. El momento $\vect p=\gamma m_{\rm grano}\vect v$ se reduce en el factor $m/m'$, y con él $l=r\,p_\perp$:
+\[
+l=l_0\,\frac{m}{m'} .
+\]
+Para el cociente de masas usamos el Ejercicio~11(b). En el sistema de la estrella, el fotón llega radialmente y es perpendicular a la velocidad orbital; en el sistema del grano su frecuencia es $\nu'=\gamma\nu(1-\beta\cos90^\circ)=\gamma\nu$ (Doppler transversal). Entonces
+\[
+\frac{m}{m'}=\Big(1+\frac{2h\nu'}{mc^2}\Big)^{-1/2}\ \Rightarrow\ \boxed{l=l_0\Big(1+\frac{2h\gamma\nu}{mc^2}\Big)^{-1/2}}
+\]
+\textbf{(c)} Para $v\ll c$ ($\gamma\approx1$) y $h\nu\ll mc^2$: $(1+2x)^{-1/2}\approx1-x$, con $x=h\nu/mc^2$, de modo que
+\[
+\Delta l=l-l_0\approx-\frac{l_0h\nu}{mc^2}.
+\]
+El efecto es de primer orden en $h\nu/mc^2$ y no depende de $v/c$. Equivale a decir que la energía reemitida, $h\nu$, se lleva un momento angular $(h\nu/c^2)\,vr$: la masa $h\nu/c^2$ se mueve con el grano. Por eso es un efecto ``relativista'' incluso para $v\ll c$.
+
+\textbf{(d)} El grano absorbe $\dot N=\frac{L_\odot\sigma}{4\pi r^2h\nu}$ fotones por segundo; suponemos que absorbe todo lo que intercepta su sección geométrica. La tasa de pérdida de momento angular es
+\[
+\frac{\dd l}{\dd t}=\dot N\,\Delta l=-l\,\frac{L_\odot\sigma}{4\pi r^2mc^2}.
+\]
+En órbita circular, $l=m\sqrt{GM_\odot r}$, de modo que $\frac{\dd l}{\dd t}=\frac{l}{2r}\frac{\dd r}{\dd t}$. Igualando:
+\[
+\frac{\dd r}{\dd t}=-\frac{L_\odot\sigma}{2\pi rmc^2}\ \Rightarrow\ r\,\dd r=-\frac{L_\odot\sigma}{2\pi mc^2}\dd t\ \Rightarrow\ \boxed{t_{\rm caída}=\frac{\pi mc^2r_0^2}{L_\odot\sigma}}
+\]
+Con $m=10^{-11}$ g, $r_0=1.50\times10^{13}$ cm, $L_\odot=3.83\times10^{33}$ erg\,s$^{-1}$ y $\sigma=10^{-8}$ cm$^2$:
+\[
+t_{\rm caída}=\frac{\pi(10^{-11})(9.0\times10^{20})(2.24\times10^{26})}{(3.83\times10^{33})(10^{-8})}\approx1.6\times10^{11}\ {\rm s}\approx5\times10^3\ \text{años}.
+\]
+Es un tiempo muy corto comparado con la edad del Sistema Solar: el polvo interplanetario (la luz zodiacal) debe reponerse continuamente con cometas y colisiones de asteroides. Hemos despreciado la presión de radiación radial, que sólo reduce ligeramente la gravedad efectiva.
+\end{solucion}
+\end{ejercicio}
+
 \begin{ejercicio}{(R\&L 4.13) Cuerpo negro visto en movimiento; dipolo del CMB}
 (a) Muestre que un observador que se mueve respecto de un campo de cuerpo negro de temperatura $T$ ve un cuerpo negro de temperatura $T'=\dfrac{T\sqrt{1-\beta^2}}{1+\beta\cos\theta'}$, donde $\theta'$ es el ángulo (en su sistema) entre su velocidad y la dirección de propagación de los fotones. (b) La isotropía del fondo de 2.7 K a $\lambda=3$ cm es de una parte en $10^3$; ¿cuál es la velocidad máxima de la Tierra respecto de ese fondo?
 \begin{solucion}
@@ -353,6 +451,58 @@ $\vect p=\gamma m\vect v$. Para fuerza paralela $\dot\gamma=\gamma^3\beta\dot\be
 P=\frac{2e^2}{3c^3}\gamma^4\Big(\frac{F_\perp^2}{\gamma^2m^2}+\gamma^2\frac{F_\parallel^2}{\gamma^6m^2}\Big)=\frac{2e^2}{3m^2c^3}\big(F_\parallel^2+\gamma^2F_\perp^2\big).
 \]
 La fuerza perpendicular es $\gamma^2$ veces más eficaz para producir radiación $\Rightarrow$ en aceleradores lineales la pérdida radiativa es despreciable, mientras que en campos magnéticos (sincrotrón) domina.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.15) $U^2-S^2/c^2$ es un invariante}
+Muestre que $U_{\rm em}^2-c^{-2}S^2$ es un escalar de Lorentz, donde $U_{\rm em}$ es la densidad de energía electromagnética en el vacío y $\vect S$ el vector de Poynting.
+\begin{solucion}
+Con $U=\frac{E^2+B^2}{8\pi}$ y $\vect S=\frac{c}{4\pi}\E\times\B$:
+\[
+U^2-\frac{S^2}{c^2}=\frac{1}{64\pi^2}\Big[(E^2+B^2)^2-4|\E\times\B|^2\Big].
+\]
+Usando $|\E\times\B|^2=E^2B^2-(\E\cdot\B)^2$:
+\[
+(E^2+B^2)^2-4E^2B^2+4(\E\cdot\B)^2=(E^2-B^2)^2+4(\E\cdot\B)^2 .
+\]
+Luego
+\[
+\boxed{U^2-\frac{S^2}{c^2}=\frac{(E^2-B^2)^2+4(\E\cdot\B)^2}{64\pi^2}}
+\]
+Las dos combinaciones son los invariantes del campo electromagnético:
+$F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2)$ es un escalar, y $\E\cdot\B=-\frac18\epsilon^{\mu\nu\alpha\beta}F_{\mu\nu}F_{\alpha\beta}$ es un pseudoescalar, cuyo cuadrado es un escalar. Por lo tanto $U^2-S^2/c^2$ es un escalar de Lorentz.
+
+\textbf{Otra forma:} $U$ y $\vect S/c$ son las componentes $T^{00}$ y $T^{0i}$ del tensor de energía-momento (Ejercicio~16). La cantidad $U^2-S^2/c^2$ es la ``norma'' de $T^{0\mu}$; en términos tensoriales, $T^{\mu}{}_{\alpha}T^{\alpha}{}_{\nu}=\frac{1}{(8\pi)^2}\big[(E^2-B^2)^2+4(\E\cdot\B)^2\big]\delta^\mu_\nu$ en el vacío.
+
+\textbf{Consecuencia:} para una onda plana en el vacío, $E=B$ y $\E\perp\B$, así que $U=S/c$ en todo sistema: la radiación ``viaja a $c$''. Si $U>S/c$ en algún sistema, existe un sistema en que el flujo se anula. Se verificó numéricamente con un boost arbitrario de campos aleatorios.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(R\&L 4.16) Tensor de energía-momento electromagnético}
+Considere $T^{\mu\nu}\equiv\dfrac{1}{4\pi}\Big(F^{\mu\alpha}F^\nu{}_\alpha-\dfrac14\eta^{\mu\nu}F^{\alpha\beta}F_{\alpha\beta}\Big)$. (a) Muestre que es de traza nula: $T^\mu{}_\mu=0$. (b) Muestre que en el espacio libre tiene divergencia nula: $T^{\mu\nu}{}_{,\nu}=0$.
+\begin{solucion}
+\textbf{(a)} Bajando el índice $\nu$ y contrayendo con $\mu$:
+\[
+4\pi\,T^\mu{}_\mu=F^{\mu\alpha}F_{\mu\alpha}-\frac14\,\delta^\mu_\mu\,F^{\alpha\beta}F_{\alpha\beta}=F^{\mu\alpha}F_{\mu\alpha}-\frac14\cdot4\,F^{\alpha\beta}F_{\alpha\beta}=0 ,
+\]
+porque $\delta^\mu_\mu=4$ en cuatro dimensiones. La traza nula refleja que el campo electromagnético no tiene escala de masa: para radiación, $U=3p$, es decir $p=U/3$.
+
+\textbf{(b)} Como $T^{\mu\nu}$ es simétrico, $T^{\mu\nu}{}_{,\nu}=T^{\nu\mu}{}_{,\nu}$. Calculamos $4\pi\,\partial_\mu T^{\mu\nu}$:
+\[
+4\pi\,\partial_\mu T^{\mu\nu}=\underbrace{(\partial_\mu F^{\mu\alpha})F^\nu{}_\alpha}_{\rm (i)}+\underbrace{F^{\mu\alpha}\partial_\mu F^\nu{}_\alpha}_{\rm (ii)}-\underbrace{\tfrac12F^{\alpha\beta}\partial^\nu F_{\alpha\beta}}_{\rm (iii)} .
+\]
+\emph{(i)}: por las ecuaciones con fuentes [Ec.~(4.60)], $\partial_\mu F^{\mu\alpha}=-\frac{4\pi}{c}j^\alpha$, que se anula en el espacio libre.
+
+\emph{(ii)}: escribimos $F^{\mu\alpha}\partial_\mu F^\nu{}_\alpha=F_{\mu\alpha}\partial^\mu F^{\nu\alpha}$. Como $F_{\mu\alpha}$ es antisimétrico, sólo contribuye la parte antisimétrica en $(\mu,\alpha)$ del otro factor:
+\[
+{\rm (ii)}=\tfrac12F_{\mu\alpha}\big(\partial^\mu F^{\nu\alpha}-\partial^\alpha F^{\nu\mu}\big)=\tfrac12F_{\mu\alpha}\big(\partial^\mu F^{\nu\alpha}+\partial^\alpha F^{\mu\nu}\big).
+\]
+Las ecuaciones homogéneas (identidad de Bianchi), $\partial^\mu F^{\nu\alpha}+\partial^\nu F^{\alpha\mu}+\partial^\alpha F^{\mu\nu}=0$, que equivalen a $\nabla\cdot\B=0$ y a la ley de Faraday, dan $\partial^\mu F^{\nu\alpha}+\partial^\alpha F^{\mu\nu}=-\partial^\nu F^{\alpha\mu}=\partial^\nu F^{\mu\alpha}$. Entonces
+${\rm (ii)}=\tfrac12F_{\mu\alpha}\partial^\nu F^{\mu\alpha}$, que es exactamente igual a (iii). Por lo tanto
+\[
+T^{\mu\nu}{}_{,\mu}=0\qquad\text{(espacio libre)}.
+\]
+Con fuentes queda $T^{\nu\mu}{}_{,\mu}=\frac{1}{4\pi}(\partial_\mu F^{\mu\alpha})F^\nu{}_\alpha$, que es menos la densidad de cuadrifuerza de Lorentz sobre las cargas. Su componente $\nu=0$ es el teorema de Poynting, $\partial_tU+\nabla\cdot\vect S=-\vect j\cdot\E$, y las espaciales son la conservación del momento con el tensor de Maxwell (\S2.1). Identificaciones: $T^{00}=U$, $T^{0i}=S_i/c$, $T^{ij}=-\mathsf T_{ij}$ (menos el tensor de esfuerzos de Maxwell). Las partes (a) y (b) se verificaron simbólicamente con \texttt{sympy}, usando $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ con $A_\mu$ arbitrario.
 \end{solucion}
 \end{ejercicio}
 

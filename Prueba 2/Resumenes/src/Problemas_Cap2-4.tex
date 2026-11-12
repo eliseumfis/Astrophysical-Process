@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small R\&L Caps.~2--4 --- Problemas resueltos}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\theejer}{\arabic{section}.\arabic{ejer}}
+\renewenvironment{ejercicio}[1]{\refstepcounter{ejer}\begin{tcolorbox}[enhanced,breakable,colback=gris!6,colframe=gris,boxrule=0.6pt,arc=2pt,fonttitle=\bfseries,title={Problema \theejer\quad #1}]}{\end{tcolorbox}}
+\counterwithin{ejer}{section}
+\renewcommand{\thesection}{\arabic{section}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=azul,colframe=azul,coltext=white,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=12pt,bottom=12pt]
+  {\small Procesos Físicos en Astrofísica --- Prueba 2}\\[4pt]
+  {\Huge\bfseries Problemas resueltos}\\[6pt]
+  {\Large Capítulos 2, 3 y 4 de Rybicki \& Lightman}\\[6pt]
+  {\small G.\,B. Rybicki \& A.\,P. Lightman, \emph{Radiative Processes in Astrophysics} (Wiley, 1979)}
+\end{tcolorbox}
+\vspace{4pt}
+{\small Este documento resuelve \textbf{todos} los problemas del final de los capítulos 2 (4 problemas), 3 (7 problemas) y 4 (16 problemas). La numeración coincide con la del libro. Se usan unidades gaussianas (cgs) y la métrica $\eta_{\mu\nu}={\rm diag}(-1,1,1,1)$ del libro, con $F_{0i}=-E_i$ [Ec.~(4.59)]. Los resultados numéricos y las identidades tensoriales nuevas se verificaron con Python (\texttt{numpy}/\texttt{sympy}).}
+
+\tableofcontents
+
+\setcounter{section}{1}% las secciones se numeran 2, 3, 4 como los capítulos del libro
+%======================================================================
+\section{Capítulo 2: Teoría básica de los campos de radiación}
+%======================================================================
+
+\begin{ejercicio}{Promedio temporal de productos}
+Dos cantidades oscilantes $A(t)$ y $B(t)$ son las partes reales de $\mathcal Ae^{-i\omega t}$ y $\mathcal Be^{-i\omega t}$. Muestre que $\avg{AB}=\frac12\mathrm{Re}(\mathcal A^*\mathcal B)=\frac12\mathrm{Re}(\mathcal A\mathcal B^*)$.
+\begin{solucion}
+Como $\mathrm{Re}\,z=\frac12(z+z^*)$, escribimos $A=\frac12(\mathcal Ae^{-i\omega t}+\mathcal A^*e^{i\omega t})$ y análogamente $B$. Entonces
+\[
+AB=\tfrac14\left[\mathcal A\mathcal B\,e^{-2i\omega t}+\mathcal A^*\mathcal B^*e^{2i\omega t}+\mathcal A\mathcal B^*+\mathcal A^*\mathcal B\right].
+\]
+Al promediar sobre un período $T=2\pi/\omega$, $\frac1T\int_0^Te^{\pm2i\omega t}\dd t=0$, y sobreviven sólo los términos constantes:
+\[
+\avg{AB}=\tfrac14(\mathcal A\mathcal B^*+\mathcal A^*\mathcal B)=\tfrac12\mathrm{Re}(\mathcal A\mathcal B^*)=\tfrac12\mathrm{Re}(\mathcal A^*\mathcal B),
+\]
+pues $\mathcal A^*\mathcal B=(\mathcal A\mathcal B^*)^*$ y ambos tienen la misma parte real.
+
+\textbf{Aplicación:} el flujo medio de una onda plana es $\avg{\vect S}=\frac{c}{4\pi}\avg{\E\times\B}=\frac{c}{8\pi}\mathrm{Re}(\E_0\times\B_0^*)=\frac{c}{8\pi}|E_0|^2\hat{\vect k}$, y la densidad de energía media es $\avg u=\frac{1}{8\pi}|E_0|^2$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Ondas en un medio conductor}
+En un medio con $\vect j=\sigma\E$ (ley de Ohm; $\sigma$ en s$^{-1}$), estudie la propagación de ondas y muestre que (a) $\vect k$ es complejo, $k^2=\frac{\omega^2}{c^2}m^2$, con el índice de refracción complejo $m^2=\mu\epsilon\big(1+\frac{4\pi i\sigma}{\omega\epsilon}\big)$; (b) las ondas se atenúan con coeficiente de absorción $\alpha_\nu=\frac{2\omega}{c}\mathrm{Im}(m)$.
+\begin{solucion}
+\textbf{(a)} Con $\vect D=\epsilon\E$, $\B=\mu\vect H$, sin carga libre neta ($\nabla\cdot\vect D=0$; una carga inicial decae en un tiempo $\epsilon/4\pi\sigma$) y dependencia $e^{i(\vect k\cdot\vect r-\omega t)}$ ($\nabla\to i\vect k$, $\partial_t\to-i\omega$), las ecuaciones de rotor son
+\[
+\nabla\times\E=-\frac1c\pd{\B}{t}\ \Rightarrow\ \vect k\times\E=\frac{\omega}{c}\B,
+\qquad
+\nabla\times\vect H=\frac{4\pi}{c}\vect j+\frac1c\pd{\vect D}{t}\ \Rightarrow\ i\vect k\times\frac{\B}{\mu}=\Big(\frac{4\pi\sigma}{c}-\frac{i\omega\epsilon}{c}\Big)\E .
+\]
+La segunda se reescribe como $\vect k\times\B=-\frac{\omega}{c}\mu\epsilon\big(1+\frac{4\pi i\sigma}{\omega\epsilon}\big)\E$. Aplicando $\vect k\times$ a la primera y usando $\vect k\cdot\E=0$:
+\[
+\vect k\times(\vect k\times\E)=-k^2\E=\frac{\omega}{c}\vect k\times\B=-\frac{\omega^2}{c^2}\mu\epsilon\Big(1+\frac{4\pi i\sigma}{\omega\epsilon}\Big)\E
+\ \Rightarrow\
+\boxed{k^2=\frac{\omega^2}{c^2}m^2,\quad m^2=\mu\epsilon\Big(1+\frac{4\pi i\sigma}{\omega\epsilon}\Big)}
+\]
+Como $m^2$ es complejo, $k=\frac{\omega}{c}m$ también lo es.
+
+\textbf{(b)} Con $k=k_r+ik_i$ y propagación según $z$: $\E\propto e^{ik_rz}\,e^{-k_iz}\,e^{-i\omega t}$. La amplitud decae como $e^{-k_iz}$ y la energía (flujo $\propto|E|^2$) como $e^{-2k_iz}$. Comparando con $I_\nu\propto e^{-\alpha_\nu z}$:
+\[
+\boxed{\alpha_\nu=2k_i=\frac{2\omega}{c}\,\mathrm{Im}(m)}
+\]
+(Con la convención $e^{-i\vect k\cdot\vect r+i\omega t}$ cambia el signo de $i$ en $m^2$, como advierte el enunciado.)
+
+\textbf{Límites.} \emph{Mal conductor} ($4\pi\sigma\ll\omega\epsilon$, $\mu=1$): $m\approx\sqrt\epsilon\big(1+\frac{2\pi i\sigma}{\omega\epsilon}\big)$ y $\alpha_\nu\approx\frac{4\pi\sigma}{c\sqrt\epsilon}$, independiente de la frecuencia. \emph{Buen conductor} ($4\pi\sigma\gg\omega\epsilon$): $m\approx\sqrt{4\pi i\sigma/\omega}=(1+i)\sqrt{2\pi\sigma/\omega}$, con profundidad de penetración (\emph{skin depth}) $\delta=1/k_i=c/\sqrt{2\pi\sigma\omega}$. Para cobre ($\sigma\approx5.8\times10^{17}$ s$^{-1}$) a $\nu=1$ GHz, $\delta\approx2\,\mu$m.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig2_conductor.pdf}
+\caption{Problema 2.2: una conductividad finita hace complejo a $k$ y la onda decae exponencialmente.}
+\end{figure}
+
+\begin{ejercicio}{Momento y momento angular de la radiación}
+Una carga $Q$ en un medio viscoso, $\vect F_{\rm visc}=-\eta\vect v$ (el libro llama $\beta$ a este coeficiente), es iluminada por una onda circularmente polarizada de frecuencia $\omega$ y amplitud $E$. La viscosidad domina sobre la inercia: $0\approx\vect F_{\rm visc}+\vect F_{\rm Lorentz}$.
+(a) A orden más bajo (sin fuerza magnética) la carga se mueve en un círculo en el plano $\perp$ a la propagación, con rapidez $QE/\eta$ y radio $QE/(\eta\omega)$. (b) La potencia transferida al fluido es $Q^2E^2/\eta$. (c) La fuerza transferida es $Q^2E^2/(\eta c)$ en la dirección de propagación. (d) El torque es $\pm Q^2E^2/(\eta\omega)$ a lo largo de la propagación. (e) La sección eficaz de absorción es $4\pi Q^2/(\eta c)$. (f) Para fotones de energía $\hbar\omega$, deduzca $p=\hbar k=E_\gamma/c$ y $J=\pm\hbar$. (g) Repita para polarización lineal.
+\begin{solucion}
+Tomamos $\hat{\vect k}=\hat{\vect z}$ y $\E=E(\cos\omega t,\pm\sin\omega t,0)$, $\B=\hat{\vect k}\times\E$.
+
+\textbf{(a)} Sin fuerza magnética, $\eta\vect v=Q\E\Rightarrow\vect v=Q\E/\eta$. $\E$ tiene módulo constante y gira con velocidad angular $\omega$ en el plano $xy$; así $\vect v$ tiene módulo constante $v=QE/\eta$ y también gira con $\omega$. Integrando, $\vect r(t)=\frac{QE}{\eta\omega}(\sin\omega t,\mp\cos\omega t,0)$: un círculo de radio $r=v/\omega=QE/(\eta\omega)$. Notar que $\vect v\parallel\E$ es tangente al círculo y $\vect r\perp\E$.
+
+\textbf{(b)} $P=Q\E\cdot\vect v=\dfrac{Q^2E^2}{\eta}$, constante. Esa potencia se disipa en el fluido.
+
+\textbf{(c)} Fuerza magnética, con $\vect v\parallel\E$:
+$\frac{Q}{c}\vect v\times(\hat{\vect k}\times\E)=\frac Qc\big[\hat{\vect k}(\vect v\cdot\E)-\E(\vect v\cdot\hat{\vect k})\big]=\frac Qc vE\,\hat{\vect k}$. Entonces $\vect F_{\rm mag}=\dfrac{Q^2E^2}{\eta c}\hat{\vect k}$. La viscosidad la equilibra, así que el fluido recibe esa fuerza. Notar que $F=P/c$.
+
+\textbf{(d)} El torque sobre la carga, que el fluido recibe vía la viscosidad, es $\vect\tau=\vect r\times Q\E$. Como $\vect r\perp\E$, $|\vect\tau|=rQE=\dfrac{Q^2E^2}{\eta\omega}$, dirigido según $\pm\hat{\vect k}$ según el sentido de giro (helicidad). Notar que $\tau=P/\omega$.
+
+\textbf{(e)} El flujo de la onda circular es $S=\frac{c}{4\pi}E^2$; no hay factor $1/2$ porque $|\E|$ es constante. Luego $\sigma_{\rm abs}=P/S=\dfrac{4\pi Q^2}{\eta c}$.
+
+\textbf{(f)} Si la onda está formada por fotones de energía $E_\gamma=\hbar\omega$, se absorben $\dot N=P/\hbar\omega$ fotones por segundo. Cada fotón aporta un momento $F/\dot N=\frac{P/c}{P/\hbar\omega}=\frac{\hbar\omega}{c}=\hbar k=\frac{h}{\lambda}=\frac{E_\gamma}{c}$ y un momento angular $\tau/\dot N=\frac{P/\omega}{P/\hbar\omega}=\pm\hbar$. El fotón tiene espín $\pm\hbar$ a lo largo de su dirección de movimiento.
+
+\textbf{(g)} Polarización lineal, $\E=E\hat{\vect x}\cos\omega t$. La carga oscila sobre una recta: $\vect v=\frac{QE}{\eta}\hat{\vect x}\cos\omega t$, con amplitud $QE/\eta\omega$. Promediando, $\avg P=\frac{Q^2E^2}{2\eta}$ y $\avg F=\frac Qc\avg{vE}=\frac{Q^2E^2}{2\eta c}=\avg P/c$, de modo que el momento por fotón sigue siendo $\hbar k$. El torque es nulo porque $\vect r\parallel\E$: el momento angular neto es cero, ya que una onda lineal es superposición a partes iguales de helicidades $\pm$. Con $\avg S=\frac{c}{8\pi}E^2$ resulta $\sigma_{\rm abs}=4\pi Q^2/(\eta c)$, igual que antes.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Las ecuaciones de Maxwell sin la corriente de desplazamiento}
+Muestre que las ecuaciones de Maxwell ``antes de Maxwell'', es decir, sin el término $c^{-1}\partial\vect D/\partial t$, restringían inaceptablemente las fuentes y no permitían ondas.
+\begin{solucion}
+\textbf{Fuentes.} Sin el término, $\nabla\times\B=\frac{4\pi}{c}\vect j$. Tomando la divergencia, $0=\nabla\cdot(\nabla\times\B)=\frac{4\pi}{c}\nabla\cdot\vect j$. Por conservación de la carga, $\partial_t\rho=-\nabla\cdot\vect j=0$: \textbf{la densidad de carga no podría cambiar en ningún punto}. Sólo serían posibles corrientes estacionarias y cerradas, lo que excluye, por ejemplo, un condensador que se carga o una carga que se mueve. Además, $\nabla\cdot\E=4\pi\rho$ con $\rho$ fija en el tiempo sería incompatible con cualquier redistribución de carga.
+
+\textbf{Ondas.} En el vacío ($\rho=\vect j=0$) se tiene $\nabla\times\E=-\frac1c\partial_t\B$ y $\nabla\times\B=0$. Tomando el rotor de la primera:
+\[
+\nabla\times(\nabla\times\E)=\nabla(\nabla\cdot\E)-\nabla^2\E=-\nabla^2\E=-\frac1c\partial_t(\nabla\times\B)=0\ \Rightarrow\ \nabla^2\E=0 .
+\]
+Es la ecuación de Laplace, sin segunda derivada temporal. Sus soluciones acotadas en todo el espacio son constantes, así que no hay ondas que se propaguen. Con el término de Maxwell se obtiene $\nabla^2\E=\frac{1}{c^2}\partial_t^2\E$, una ecuación de onda con velocidad $c$.
+\end{solucion}
+\end{ejercicio}
+
+%======================================================================
+\section{Capítulo 3: Radiación de cargas en movimiento}
+%======================================================================
+
+\begin{ejercicio}{Pulsar como dipolo magnético rotante}
+Una estrella de neutrones de masa $M$ y radio $R$ tiene un campo $B_0$ en el polo magnético. Su eje magnético forma un ángulo $\alpha$ con el de rotación, y rota con velocidad angular $\omega$. (a) Encuentre la potencia radiada $P(\omega,R,B_0,\alpha)$. (b) Si la energía rotacional alimenta la radiación, encuentre la escala de frenado $\tau$. (c) Evalúe $P$ y $\tau$ para $M=1M_\odot=2\times10^{33}$ g, $R=10^6$ cm, $B_0=10^{12}$ G, $\alpha=90^\circ$ y $\omega=10^4,10^3,10^2$ s$^{-1}$.
+\begin{solucion}
+\textbf{(a)} Un dipolo de momento $m$ produce en el polo $B_0=2m/R^3$, de modo que $m=\frac12B_0R^3$. La componente de $\vect m$ paralela al eje de rotación, $m\cos\alpha$, es constante y no radia. La perpendicular, $m\sin\alpha$, gira con $\omega$, así que $|\ddot{\vect m}|=\omega^2m\sin\alpha$. La radiación de dipolo magnético es análoga a la eléctrica con $\vect d\to\vect m$:
+\[
+P=\frac{2|\ddot{\vect m}|^2}{3c^3}=\frac{2\omega^4m^2\sin^2\alpha}{3c^3}=\boxed{\frac{B_0^2R^6\omega^4\sin^2\alpha}{6c^3}}
+\]
+\textbf{(b)} Con $E_{\rm rot}=\frac12I\omega^2$ e $I=\frac25MR^2$ (esfera uniforme):
+\[
+\tau=\frac{E_{\rm rot}}{P}=\frac{\frac15MR^2\omega^2\cdot6c^3}{B_0^2R^6\omega^4\sin^2\alpha}=\boxed{\frac{6Mc^3}{5B_0^2R^4\omega^2\sin^2\alpha}}
+\]
+Como $P\propto\omega^4$, se cumple $I\omega\dot\omega=-P$, es decir $\dot\omega\propto-\omega^3$. El tiempo para frenar desde $\omega$ hasta $\omega\ll\omega_0$ es $\tau/2$; el orden de magnitud es lo relevante.
+
+\textbf{(c)} Valores numéricos:
+\begin{center}
+\begin{tabular}{ccc}\toprule
+$\omega$ [s$^{-1}$] & $P$ [erg\,s$^{-1}$] & $\tau$\\\midrule
+$10^4$ & $6.2\times10^{43}$ & $6.5\times10^{8}$ s $\approx20$ años\\
+$10^3$ & $6.2\times10^{39}$ & $6.5\times10^{10}$ s $\approx2\times10^{3}$ años\\
+$10^2$ & $6.2\times10^{35}$ & $6.5\times10^{12}$ s $\approx2\times10^{5}$ años\\\bottomrule
+\end{tabular}
+\end{center}
+Como comparación, el pulsar del Cangrejo ($\omega\approx190$ s$^{-1}$, edad $\approx10^3$ años) pierde $\sim5\times10^{38}$ erg\,s$^{-1}$ (su campo es algo mayor que $10^{12}$ G), así que el orden de magnitud es razonable. La radiación sale a la frecuencia $\omega$ ($\nu\sim$ kHz): ondas que no se propagan en el medio interestelar, y cuya energía alimenta el viento del pulsar y la nebulosa.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\textwidth]{fig3_pulsar.pdf}
+\caption{Problema 3.1: potencia y tiempo de frenado del modelo de dipolo magnético. Las líneas punteadas marcan los valores pedidos.}
+\end{figure}
+
+\begin{ejercicio}{Carga en órbita circular; radiación ciclotrón}
+Una partícula de masa $m$ y carga $e$ se mueve con rapidez no relativista constante $v_\perp$ en un círculo de radio $a$. (a) Potencia por unidad de ángulo sólido a un ángulo $\theta$ del eje. (b) Polarización en función de $\theta$. (c) Espectro. (d) Si el movimiento se debe a un campo $B$, muestre que $\omega_B=eB/mc$, que $P=\frac23r_0^2c(v_\perp/c)^2B^2$ y que se emite sólo a $\omega_B$. (e) Secciones eficaces de Thomson para radiación circularmente polarizada y para no polarizada.
+\begin{solucion}
+\textbf{(a)} $\vect d=ea(\cos\omega_0t,\sin\omega_0t,0)$ con $\omega_0=v_\perp/a$: equivale a dos dipolos lineales perpendiculares de amplitud $ea$, desfasados $90^\circ$. Se tiene $\ddot{\vect d}=-\omega_0^2\vect d$, con $|\ddot{\vect d}|=ea\omega_0^2=ev_\perp^2/a$. Con $\nv=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$:
+$|\nv\times\ddot{\vect d}|^2=|\ddot{\vect d}|^2-(\nv\cdot\ddot{\vect d})^2=e^2a^2\omega_0^4[1-\sin^2\theta\cos^2(\omega_0t-\phi)]$. Promediando, con $\avg{\cos^2}=\frac12$:
+\[
+\frac{\dd P}{\dd\Omega}=\frac{\avg{|\nv\times\ddot{\vect d}|^2}}{4\pi c^3}=\frac{e^2a^2\omega_0^4}{4\pi c^3}\Big(1-\frac{\sin^2\theta}{2}\Big)=\boxed{\frac{e^2a^2\omega_0^4}{8\pi c^3}(1+\cos^2\theta)}
+\]
+Integrando, $\int(1+\cos^2\theta)\dd\Omega=\frac{16\pi}{3}$, de donde $P=\frac{2e^2a^2\omega_0^4}{3c^3}=\frac{2e^2(v_\perp^2/a)^2}{3c^3}$: es Larmor con la aceleración centrípeta $v_\perp^2/a$ \checkmark.
+
+\textbf{(b)} El campo de radiación es $\propto\nv\times(\nv\times\ddot{\vect d})$, la proyección de $\ddot{\vect d}$ sobre el plano del cielo. Las componentes sobre $\hat{\bm\theta}$ y $\hat{\bm\phi}$ son $E_\theta\propto\cos\theta\cos(\omega_0t-\phi)$ y $E_\phi\propto\sin(\omega_0t-\phi)$: una elipse con cociente de ejes $|\cos\theta|$. A lo largo del eje ($\theta=0,\pi$) la polarización es \textbf{circular}; en el plano de la órbita ($\theta=90^\circ$) es \textbf{lineal}, paralela al plano orbital; en general es \textbf{elíptica}. El grado de polarización lineal es $\Pi_L=\frac{\sin^2\theta}{1+\cos^2\theta}$ y el de polarización circular es $V/I=\frac{\pm2\cos\theta}{1+\cos^2\theta}$, con el signo dado por el sentido de giro visto por el observador.
+
+\textbf{(c)} $\vect d(t)$ tiene una sola frecuencia, $\omega_0$, así que el espectro es una línea en $\omega=\omega_0$. Los armónicos $2\omega_0,3\omega_0,\dots$ aparecen sólo a órdenes superiores en $v/c$ (Problema~3.7).
+
+\textbf{(d)} La fuerza de Lorentz actúa como fuerza centrípeta: $\frac{e}{c}v_\perp B=\frac{mv_\perp^2}{a}\Rightarrow\omega_B=\frac{v_\perp}{a}=\frac{eB}{mc}$, independiente de $v_\perp$. La aceleración es $\omega_Bv_\perp=\frac{eBv_\perp}{mc}$, y Larmor da
+\[
+P=\frac{2e^2}{3c^3}\frac{e^2B^2v_\perp^2}{m^2c^2}=\frac{2e^4B^2v_\perp^2}{3m^2c^5}=\boxed{\frac23r_0^2c\Big(\frac{v_\perp}{c}\Big)^2B^2},\qquad r_0=\frac{e^2}{mc^2}.
+\]
+Por (c), toda la potencia sale a $\omega_B$: es la \emph{radiación ciclotrón}. Una componente de velocidad paralela a $\B$ no produce aceleración ni radiación.
+
+\textbf{(e)} Una onda circular de amplitud $E$ (módulo constante) hace girar al electrón en un círculo con $|\ddot{\vect d}|=e|\ddot{\vect r}|=e^2E/m$. Usando (a) con $ea\omega_0^2\to e^2E/m$: $\frac{\dd P}{\dd\Omega}=\frac{e^4E^2}{8\pi m^2c^3}(1+\cos^2\theta)$, donde $\theta$ es el ángulo con la dirección de incidencia. Con flujo incidente $S=\frac{c}{4\pi}E^2$:
+\[
+\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm circ}=\frac{r_0^2}{2}(1+\cos^2\theta),\qquad \sigma_{\rm circ}=\frac{r_0^2}{2}\cdot\frac{16\pi}{3}=\frac{8\pi}{3}r_0^2=\sigma_T .
+\]
+La luz no polarizada es una superposición incoherente, a partes iguales, de circular derecha e izquierda. Ambas tienen la misma sección eficaz, así que $\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\rm no\,pol}=\frac{r_0^2}{2}(1+\cos^2\theta)$ y $\sigma=\sigma_T$, como en la Ec.~(3.40) del libro.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.82\textwidth]{fig3_circular.pdf}
+\caption{Problema 3.2: patrón $(1+\cos^2\theta)$ de una carga en órbita circular y la polarización vista a distintos ángulos.}
+\end{figure}
+
+\begin{ejercicio}{Dos antenas dipolares}
+Dos dipolos $d_1$ y $d_2$, verticales, separados horizontalmente una distancia $L$, oscilan en fase a frecuencia $\omega$. Considere la radiación a un ángulo $\theta$ de la vertical, en el plano vertical que contiene a los dos dipolos. (a) Muestre que $\frac{\dd P}{\dd\Omega}=\frac{\omega^4\sin^2\theta}{8\pi c^3}(d_1^2+2d_1d_2\cos\delta+d_2^2)$, con $\delta=\frac{\omega L\sin\theta}{c}$. (b) Muestre que para $L\ll\lambda$ equivale a un único dipolo de amplitud $d_1+d_2$.
+\begin{solucion}
+\textbf{(a)} Cada dipolo produce, a gran distancia, un campo de radiación $E_i=\frac{\omega^2d_i\sin\theta}{c^2r_i}e^{i(kr_i-\omega t)}$, polarizado en el mismo plano para ambos. En la dirección $\nv$, que forma un ángulo $\theta$ con la vertical, el camino desde el dipolo 2 es más corto en $\nv\cdot\vect L=L\sin\theta$. En la amplitud se puede tomar $r_1\approx r_2=r$, pero en la fase hay que conservar la diferencia: $\delta=kL\sin\theta=\omega L\sin\theta/c$. El campo total es
+\[
+E=\frac{\omega^2\sin\theta}{c^2r}\big(d_1+d_2e^{i\delta}\big)e^{i(kr-\omega t)} .
+\]
+Con $\avg{\dd P/\dd\Omega}=\frac{c}{8\pi}r^2|E|^2$ (Problema~2.1):
+\[
+\frac{\dd P}{\dd\Omega}=\frac{\omega^4\sin^2\theta}{8\pi c^3}|d_1+d_2e^{i\delta}|^2=\frac{\omega^4\sin^2\theta}{8\pi c^3}\big(d_1^2+2d_1d_2\cos\delta+d_2^2\big).
+\]
+\textbf{(b)} Si $L\ll\lambda$, entonces $\delta=2\pi(L/\lambda)\sin\theta\ll1$ para todo $\theta$, $\cos\delta\to1$ y el paréntesis queda $(d_1+d_2)^2$: es un único dipolo de amplitud $d_1+d_2$. Esto es exactamente la aproximación dipolar, $\vect d=\sum_i\vect d_i$, válida cuando la fuente es mucho menor que $\lambda$. Para $L\gtrsim\lambda$ aparecen lóbulos de interferencia, que son la base de los arreglos de antenas e interferómetros.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.82\textwidth]{fig3_dos_dipolos.pdf}
+\caption{Problema 3.3 con $d_1=d_2$: para $L\ll\lambda$ se recupera un dipolo; para $L\sim\lambda$ aparecen lóbulos.}
+\end{figure}
+
+\begin{ejercicio}{Polarización de una nube ionizada}
+Una nube ópticamente delgada de plasma ionizado, de radio 1 pc, rodea a una fuente luminosa que emite radiación no polarizada; la única extinción es la dispersión por electrones. (a) Si la nube no está resuelta, ¿qué polarización neta se observa? (b) Si está resuelta, ¿cuál es la dirección de polarización según la posición en el cielo, suponiendo dispersión simple? (c) Si la fuente central se ve claramente, ¿qué cota superior hay para $n_e$, suponiendo una nube homogénea?
+\begin{solucion}
+En la dispersión de Thomson de radiación no polarizada, la luz dispersada a un ángulo $\Theta$ está parcialmente polarizada, con
+$\Pi=\frac{1-\cos^2\Theta}{1+\cos^2\Theta}$ y $\E$ \textbf{perpendicular al plano de dispersión}, el plano que contiene la fuente, el electrón y el observador.
+
+\textbf{(a)} Por la simetría esférica, para cada elemento a un ángulo de posición $\psi$ en el cielo hay otro equivalente en $\psi+90^\circ$, cuya polarización es perpendicular. Los parámetros de Stokes de fuentes incoherentes se suman, y $Q\propto\cos2\psi$, $U\propto\sin2\psi$ promedian a cero al integrar sobre $\psi$. \textbf{Polarización neta nula.}
+
+\textbf{(b)} En un punto del cielo a distancia proyectada $\vect b$ de la fuente, el plano de dispersión contiene la línea de visión y a $\vect b$. El campo dispersado es perpendicular a ese plano, es decir, \textbf{perpendicular al radio vector proyectado}: la polarización es \textbf{tangencial} y forma anillos concéntricos alrededor de la fuente. El grado de polarización es máximo ($\Pi\to1$) para el material en el plano del cielo que contiene a la fuente ($\Theta=90^\circ$) y menor para el material delante o detrás de ella.
+
+\textbf{(c)} Ver la fuente claramente exige profundidad óptica de electrones $\tau_{\rm es}=n_e\sigma_TR\lesssim1$:
+\[
+n_e\lesssim\frac{1}{\sigma_TR}=\frac{1}{(6.65\times10^{-25})(3.09\times10^{18})}\approx5\times10^{5}\ {\rm cm}^{-3}.
+\]
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Dispersión por una esfera pequeña (Rayleigh)}
+Una onda plana polarizada incide sobre una esfera sólida de radio $a\ll\lambda$. El campo interno es uniforme, $E'=E/(1+4\pi\alpha/3)$, y la polarización por unidad de volumen es $P=\alpha E'$, con $\alpha$ la polarizabilidad. Muestre que la eficiencia de dispersión es
+$Q_{\rm scatt}\equiv\dfrac{\sigma}{\pi a^2}=\dfrac{8(ka)^4}{3\big(1+3/4\pi\alpha\big)^2}$.
+\begin{solucion}
+Como $a\ll\lambda$, toda la esfera oscila en fase y radia como un dipolo. Su momento es
+\[
+d=\frac{4\pi a^3}{3}\alpha E'=\frac{4\pi a^3}{3}\frac{\alpha E}{1+4\pi\alpha/3}=\frac{a^3E}{1+3/(4\pi\alpha)} .
+\]
+Para un dipolo oscilante de amplitud $d_0$, $\avg P=\frac{\omega^4d_0^2}{3c^3}$, y el flujo incidente es $\avg S=\frac{c}{8\pi}E^2$. Entonces
+\[
+\sigma=\frac{\avg P}{\avg S}=\frac{8\pi}{3}\frac{\omega^4}{c^4}\frac{d_0^2}{E^2}=\frac{8\pi}{3}\frac{k^4a^6}{(1+3/4\pi\alpha)^2}
+\ \Rightarrow\
+\boxed{Q_{\rm scatt}=\frac{\sigma}{\pi a^2}=\frac{8(ka)^4}{3(1+3/4\pi\alpha)^2}}
+\]
+Es la \textbf{dispersión de Rayleigh}: $\sigma\propto\lambda^{-4}$, lo que explica el cielo azul y el enrojecimiento por granos de polvo pequeños. Para un conductor perfecto ($\alpha\to\infty$), $\sigma\to\frac{8\pi}{3}k^4a^6$. Para $|\alpha|\ll1$, $\sigma\approx\frac{8\pi}{3}k^4\big(\frac{4\pi\alpha}{3}\big)^2a^6$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Pulsos aleatorios frente a pulsos coherentes}
+Cada partícula de un medio emite un pulso $E_0(t)$; el observador recibe pulsos con tiempos de llegada aleatorios $t_i$: $E(t)=\sum_{i=1}^NE_0(t-t_i)$. (a) Muestre que $\hat E(\omega)=\hat E_0(\omega)\sum_ie^{i\omega t_i}$. (b) Argumente que $\avg{|\sum_ie^{i\omega t_i}|^2}=N$. (c) Concluya que el espectro medido es $N$ veces el de un pulso, aunque los pulsos se superpongan. (d) Si las partículas están en una región $\ll\lambda$ y emiten simultáneamente, el espectro es $N^2$ veces el individual.
+\begin{solucion}
+\textbf{(a)} Con $\hat E(\omega)=\frac1{2\pi}\int E(t)e^{i\omega t}\dd t$ y el cambio $t'=t-t_i$ en cada término:
+$\hat E(\omega)=\sum_i\frac1{2\pi}\int E_0(t')e^{i\omega(t'+t_i)}\dd t'=\hat E_0(\omega)\sum_ie^{i\omega t_i}$.
+
+\textbf{(b)} $\big|\sum_ie^{i\omega t_i}\big|^2=\sum_{i,j}e^{i\omega(t_i-t_j)}=N+\sum_{i\neq j}e^{i\omega(t_i-t_j)}$. Si los $t_i$ son independientes y están distribuidos en un intervalo $\gg1/\omega$, las fases $\omega(t_i-t_j)$ son uniformes en $[0,2\pi)$ y cada término cruzado promedia a cero. Queda $N$.
+
+\textbf{(c)} El espectro es $\frac{\dd W}{\dd A\,\dd\omega}=c|\hat E(\omega)|^2=c|\hat E_0|^2\big|\sum_ie^{i\omega t_i}\big|^2\to N\,c|\hat E_0(\omega)|^2$. La emisión es \textbf{incoherente}: se suman las intensidades, no los campos. No se supuso nada sobre la superposición de los pulsos. Esto justifica sumar emisividades en la teoría del transporte radiativo.
+
+\textbf{(d)} Si todas las partículas están en una región $\ll\lambda$ y emiten a la vez, todas las fases $\omega t_i$ coinciden (salvo diferencias $\ll2\pi$). Entonces $\big|\sum_ie^{i\omega t_i}\big|^2=N^2$ y el espectro es $N^2$ veces el individual: \textbf{emisión coherente}, como en los pulsares y los máseres, y la causa de sus altísimas temperaturas de brillo.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Multipolos y armónicos}
+Una carga $e$ gira en un círculo de radio $r_0$ con frecuencia $\omega_0$. A partir de la densidad de corriente y su transformada de Fourier, muestre que la transformada de Fourier del potencial vector, $\hat{\vect A}(\omega)$, es no nula sólo en $\omega=\omega_0$ en la aproximación dipolar, sólo en $\omega=2\omega_0$ en la cuadrupolar, y así sucesivamente.
+\begin{solucion}
+El potencial retardado en la zona de radiación es
+\[
+\vect A(\vect r,t)=\frac{1}{cr}\int\vect j\Big(\vect r',\,t-\frac rc+\frac{\nv\cdot\vect r'}{c}\Big)\dd^3r' .
+\]
+Con $\vect j(\vect r',t)=e\vect u(t)\delta(\vect r'-\vect r_0(t))$, la transformada de Fourier de la corriente es
+\[
+\hat{\vect A}(\omega)\propto\int\dd t\,e^{i\omega t}\,e\,\vect u(t)\,e^{-ik\nv\cdot\vect r_0(t)}=\sum_{\ell=0}^\infty\frac{(-ik)^\ell}{\ell!}\int\dd t\,e^{i\omega t}\,e\,\vect u(t)\,[\nv\cdot\vect r_0(t)]^\ell .
+\]
+El término $\ell$ es el de orden multipolar $\ell+1$: $\ell=0$ es el dipolo eléctrico, y $\ell=1$ el cuadrupolo eléctrico más el dipolo magnético. Para la órbita circular, $\vect r_0=r_0(\cos\omega_0t,\sin\omega_0t,0)$ y $\vect u=\dot{\vect r}_0$ son combinaciones de $e^{\pm i\omega_0t}$. Por lo tanto:
+\begin{itemize}
+\item $\ell=0$: $\vect u(t)\propto e^{\pm i\omega_0t}$, y su transformada es $\propto\delta(\omega\mp\omega_0)$. Sólo aparece la frecuencia $\omega_0$.
+\item $\ell=1$: $\vect u\,(\nv\cdot\vect r_0)$ es producto de dos factores $e^{\pm i\omega_0t}$, con frecuencias $\pm2\omega_0$ y $0$. La parte de frecuencia cero es estática y no radia (corresponde al dipolo magnético constante $\propto e r_0^2\omega_0$ de la espira). La parte radiativa está sólo en $2\omega_0$.
+\item Orden $\ell$ general: producto de $\ell+1$ factores $e^{\pm i\omega_0t}$. El armónico más alto, y el nuevo en ese orden, es $(\ell+1)\omega_0$.
+\end{itemize}
+La amplitud relativa del término $\ell$ es $(kr_0)^\ell\sim(r_0\omega_0/c)^\ell=\beta^\ell$, así que los armónicos están suprimidos para $\beta\ll1$. Cuando $\beta\to1$ todos los armónicos contribuyen y aparece el espectro casi continuo de la radiación sincrotrón (Cap.~6).
+\end{solucion}
+\end{ejercicio}
+
+%======================================================================
+\section{Capítulo 4: Covariancia relativista y cinemática}
+%======================================================================
+
+\begin{ejercicio}{Tamaño de una fuente variable en expansión relativista}
+Suele argumentarse que una fuente que fluctúa en un tiempo $\Delta t$ tiene un diámetro $D\lesssim c\Delta t$. Suponga en cambio que la fuente es una cáscara esférica ópticamente gruesa de radio $R(t)$ que se expande con $\gamma\gg1$, energizada por una fuente puntual en su centro. En el sistema propio de cada elemento de superficie la emisión es isótropa. Muestre que si el observador ve una fluctuación de duración $\Delta t$, la cáscara puede tener un radio $R\lesssim2\gamma^2c\Delta t$.
+\begin{solucion}
+Cada elemento de la cáscara se mueve radialmente con $\gamma\gg1$. Por aberración, su emisión, isótropa en su sistema propio, queda concentrada en un cono de semiángulo $\sim1/\gamma$ alrededor de su velocidad. El observador recibe luz sólo de los elementos cuya velocidad forma un ángulo $\theta\lesssim1/\gamma$ con la línea de visión, es decir, \textbf{sólo ve un casquete de semiángulo $1/\gamma$}. Los elementos con $\theta\gtrsim1/\gamma$ emiten casi nada hacia él.
+
+Supongamos que la perturbación central ilumina todo el casquete simultáneamente (en el sistema del observador) cuando el radio es $R$. La luz del elemento en $\theta$ recorre, hasta el observador lejano, una distancia extra $R(1-\cos\theta)$ respecto de la del elemento en $\theta=0$. La dispersión de tiempos de llegada es entonces
+\[
+\Delta t\approx\frac{R}{c}(1-\cos\theta)\Big|_{\theta=1/\gamma}\approx\frac{R\theta^2}{2c}=\frac{R}{2\gamma^2c}
+\quad\Rightarrow\quad\boxed{R\lesssim2\gamma^2c\Delta t}
+\]
+Un argumento equivalente: mientras emite, la cáscara persigue a su propia luz, y los intervalos de llegada se comprimen en un factor $1-\beta\approx1/2\gamma^2$. Con $\gamma=10$, la región activa puede ser 200 veces mayor que $c\Delta t$, lo que alivia la densidad de energía inferida en cuásares (y en GRBs).
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.5\textwidth]{fig4_cascaron.pdf}
+\caption{Problema 4.1: sólo el casquete $\theta\lesssim1/\gamma$ contribuye; las diferencias de camino son $\sim R/2\gamma^2$.}
+\end{figure}
+
+\begin{ejercicio}{Distribución de estrellas vista por un observador en movimiento}
+Un observador en reposo respecto de las estrellas lejanas ve una distribución isótropa: $\dd N=N\,\dd\Omega/4\pi$. Otro observador, en el sistema $K'$, se mueve con velocidad $\beta$ en la dirección $x$. Encuentre $P(\theta',\phi')$ tal que el número de estrellas en $\dd\Omega'$ es $P\,\dd\Omega'$. Verifique que $\int P\,\dd\Omega'=N$ y que $P=N/4\pi$ para $\beta=0$. ¿Hacia dónde se ``agrupan'' las estrellas?
+\begin{solucion}
+Sea $\theta$ el ángulo, en $K$, entre $\hat{\vect x}$ y la dirección hacia una estrella. El fotón que llega viaja en la dirección opuesta, así que $u_x=-c\cos\theta$. Con la suma de velocidades al pasar a $K'$:
+$u'_x=\frac{u_x-v}{1-vu_x/c^2}=-c\frac{\cos\theta+\beta}{1+\beta\cos\theta}$. La dirección aparente $\theta'$ de la estrella cumple
+\[
+\cos\theta'=\frac{\cos\theta+\beta}{1+\beta\cos\theta}\quad\Longleftrightarrow\quad\cos\theta=\frac{\cos\theta'-\beta}{1-\beta\cos\theta'} ,\qquad\phi=\phi' .
+\]
+Diferenciando: $\dd\cos\theta=\frac{1-\beta^2}{(1-\beta\cos\theta')^2}\dd\cos\theta'$. Como cada estrella conserva su identidad, $\dd N=\frac{N}{4\pi}\dd\Omega=P\,\dd\Omega'$, y entonces
+\[
+\boxed{P(\theta',\phi')=\frac{N}{4\pi}\frac{1-\beta^2}{(1-\beta\cos\theta')^2}=\frac{N}{4\pi}\frac{1}{\gamma^2(1-\beta\cos\theta')^2}}
+\]
+\textbf{Normalización:} $\int P\,\dd\Omega'=\frac{N}{4\pi}(1-\beta^2)\,2\pi\int_{-1}^1\frac{\dd\mu'}{(1-\beta\mu')^2}=\frac{N}{2}(1-\beta^2)\frac{2}{1-\beta^2}=N$ \checkmark. Para $\beta=0$, $P=N/4\pi$ \checkmark.
+
+El máximo está en $\theta'=0$: las estrellas \textbf{se agrupan hacia la dirección del movimiento}, con densidad $\gamma^2(1+\beta)^2\approx4\gamma^2$ veces la media hacia adelante y $\approx1/4\gamma^2$ hacia atrás. Además se ven desplazadas al azul hacia adelante (efecto Doppler).
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.92\textwidth]{fig4_estrellas_cmb.pdf}
+\caption{Izquierda: Problema 4.2. Derecha: Problema 4.13, dipolo del CMB para la velocidad del Sol.}
+\end{figure}
+
+\begin{ejercicio}{Transformación de la aceleración}
+(a) Muestre que
+$a_x=\dfrac{a'_x}{\gamma^3\sigma^3}$, $a_y=\dfrac{a'_y}{\gamma^2\sigma^2}-\dfrac{u'_yv}{c^2}\dfrac{a'_x}{\gamma^2\sigma^3}$, $a_z=\dfrac{a'_z}{\gamma^2\sigma^2}-\dfrac{u'_zv}{c^2}\dfrac{a'_x}{\gamma^2\sigma^3}$, con $\sigma\equiv1+\dfrac{vu'_x}{c^2}$.
+(b) Si $K'$ es el sistema de reposo instantáneo de la partícula, muestre que $a'_\parallel=\gamma^3a_\parallel$ y $a'_\perp=\gamma^2a_\perp$.
+\begin{solucion}
+\textbf{(a)} La transformación de velocidades de $K'$ a $K$ ($K'$ se mueve con $v\hat{\vect x}$) es $u_x=\frac{u'_x+v}{\sigma}$, $u_y=\frac{u'_y}{\gamma\sigma}$, $u_z=\frac{u'_z}{\gamma\sigma}$. Además $\dd t=\gamma(\dd t'+v\,\dd x'/c^2)=\gamma\sigma\,\dd t'$ y $\dd\sigma=\frac{v}{c^2}\dd u'_x$.
+
+\emph{Componente $x$:} $\dd u_x=\frac{\dd u'_x}{\sigma}-\frac{(u'_x+v)v\,\dd u'_x}{c^2\sigma^2}=\frac{\dd u'_x}{\sigma^2}\Big(1+\frac{vu'_x}{c^2}-\frac{vu'_x}{c^2}-\frac{v^2}{c^2}\Big)=\frac{\dd u'_x}{\gamma^2\sigma^2}$. Dividiendo por $\dd t=\gamma\sigma\dd t'$:
+\[
+a_x=\frac{a'_x}{\gamma^3\sigma^3}.
+\]
+\emph{Componente $y$:} $\dd u_y=\frac{\dd u'_y}{\gamma\sigma}-\frac{u'_y}{\gamma\sigma^2}\frac{v}{c^2}\dd u'_x$. Dividiendo por $\gamma\sigma\dd t'$:
+\[
+a_y=\frac{a'_y}{\gamma^2\sigma^2}-\frac{u'_yv}{c^2}\frac{a'_x}{\gamma^2\sigma^3},
+\]
+y lo mismo para $z$.
+
+\textbf{(b)} En el sistema de reposo instantáneo, $\vect u'=0$ y $\sigma=1$. Con $\vect v$ en la dirección $x$, la componente paralela es la $x$: $a_\parallel=a'_\parallel/\gamma^3$ y $a_\perp=a'_\perp/\gamma^2$, es decir
+\[
+a'_\parallel=\gamma^3a_\parallel,\qquad a'_\perp=\gamma^2a_\perp .
+\]
+Sustituyendo en la fórmula de Larmor del sistema propio, $P'=\frac{2q^2}{3c^3}(a'^2_\parallel+a'^2_\perp)$, y usando que $P=P'$, se obtiene la fórmula de Larmor relativista $P=\frac{2q^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{El viaje del cohete relativista}
+Un cohete parte de la Tierra con aceleración $1g$ en su propio sistema. Tras 10 años de tiempo propio invierte la aceleración, y en 10 años más queda en reposo respecto de la Tierra. Luego regresa del mismo modo: el viaje completo dura 40 años de tiempo propio. Sea $t$ el tiempo terrestre, $x$ la posición, $\tau$ el tiempo propio y $\beta=c^{-1}\dd x/\dd t$. (a) Muestre que en la primera fase $\gamma^3\frac{\dd^2x}{\dd t^2}=g$. (b) Muestre que $\beta=\frac{gt/c}{\sqrt{(gt/c)^2+1}}$. (c) Muestre que $x=\frac{c^2}{g}\big[\sqrt{(gt/c)^2+1}-1\big]$. (d) Muestre que $\frac{gt}{c}=\sinh\frac{g\tau}{c}$ y $x=\frac{c^2}{g}\big[\cosh\frac{g\tau}{c}-1\big]$. (e) ¿Qué distancia alcanzan? (f) ¿Cuánto dura el viaje para la Tierra? ¿Los recibirán sus amigos? (g) Repita (e) y (f) con $2g$.
+\begin{solucion}
+\textbf{(a)} En el sistema de reposo instantáneo la aceleración es $g$ y es paralela a $\vect v$. Por el Problema~4.3(b), $a_\parallel=a'_\parallel/\gamma^3$, es decir $\gamma^3\ddot x=g$. Equivalentemente, como $\frac{\dd(\gamma\beta)}{\dd t}=\gamma^3\frac{\dd\beta}{\dd t}$, se tiene $\frac{\dd}{\dd t}(\gamma\beta c)=g$.
+
+\textbf{(b)} Integrando con $\beta(0)=0$: $\gamma\beta=\frac{gt}{c}$. Como $\gamma\beta=\beta/\sqrt{1-\beta^2}$, despejando:
+\[
+\beta=\frac{gt/c}{\sqrt{(gt/c)^2+1}} ,
+\]
+que tiende a 1 sin superarlo.
+
+\textbf{(c)} $x=\int_0^tc\beta\,\dd t'=c\int_0^t\frac{gt'/c}{\sqrt{(gt'/c)^2+1}}\dd t'=\frac{c^2}{g}\Big[\sqrt{(gt/c)^2+1}-1\Big]$. Es una hipérbola en el diagrama de Minkowski: $(x+c^2/g)^2-c^2t^2=(c^2/g)^2$.
+
+\textbf{(d)} $\dd\tau=\dd t/\gamma$, con $\gamma=\sqrt{1+(\gamma\beta)^2}=\sqrt{1+(gt/c)^2}$. Entonces $\tau=\int_0^t\frac{\dd t'}{\sqrt{1+(gt'/c)^2}}=\frac cg\,{\rm arcsinh}\frac{gt}{c}$, es decir
+\[
+\frac{gt}{c}=\sinh\frac{g\tau}{c},\qquad x=\frac{c^2}{g}\Big[\cosh\frac{g\tau}{c}-1\Big],\qquad\beta=\tanh\frac{g\tau}{c},\qquad\gamma=\cosh\frac{g\tau}{c}.
+\]
+\textbf{(e)} Con $g=980$ cm\,s$^{-2}$: $c/g=3.06\times10^7$ s $=0.969$ años y $c^2/g=0.969$ años-luz. Para $\tau=10$ años, $g\tau/c=10.32$. En la fase 1, $x_1=\frac{c^2}{g}(\cosh10.32-1)\approx1.46\times10^4$ años-luz. La fase de frenado es la simétrica temporal de la primera y recorre lo mismo. La distancia máxima es
+\[
+x_{\max}=2x_1\approx2.9\times10^4\ \text{años-luz},
+\]
+del orden de la distancia al centro galáctico.
+
+\textbf{(f)} En la fase 1, $t_1=\frac cg\sinh(10.32)\approx1.46\times10^4$ años. Las cuatro fases (acelerar, frenar, acelerar de regreso, frenar) son iguales:
+\[
+t_{\rm total}=4t_1\approx5.9\times10^4\ \text{años}.
+\]
+Los viajeros envejecen 40 años, pero en la Tierra pasan casi 60\,000: ningún amigo los recibirá.
+
+\textbf{(g)} Con $2g$, $c/2g=0.485$ años y $g\tau/c\to20.63$. Entonces $x_{\max}=2\frac{c^2}{2g}(\cosh20.63-1)\approx4.4\times10^8$ años-luz (más allá del cúmulo de Virgo), y $t_{\rm total}=4\frac{c}{2g}\sinh20.63\approx8.9\times10^8$ años. Duplicar $g$ duplica el exponente de $e^{g\tau/c}$: la ganancia es de un factor $\sim e^{10}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.92\textwidth]{fig4_cohete.pdf}
+\caption{Problema 4.4: tiempo terrestre, distancia y velocidad durante la primera fase.}
+\end{figure}
+
+\begin{ejercicio}{$A^\alpha B^\alpha$ no es un escalar}
+Muestre que $A^\alpha B^\alpha$ (suma sobre dos índices superiores) no es en general un escalar, donde $A^\alpha$ y $B^\alpha$ son componentes de cuadrivectores.
+\begin{solucion}
+Bajo una transformación de Lorentz, $A'^\alpha=\Lambda^\alpha{}_\mu A^\mu$, de modo que
+\[
+A'^\alpha B'^\alpha=\sum_\alpha\Lambda^\alpha{}_\mu\Lambda^\alpha{}_\nu A^\mu B^\nu=(\Lambda^{T}\Lambda)_{\mu\nu}A^\mu B^\nu .
+\]
+Sería invariante para todo par de vectores sólo si $\Lambda^T\Lambda=\mathbb 1$, es decir, si $\Lambda$ fuese ortogonal. Eso vale para las rotaciones, pero no para los boosts. La condición de Lorentz es otra: $\Lambda^T\eta\Lambda=\eta$, y garantiza la invariancia de $A_\alpha B^\alpha=\eta_{\mu\nu}A^\mu B^\nu$.
+
+\textbf{Contraejemplo explícito.} Boost en $x$: $A'^0=\gamma(A^0-\beta A^1)$, $A'^1=\gamma(A^1-\beta A^0)$. Entonces
+\[
+A'^0B'^0+A'^1B'^1=\gamma^2\Big[(1+\beta^2)(A^0B^0+A^1B^1)-2\beta(A^0B^1+A^1B^0)\Big].
+\]
+Para $A=B=(1,0,0,0)$, en $K$ vale $A^\alpha A^\alpha=1$, y en $K'$ vale $\gamma^2(1+\beta^2)\neq1$. En cambio, $A_\alpha A^\alpha=-1$ en ambos sistemas. Por eso sólo se contraen pares de índices uno arriba y otro abajo.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{El ``pequeño grupo'' de un fotón}
+En un sistema $K$ un fotón tiene $P_\mu=(-E,E,0,0)$ ($c=1$). Las transformaciones de Lorentz que dejan invariantes las componentes de $P$ forman el ``pequeño grupo de $P$''; un ejemplo es una rotación en el plano $y$-$z$. Encuentre una sucesión de boosts y rotaciones puros cuyo producto \emph{no} sea una rotación en el plano $y$-$z$ pero \emph{sí} pertenezca al pequeño grupo de $P$.
+\begin{solucion}
+Trabajamos con las componentes contravariantes $P^\mu=(E,E,0,0)$: un fotón que viaja según $+x$. Si $\Lambda P^\mu=P^\mu$, también quedan invariantes las $P_\mu=\eta_{\mu\nu}P^\nu$, transformadas con $\eta\Lambda\eta$. Denotamos por $B_i(\zeta)$ un boost del sistema con rapidez $\zeta$ a lo largo de $i$ ($\beta=\tanh\zeta$) y por $R_z(\varphi)$ una rotación en el plano $x$-$y$. La idea es \textbf{desviar el fotón con un boost transversal, devolverlo a la dirección $x$ con una rotación, y corregir su energía con un boost longitudinal}.
+
+\textbf{Paso 1: boost en $y$ con rapidez $\eta$.} $B_y(\eta)$: $t'=t\cosh\eta-y\sinh\eta$, $y'=y\cosh\eta-t\sinh\eta$. Entonces
+\[
+P\to(E\cosh\eta,\ E,\ -E\sinh\eta,\ 0).
+\]
+Por aberración, el fotón tiene ahora más energía y apunta en otra dirección dentro del plano $x$-$y$, con $|\vect p|=E\cosh\eta$.
+
+\textbf{Paso 2: rotación en el plano $x$-$y$} de ángulo $\varphi$, con $\cos\varphi=1/\cosh\eta$ y $\sin\varphi=\tanh\eta$, que lleva el momento de vuelta al eje $x$:
+\[
+P\to(E\cosh\eta,\ E\cosh\eta,\ 0,\ 0).
+\]
+\textbf{Paso 3: boost en $x$} con rapidez $\zeta$, que reduce la energía por el factor Doppler $e^{-\zeta}$. Elegimos $e^{\zeta}=\cosh\eta$, es decir $\zeta=\ln\cosh\eta$:
+\[
+P\to(E\cosh\eta\,e^{-\zeta},\ E\cosh\eta\,e^{-\zeta},0,0)=(E,E,0,0)\ \checkmark
+\]
+El producto $\Lambda=B_x(\ln\cosh\eta)\,R_z(\varphi)\,B_y(\eta)$ deja $P$ invariante. Multiplicando las matrices (verificado numéricamente) se obtiene la forma cerrada, con $a\equiv-\tanh\eta$ y orden $(t,x,y,z)$:
+\[
+\Lambda=\begin{pmatrix}1+\frac{a^2}{2}&-\frac{a^2}{2}&a&0\\[2pt]\frac{a^2}{2}&1-\frac{a^2}{2}&a&0\\[2pt]a&-a&1&0\\0&0&0&1\end{pmatrix},
+\qquad
+\Lambda\begin{pmatrix}E\\E\\0\\0\end{pmatrix}=\begin{pmatrix}E\\E\\0\\0\end{pmatrix}.
+\]
+\textbf{No es una rotación:} aplicado a la cuadrivelocidad de un observador en reposo, $U=(1,0,0,0)$, da $(1+\frac{a^2}{2},\frac{a^2}{2},a,0)\neq U$. Mezcla tiempo y espacio, cosa que ninguna rotación hace. Esta transformación se llama \emph{rotación nula}. Junto con las rotaciones en $y$-$z$, forma el pequeño grupo del fotón, isomorfo al grupo euclídeo del plano $E(2)$. Físicamente, $\Lambda$ cambia los vectores de polarización del fotón sólo en un término proporcional a $P$, es decir, por una transformación de gauge.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Movimiento superlumínico aparente}
+Un objeto emite una mancha (\emph{blob}) con velocidad $v$, a un ángulo $\theta$ de la línea de visión de un observador lejano. (a) Muestre que la velocidad transversal aparente (velocidad angular en el cielo por distancia) es $v_{\rm app}=\dfrac{v\sin\theta}{1-(v/c)\cos\theta}$. (b) Muestre que $v_{\rm app}$ puede exceder $c$, encuentre el ángulo del máximo y muestre que $v_{\max}=\gamma v$.
+\begin{solucion}
+\textbf{(a)} La mancha emite una señal en $t=0$ y otra en $t=\Delta t$. Entre ambas se desplaza $v\Delta t\sin\theta$ en dirección transversal y $v\Delta t\cos\theta$ hacia el observador. La segunda señal recorre $v\Delta t\cos\theta$ menos, así que las señales llegan separadas por $\Delta t_{\rm obs}=\Delta t(1-\beta\cos\theta)$. Entonces
+\[
+v_{\rm app}=\frac{v\Delta t\sin\theta}{\Delta t(1-\beta\cos\theta)}=\frac{v\sin\theta}{1-\beta\cos\theta}.
+\]
+\textbf{(b)} $\frac{\dd}{\dd\theta}\frac{\sin\theta}{1-\beta\cos\theta}=\frac{\cos\theta(1-\beta\cos\theta)-\beta\sin^2\theta}{(1-\beta\cos\theta)^2}=\frac{\cos\theta-\beta}{(1-\beta\cos\theta)^2}=0$, de donde $\cos\theta_m=\beta$. Allí $\sin\theta_m=1/\gamma$ y
+\[
+v_{\max}=\frac{v/\gamma}{1-\beta^2}=\gamma v .
+\]
+Como $\gamma\beta>1$ para $\beta>1/\sqrt2$, se pueden observar velocidades $v_{\rm app}>c$ sin violar la relatividad: es un efecto del tiempo de viaje de la luz. Por ejemplo, en 3C\,273 se mide $v_{\rm app}\approx10c$, lo que implica $\gamma\gtrsim10$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\textwidth]{fig4_superluminal.pdf}
+\caption{Problema 4.7: velocidad transversal aparente. Los puntos marcan el máximo $\gamma\beta$.}
+\end{figure}
+
+\begin{ejercicio}{Velocidad relativa mediante invariantes}
+Dos observadores se mueven uniformemente con velocidades $\vect v_1$ y $\vect v_2$ ($c=1$). Muestre que su velocidad relativa, medida por uno de ellos, satisface $v^2=\dfrac{(1-\vect v_1\cdot\vect v_2)^2-(1-v_1^2)(1-v_2^2)}{(1-\vect v_1\cdot\vect v_2)^2}$.
+\begin{solucion}
+Las cuadrivelocidades son $U_i=\gamma_i(1,\vect v_i)$. El producto escalar es invariante:
+$U_1\cdot U_2=-\gamma_1\gamma_2(1-\vect v_1\cdot\vect v_2)$. En el sistema de reposo del observador 1, $U_1=(1,\vect0)$ y $U_2=\gamma(1,\vect v)$, donde $\vect v$ es la velocidad relativa; ahí $U_1\cdot U_2=-\gamma$. Igualando:
+\[
+\gamma=\gamma_1\gamma_2(1-\vect v_1\cdot\vect v_2)\ \Rightarrow\ v^2=1-\frac{1}{\gamma^2}=1-\frac{(1-v_1^2)(1-v_2^2)}{(1-\vect v_1\cdot\vect v_2)^2},
+\]
+que es la expresión pedida. Es simétrica en $1\leftrightarrow2$, así que ambos observadores miden la misma rapidez relativa. Comprobaciones: si $\vect v_2=0$, $v=v_1$; si $\vect v_1\parallel\vect v_2$, $v=\frac{|v_1-v_2|}{1-v_1v_2}$, la resta relativista de velocidades.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Ley de Ohm covariante}
+En tres dimensiones la ley de Ohm es $\vect j=\sigma\E$. Suponiendo que $\sigma$ es un escalar, escriba una forma tensorial (de cuatro dimensiones) de la ley de Ohm usando la cuadricorriente $j^\mu$, el tensor de Maxwell $F^{\mu\nu}$ y la cuadrivelocidad $U^\mu$ del elemento conductor.
+\begin{solucion}
+\textbf{Estrategia:} escribir una ecuación tensorial que en el sistema de reposo del conductor se reduzca a $\vect j=\sigma\E$; entonces es válida en todos los sistemas. En ese sistema, $U^\mu=(c,\vect0)$ y $U_\nu=(-c,\vect0)$. Con $F^{i0}=-E_i$ [de la Ec.~(4.59), $F_{i0}=E_i$, y al subir un índice temporal cambia el signo]:
+\[
+\frac{\sigma}{c}F^{i\nu}U_\nu=\frac{\sigma}{c}F^{i0}(-c)=\sigma E_i\ \checkmark,\qquad \frac\sigma cF^{0\nu}U_\nu=0 .
+\]
+El vector $\frac\sigma cF^{\mu\nu}U_\nu$ reproduce la ley de Ohm espacial, pero su componente temporal es nula. En cambio, $j^0=c\rho'$, y un conductor en reposo puede tener carga neta $\rho'$, que no tiene por qué anularse. Hay que comparar entonces sólo la parte de $j^\mu$ perpendicular a $U^\mu$. El proyector $h^\mu{}_\nu=\delta^\mu_\nu+U^\mu U_\nu/c^2$ elimina la componente temporal en el sistema propio. La ley de Ohm covariante es
+\[
+\boxed{\,j^\mu+\frac{1}{c^2}(U_\nu j^\nu)\,U^\mu=\frac{\sigma}{c}F^{\mu\nu}U_\nu\,}
+\]
+En el sistema propio, $U_\nu j^\nu=-c^2\rho'$, y la componente $\mu=0$ da $c\rho'-c\rho'=0$, igual al lado derecho, mientras que la $\mu=i$ da $j^i=\sigma E^i$ \checkmark. Ambos lados son cuadrivectores, así que la ecuación vale en todo sistema. Si el conductor es neutro en su sistema propio ($\rho'=0$), basta $j^\mu=\frac{\sigma}{c}F^{\mu\nu}U_\nu$.
+
+\textbf{En el laboratorio} ($U^\mu=\gamma(c,\vect v)$), la ecuación equivale a $\vect j'=\sigma\E'$ en el sistema propio, con el campo eléctrico propio $\E'=\gamma\big(\E+\frac{\vect v}{c}\times\B\big)-\frac{\gamma^2}{\gamma+1}\frac{(\vect v\cdot\E)\vect v}{c^2}$. A primer orden en $v/c$ queda $\vect j=\sigma\big(\E+\frac{\vect v}{c}\times\B\big)+\rho\vect v$, la forma usada en magnetohidrodinámica, donde $\rho\vect v$ es la corriente de convección. (Se verificó numéricamente: se aplicó un boost arbitrario a $j'^\mu=(c\rho',\sigma\E')$ y se comprobó la ecuación en el laboratorio.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Emisión isótropa en el sistema propio}
+Una partícula de masa $m$ se mueve con velocidad $\vect v$ en $K$. En su sistema propio $K'$ emite una energía interna $W'$ en forma de radiación isótropa. (a) Argumente que no hay fuerza de reacción neta y que la partícula sigue en reposo en $K'$. (b) ¿Cuál es el momento total de la radiación en $K$? (c) Como ese momento se emite hacia adelante, ¿se frena la partícula? Si sí, ¿cómo se concilia con que sigue en reposo en $K'$? Si no, ¿cómo se concilia con la conservación del momento?
+\begin{solucion}
+\textbf{(a)} En $K'$ la radiación isótropa tiene momento total nulo: por cada fotón emitido en $\nv'$ hay otro igual en $-\nv'$. Por conservación del momento la partícula no retrocede y sigue en reposo en $K'$.
+
+\textbf{(b)} El cuadrimomento total de la radiación en $K'$ es $(W'/c,\vect0)$. Transformándolo a $K$:
+\[
+E_{\rm rad}=\gamma W',\qquad\vect p_{\rm rad}=\gamma\frac{W'}{c^2}\vect v,
+\]
+dirigido hacia adelante.
+
+\textbf{(c)} \textbf{No se frena}: su velocidad en $K$ sigue siendo $\vect v$, porque sigue en reposo en $K'$. El momento se conserva porque la partícula pierde \emph{masa en reposo}: $m\to m-W'/c^2$. Su momento $\gamma m\vect v$ disminuye en $\gamma(W'/c^2)\vect v$, exactamente lo que se lleva la radiación. Lo mismo ocurre con la energía: $\gamma mc^2$ disminuye en $\gamma W'$ \checkmark. La energía radiada tiene inercia ($W'/c^2$), y esa inercia se lleva su parte del momento.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Absorción de un fotón}
+Una partícula de masa $m$ en reposo absorbe un fotón de energía $h\nu$ y lo convierte en energía interna; queda con masa $m'$ y velocidad $v'$. (a) Usando la conservación de energía y momento, muestre que $\dfrac{m}{m'}=\Big(1+\dfrac{2h\nu}{mc^2}\Big)^{-1/2}$. (b) Muestre que si la partícula se movía inicialmente vale la misma relación, con $\nu$ reemplazada por la frecuencia Doppler $\nu'$.
+\begin{solucion}
+\textbf{(a)} El cuadrimomento total se conserva: antes es $P^\mu=(mc+h\nu/c,\ h\nu/c\,\hat{\vect n})$, y después es el de una partícula de masa $m'$. El invariante $-P_\mu P^\mu=m'^2c^2$ da
+\[
+m'^2c^2=\Big(mc+\frac{h\nu}{c}\Big)^2-\Big(\frac{h\nu}{c}\Big)^2=m^2c^2+2mh\nu\ \Rightarrow\ \frac{m}{m'}=\Big(1+\frac{2h\nu}{mc^2}\Big)^{-1/2}.
+\]
+La velocidad final es $\beta'=\frac{pc}{E}=\frac{h\nu}{mc^2+h\nu}$.
+
+\textbf{(b)} Si la partícula se mueve con $U^\mu=\gamma(c,\vect v)$ y el fotón tiene $k^\mu=\frac{h\nu}{c}(1,\hat{\vect n})$, entonces
+\[
+m'^2c^2=-(mU+k)^2=m^2c^2-2m\,U_\mu k^\mu=m^2c^2+2m\gamma h\nu(1-\vect\beta\cdot\hat{\vect n}) .
+\]
+Pero $h\nu'=\gamma h\nu(1-\vect\beta\cdot\hat{\vect n})=-U_\mu k^\mu$ es la energía del fotón en el sistema de reposo inicial de la partícula, es decir, la frecuencia Doppler. Por lo tanto $\frac{m}{m'}=\big(1+\frac{2h\nu'}{mc^2}\big)^{-1/2}$. Era de esperar: $m$ y $m'$ son invariantes, y en el sistema de reposo inicial el problema es idéntico a (a) con $\nu\to\nu'$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Efecto Poynting--Robertson}
+Un grano de polvo orbita una estrella en órbita circular con velocidad $v$. Absorbe fotones estelares, se calienta y reemite el exceso de energía isótropamente en su sistema de reposo. (a) Muestre que al absorber un fotón (que viaja radialmente) el momento angular del grano respecto de la estrella no cambia. (b) Muestre que al emitir, la velocidad no cambia pero el momento angular disminuye en el factor $m/m'$; con $l_0$ y $l$ el momento angular antes y después, muestre que $l=l_0\big(1+\frac{2h\gamma\nu}{mc^2}\big)^{-1/2}$. (c) Para $v\ll c$ y $h\nu\ll mc^2$, muestre que el cambio por fotón es $\Delta l=-l_0h\nu/mc^2$. (d) Un grano de masa $m\sim10^{-11}$ g y sección eficaz $\sigma\sim10^{-8}$ cm$^2$ orbita el Sol a 1 UA. Suponiendo que la órbita sigue siendo circular, encuentre el tiempo que tarda en caer al Sol.
+\begin{solucion}
+\textbf{(a)} El momento angular es $\vect l=\vect r\times\vect p$. El fotón tiene momento radial, $\vect p_\gamma\parallel\vect r$, así que $\vect r\times\vect p_\gamma=0$. Por conservación del momento, $\vect p_{\rm grano}\to\vect p_{\rm grano}+\vect p_\gamma$, y $\vect l$ no cambia, aunque la masa del grano aumenta de $m$ a $m'$. (El grano recibe sólo un pequeño impulso radial).
+
+\textbf{(b)} Por el Problema~4.10, la emisión isótropa en el sistema propio no cambia la velocidad del grano: ni su módulo ni su dirección. Lo que cambia es la masa en reposo, que vuelve de $m'$ a $m$. El momento $\vect p=\gamma m_{\rm grano}\vect v$ se reduce en el factor $m/m'$, y con él $l=r\,p_\perp$:
+\[
+l=l_0\,\frac{m}{m'} .
+\]
+Para el cociente de masas usamos el Problema~4.11(b). En el sistema de la estrella, el fotón llega radialmente y es perpendicular a la velocidad orbital; en el sistema del grano su frecuencia es $\nu'=\gamma\nu(1-\beta\cos90^\circ)=\gamma\nu$ (Doppler transversal). Entonces
+\[
+\frac{m}{m'}=\Big(1+\frac{2h\nu'}{mc^2}\Big)^{-1/2}\ \Rightarrow\ \boxed{l=l_0\Big(1+\frac{2h\gamma\nu}{mc^2}\Big)^{-1/2}}
+\]
+\textbf{(c)} Para $v\ll c$ ($\gamma\approx1$) y $h\nu\ll mc^2$: $(1+2x)^{-1/2}\approx1-x$, con $x=h\nu/mc^2$, de modo que
+\[
+\Delta l=l-l_0\approx-\frac{l_0h\nu}{mc^2}.
+\]
+El efecto es de primer orden en $h\nu/mc^2$ y no depende de $v/c$. Equivale a decir que la energía reemitida, $h\nu$, se lleva un momento angular $(h\nu/c^2)\,vr$: la masa $h\nu/c^2$ se mueve con el grano. Por eso es un efecto ``relativista'' incluso para $v\ll c$.
+
+\textbf{(d)} El grano absorbe $\dot N=\frac{L_\odot\sigma}{4\pi r^2h\nu}$ fotones por segundo; suponemos que absorbe todo lo que intercepta su sección geométrica. La tasa de pérdida de momento angular es
+\[
+\frac{\dd l}{\dd t}=\dot N\,\Delta l=-l\,\frac{L_\odot\sigma}{4\pi r^2mc^2}.
+\]
+En órbita circular, $l=m\sqrt{GM_\odot r}$, de modo que $\frac{\dd l}{\dd t}=\frac{l}{2r}\frac{\dd r}{\dd t}$. Igualando:
+\[
+\frac{\dd r}{\dd t}=-\frac{L_\odot\sigma}{2\pi rmc^2}\ \Rightarrow\ r\,\dd r=-\frac{L_\odot\sigma}{2\pi mc^2}\dd t\ \Rightarrow\ \boxed{t_{\rm caída}=\frac{\pi mc^2r_0^2}{L_\odot\sigma}}
+\]
+Con $m=10^{-11}$ g, $r_0=1.50\times10^{13}$ cm, $L_\odot=3.83\times10^{33}$ erg\,s$^{-1}$ y $\sigma=10^{-8}$ cm$^2$:
+\[
+t_{\rm caída}=\frac{\pi(10^{-11})(9.0\times10^{20})(2.24\times10^{26})}{(3.83\times10^{33})(10^{-8})}\approx1.6\times10^{11}\ {\rm s}\approx5\times10^3\ \text{años}.
+\]
+Es un tiempo muy corto comparado con la edad del Sistema Solar: el polvo interplanetario (la luz zodiacal) debe reponerse continuamente con cometas y colisiones de asteroides. Hemos despreciado la presión de radiación radial, que sólo reduce ligeramente la gravedad efectiva.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Cuerpo negro visto en movimiento; dipolo del CMB}
+(a) Muestre que un observador que se mueve respecto de un campo de cuerpo negro de temperatura $T$ ve radiación de cuerpo negro con una temperatura que depende del ángulo según $T'=\dfrac{(1-v^2/c^2)^{1/2}}{1+(v/c)\cos\theta'}T$. (b) La isotropía del fondo de 2.7 K a $\lambda=3$ cm se ha establecido a una parte en $10^3$, medida por $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$. ¿Cuál es la velocidad máxima de la Tierra respecto del sistema en que esa radiación es isótropa?
+\begin{solucion}
+\textbf{(a)} $I_\nu/\nu^3$ es un invariante de Lorentz (\S4.9). Para un cuerpo negro,
+$\frac{B_\nu(T)}{\nu^3}=\frac{2h}{c^2}\frac{1}{e^{h\nu/kT}-1}$, que depende sólo de $\nu/T$. A lo largo de cada rayo, $\frac{I'_{\nu'}}{\nu'^3}=\frac{B_\nu(T)}{\nu^3}=\frac{2h}{c^2}\frac{1}{e^{h\nu'/kT'}-1}$ si definimos $T'\equiv T\nu'/\nu$. Así el observador ve un cuerpo negro en cada dirección, con temperatura $T'=T\,\nu'/\nu$. Sea $\theta'$ el ángulo, en el sistema del observador, entre su velocidad y la dirección de propagación del fotón. La transformación Doppler inversa es $\nu=\gamma\nu'(1+\beta\cos\theta')$, y entonces
+\[
+T'=\frac{T}{\gamma(1+\beta\cos\theta')}=\frac{(1-\beta^2)^{1/2}}{1+\beta\cos\theta'}\,T .
+\]
+Los fotones que vienen de frente ($\theta'=\pi$, cuando el observador mira hacia adelante) se ven más calientes: $T'_{\max}=T\sqrt{\frac{1+\beta}{1-\beta}}$ y $T'_{\min}=T\sqrt{\frac{1-\beta}{1+\beta}}$.
+
+\textbf{(b)} A $\lambda=3$ cm, $\frac{h\nu}{kT}=\frac{(6.63\times10^{-27})(10^{10})}{(1.38\times10^{-16})(2.7)}\approx0.18\ll1$: es el régimen de Rayleigh--Jeans, donde $I_\nu\propto T$. A primer orden en $\beta$, $T'\approx T(1-\beta\cos\theta')$, y
+\[
+\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}\approx\frac{T'_{\max}-T'_{\min}}{T'_{\max}+T'_{\min}}=\beta\lesssim10^{-3}\ \Rightarrow\ v\lesssim3\times10^{2}\ {\rm km\,s^{-1}} .
+\]
+El valor medido hoy es un dipolo con $\Delta T\approx3.4$ mK, que corresponde a $v\approx370$ km\,s$^{-1}$ para el Sol.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Potencia radiada en términos de la fuerza}
+Una partícula es acelerada por una fuerza de componentes $F_\parallel$ y $F_\perp$ respecto de su velocidad. Muestre que $P=\dfrac{2e^2}{3m^2c^3}(F_\parallel^2+\gamma^2F_\perp^2)$.
+\begin{solucion}
+Con $\vect F=\frac{\dd}{\dd t}(\gamma m\vect v)$:
+\begin{itemize}
+\item \emph{Fuerza paralela:} cambian $|\vect v|$ y $\gamma$. Como $\frac{\dd(\gamma v)}{\dd t}=\gamma^3\dot v$, se tiene $F_\parallel=\gamma^3ma_\parallel$.
+\item \emph{Fuerza perpendicular:} $|\vect v|$ y $\gamma$ no cambian a primer orden, así que $F_\perp=\gamma ma_\perp$.
+\end{itemize}
+Sustituyendo en la fórmula de Larmor relativista $P=\frac{2e^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$:
+\[
+P=\frac{2e^2}{3c^3}\gamma^4\Big(\frac{F_\perp^2}{\gamma^2m^2}+\gamma^2\frac{F_\parallel^2}{\gamma^6m^2}\Big)=\frac{2e^2}{3m^2c^3}\big(F_\parallel^2+\gamma^2F_\perp^2\big).
+\]
+Para la misma fuerza, la componente perpendicular produce $\gamma^2$ veces más radiación. Por eso la pérdida radiativa en aceleradores lineales es despreciable, mientras que en campos magnéticos (radiación sincrotrón) domina.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{$U^2-S^2/c^2$ es un invariante}
+Muestre que $U_{\rm em}^2-c^{-2}S^2$ es un escalar de Lorentz, donde $U_{\rm em}$ es la densidad de energía electromagnética en el vacío y $\vect S$ el vector de Poynting.
+\begin{solucion}
+Con $U=\frac{E^2+B^2}{8\pi}$ y $\vect S=\frac{c}{4\pi}\E\times\B$:
+\[
+U^2-\frac{S^2}{c^2}=\frac{1}{64\pi^2}\Big[(E^2+B^2)^2-4|\E\times\B|^2\Big].
+\]
+Usando $|\E\times\B|^2=E^2B^2-(\E\cdot\B)^2$:
+\[
+(E^2+B^2)^2-4E^2B^2+4(\E\cdot\B)^2=(E^2-B^2)^2+4(\E\cdot\B)^2 .
+\]
+Luego
+\[
+\boxed{U^2-\frac{S^2}{c^2}=\frac{(E^2-B^2)^2+4(\E\cdot\B)^2}{64\pi^2}}
+\]
+Las dos combinaciones son los invariantes del campo electromagnético:
+$F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2)$ es un escalar, y $\E\cdot\B=-\frac18\epsilon^{\mu\nu\alpha\beta}F_{\mu\nu}F_{\alpha\beta}$ es un pseudoescalar, cuyo cuadrado es un escalar. Por lo tanto $U^2-S^2/c^2$ es un escalar de Lorentz.
+
+\textbf{Otra forma:} $U$ y $\vect S/c$ son las componentes $T^{00}$ y $T^{0i}$ del tensor de energía-momento (Problema~4.16). La cantidad $U^2-S^2/c^2$ es la ``norma'' de $T^{0\mu}$; en términos tensoriales, $T^{\mu}{}_{\alpha}T^{\alpha}{}_{\nu}=\frac{1}{(8\pi)^2}\big[(E^2-B^2)^2+4(\E\cdot\B)^2\big]\delta^\mu_\nu$ en el vacío.
+
+\textbf{Consecuencia:} para una onda plana en el vacío, $E=B$ y $\E\perp\B$, así que $U=S/c$ en todo sistema: la radiación ``viaja a $c$''. Si $U>S/c$ en algún sistema, existe un sistema en que el flujo se anula. Se verificó numéricamente con un boost arbitrario de campos aleatorios.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Tensor de energía-momento electromagnético}
+Considere $T^{\mu\nu}\equiv\dfrac{1}{4\pi}\Big(F^{\mu\alpha}F^\nu{}_\alpha-\dfrac14\eta^{\mu\nu}F^{\alpha\beta}F_{\alpha\beta}\Big)$. (a) Muestre que es de traza nula: $T^\mu{}_\mu=0$. (b) Muestre que en el espacio libre tiene divergencia nula: $T^{\mu\nu}{}_{,\nu}=0$.
+\begin{solucion}
+\textbf{(a)} Bajando el índice $\nu$ y contrayendo con $\mu$:
+\[
+4\pi\,T^\mu{}_\mu=F^{\mu\alpha}F_{\mu\alpha}-\frac14\,\delta^\mu_\mu\,F^{\alpha\beta}F_{\alpha\beta}=F^{\mu\alpha}F_{\mu\alpha}-\frac14\cdot4\,F^{\alpha\beta}F_{\alpha\beta}=0 ,
+\]
+porque $\delta^\mu_\mu=4$ en cuatro dimensiones. La traza nula refleja que el campo electromagnético no tiene escala de masa: para radiación, $U=3p$, es decir $p=U/3$.
+
+\textbf{(b)} Como $T^{\mu\nu}$ es simétrico, $T^{\mu\nu}{}_{,\nu}=T^{\nu\mu}{}_{,\nu}$. Calculamos $4\pi\,\partial_\mu T^{\mu\nu}$:
+\[
+4\pi\,\partial_\mu T^{\mu\nu}=\underbrace{(\partial_\mu F^{\mu\alpha})F^\nu{}_\alpha}_{\rm (i)}+\underbrace{F^{\mu\alpha}\partial_\mu F^\nu{}_\alpha}_{\rm (ii)}-\underbrace{\tfrac12F^{\alpha\beta}\partial^\nu F_{\alpha\beta}}_{\rm (iii)} .
+\]
+\emph{(i)}: por las ecuaciones con fuentes [Ec.~(4.60)], $\partial_\mu F^{\mu\alpha}=-\frac{4\pi}{c}j^\alpha$, que se anula en el espacio libre.
+
+\emph{(ii)}: escribimos $F^{\mu\alpha}\partial_\mu F^\nu{}_\alpha=F_{\mu\alpha}\partial^\mu F^{\nu\alpha}$. Como $F_{\mu\alpha}$ es antisimétrico, sólo contribuye la parte antisimétrica en $(\mu,\alpha)$ del otro factor:
+\[
+{\rm (ii)}=\tfrac12F_{\mu\alpha}\big(\partial^\mu F^{\nu\alpha}-\partial^\alpha F^{\nu\mu}\big)=\tfrac12F_{\mu\alpha}\big(\partial^\mu F^{\nu\alpha}+\partial^\alpha F^{\mu\nu}\big).
+\]
+Las ecuaciones homogéneas (identidad de Bianchi), $\partial^\mu F^{\nu\alpha}+\partial^\nu F^{\alpha\mu}+\partial^\alpha F^{\mu\nu}=0$, que equivalen a $\nabla\cdot\B=0$ y a la ley de Faraday, dan $\partial^\mu F^{\nu\alpha}+\partial^\alpha F^{\mu\nu}=-\partial^\nu F^{\alpha\mu}=\partial^\nu F^{\mu\alpha}$. Entonces
+${\rm (ii)}=\tfrac12F_{\mu\alpha}\partial^\nu F^{\mu\alpha}$, que es exactamente igual a (iii). Por lo tanto
+\[
+T^{\mu\nu}{}_{,\mu}=0\qquad\text{(espacio libre)}.
+\]
+Con fuentes queda $T^{\nu\mu}{}_{,\mu}=\frac{1}{4\pi}(\partial_\mu F^{\mu\alpha})F^\nu{}_\alpha$, que es menos la densidad de cuadrifuerza de Lorentz sobre las cargas. Su componente $\nu=0$ es el teorema de Poynting, $\partial_tU+\nabla\cdot\vect S=-\vect j\cdot\E$, y las espaciales son la conservación del momento con el tensor de Maxwell (\S2.1). Identificaciones: $T^{00}=U$, $T^{0i}=S_i/c$, $T^{ij}=-\mathsf T_{ij}$ (menos el tensor de esfuerzos de Maxwell). Las partes (a) y (b) se verificaron simbólicamente con \texttt{sympy}, usando $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ con $A_\mu$ arbitrario.
+\end{solucion}
+\end{ejercicio}
+
+\end{document}
