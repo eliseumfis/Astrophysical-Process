@@ -1,0 +1,71 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\RequirePackage{lmodern,microtype}
+\RequirePackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\RequirePackage{amsmath,amssymb,bm,mathtools}
+\RequirePackage{graphicx,float,caption,subcaption}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs,array,tabularx,multirow}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+
+\graphicspath{{fig/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\definecolor{azul}{HTML}{1F4E9C}
+\definecolor{rojo}{HTML}{C0392B}
+\definecolor{verde}{HTML}{1E8449}
+\definecolor{gris}{HTML}{5D6D7E}
+
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection}{0.6em}{}[\vspace{-2pt}{\color{azul}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{azul!80!black}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- vectores y notación
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\E}{\vect{E}}
+\newcommand{\B}{\vect{B}}
+\newcommand{\vb}{\bm{\beta}}
+\newcommand{\nv}{\vect{n}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ret}{\big|_{\rm ret}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+% --- cajas
+\newtcolorbox{idea}[1][]{enhanced,breakable,colback=azul!5,colframe=azul,fonttitle=\bfseries,title={#1},boxrule=0.7pt,arc=2pt}
+\newtcolorbox{clave}{enhanced,colback=rojo!4,colframe=rojo!80!black,boxrule=0.7pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{nota}[1][Ojo]{enhanced,breakable,colback=yellow!6,colframe=orange!70!black,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt}
+\newtcolorbox{formula}[1]{enhanced,breakable,colback=white,colframe=verde!70!black,colbacktitle=verde!12,coltitle=black,fonttitle=\bfseries,title={#1},boxrule=0.7pt,arc=2pt,before upper={\renewcommand{\arraystretch}{1.45}}}
+
+\newcounter{ejer}
+\newenvironment{ejercicio}[1]{\refstepcounter{ejer}\begin{tcolorbox}[enhanced,breakable,colback=gris!6,colframe=gris,boxrule=0.6pt,arc=2pt,fonttitle=\bfseries,title={Ejercicio \theejer\quad #1}]}{\end{tcolorbox}}
+\newenvironment{solucion}{\par\smallskip\textbf{\color{verde!70!black}Solución.}\ }{\hfill$\blacksquare$\par\medskip}
+
+\newcommand{\portada}[3]{%
+  \thispagestyle{empty}
+  \begin{tcolorbox}[enhanced,colback=azul,colframe=azul,coltext=white,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=12pt,bottom=12pt]
+    {\small Procesos Físicos en Astrofísica --- Prueba 1}\\[4pt]
+    {\Huge\bfseries #1}\\[6pt]
+    {\Large #2}\\[6pt]
+    {\small Basado en los apuntes del curso (Clases 1--11), Rybicki \& Lightman, \emph{Radiative Processes in Astrophysics}, y Böhm-Vitense, \emph{Introduction to Stellar Astrophysics, Vol.~2}}
+  \end{tcolorbox}
+  \vspace{4pt}
+  {\small\textbf{Contenidos de este resumen:} #3}\par
+  \vspace{2pt}
+  {\small\textbf{Estructura:} 1.~Síntesis (la idea en una página) \,·\, 2.~Resumen por clase \,·\, 3.~Formulario \,·\, 4.~Ejercicios resueltos. Unidades SI, como en los apuntes y el formulario del examen; Saha, $f_{12}$ y las densidades de partículas van en cgs, como en las clases.}
+  \vspace{6pt}
+}

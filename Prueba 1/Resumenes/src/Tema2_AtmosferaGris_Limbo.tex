@@ -137,10 +137,17 @@ El $2/3$ sale del peso $\mu$ del flujo: $\int_0^1\mu^2\dd\mu\big/\int_0^1\mu\,\d
 \caption{Izquierda: función de contribución para tres ángulos; su profundidad media es $\mu$. Derecha: ley gris $0.4+0.6\mu$ y, a trazos, $B_\lambda(T(\tau=\mu))$ en la misma atmósfera gris a cuatro longitudes de onda: sólo por la sensibilidad de Planck a $T$, el azul se oscurece más que el rojo.}
 \end{figure}
 
-\paragraph{Oscurecimiento al limbo.} Un punto al radio proyectado $r$ se ve con $\sin\theta=r/R$, así que $\mu=\sqrt{1-(r/R)^2}$ (centro $\mu=1$, limbo $\mu\to0$). Dividiendo por el centro y con $b/a=3/2$:
+\paragraph{Oscurecimiento al limbo.} Un punto al radio proyectado $r$ se ve con $\sin\theta=r/R$, así que $\mu=\sqrt{1-(r/R)^2}$ (centro $\mu=1$, limbo $\mu\to0$). Para \textbf{cualquier} función fuente lineal $S=a+b\tau$, dividiendo por el centro y reescribiendo $a+b\mu=(a+b)-b(1-\mu)$:
 \begin{equation}
-\boxed{\frac{I(\mu)}{I(1)}=\frac{a+b\mu}{a+b}=\frac{2+3\mu}{5}=0.4+0.6\mu=1-u(1-\mu),\quad u=0.6}
+\boxed{\frac{I(\mu)}{I(1)}=\frac{a+b\mu}{a+b}=1-\frac{b}{a+b}(1-\mu)\quad\Rightarrow\quad u=\frac{b}{a+b}}
 \end{equation}
+En la atmósfera gris $b/a=3/2$, y queda
+\begin{equation}
+\boxed{\frac{I(\mu)}{I(1)}=\frac{2+3\mu}{5}=0.4+0.6\mu,\qquad u=\frac{3/2}{1+3/2}=0.6}
+\end{equation}
+\begin{nota}[En la prueba]
+Si te dan $a$ y $b$ numéricos, no uses $u=0.6$: calcula $u=b/(a+b)$. Ejemplo: $a=2.0$, $b=1.5$ da $u=1.5/3.5=0.43$. El brillo en el limbo extremo es $1-u=a/(a+b)$.
+\end{nota}
 El limbo extremo cae a 0.4 del brillo central. \textbf{Sólo hay oscurecimiento si $b\neq0$}: una atmósfera isoterma daría un disco uniforme. Es una medida directa de $\dd T/\dd\tau$. Ejemplo: $r=0.8R_\odot\Rightarrow\mu=0.6$, $I/I(1)=0.76$, luz formada en $\tau\approx0.6$.
 
 \paragraph{Gris frente a real.} $u=0.6$ es bolométrico y ajusta al Sol en el verde. Depende de $\lambda$ por dos razones que actúan en el mismo sentido: (1) a una frecuencia $I_\nu=B_\nu(T(\tau=\mu))$ y la sensibilidad $\dd\ln B_\nu/\dd\ln T=\frac{xe^x}{e^x-1}$ ($x=h\nu/kT$) crece hacia el azul (ocurre incluso en una atmósfera gris); (2) la atmósfera real no es gris, así que $\tau_\nu=2/3$ cae a distinta profundidad física en cada color. Resultado: azul más oscurecido ($u\to0.8$), rojo menos ($u\to0.5$). Medido en el Sol (Böhm-Vitense): en el limbo, el violeta cae al 14\% y el IR (2\,$\mu$m) sólo al 73\%.
@@ -182,7 +189,8 @@ Función fuente & $S=a+b\tau$, $a=F/2\pi$, $b=3F/4\pi$, $b/a=3/2$
 Solución formal & $I(0,\mu)=\int_0^\infty S(\tau)e^{-\tau/\mu}\dd\tau/\mu$;\quad $\avg\tau=\mu$\\
 Eddington--Barbier & $I(0,\mu)=S(\tau=\mu)$;\quad $F=\pi S(\tau=\frac23)$\\
 Geometría del disco & $\mu=\cos\theta=\sqrt{1-(r/R)^2}$\\
-Limbo (gris) & $I(\mu)/I(1)=(2+3\mu)/5=0.4+0.6\mu=1-u(1-\mu)$, $u=0.6$\\
+Limbo (general) & $I(\mu)/I(1)=(a+b\mu)/(a+b)=1-u(1-\mu)$, $u=b/(a+b)$\\
+Limbo (gris) & $I(\mu)/I(1)=(2+3\mu)/5=0.4+0.6\mu$, $u=0.6$\\
 Ley cuadrática & $I/I(1)=1-u_1(1-\mu)-u_2(1-\mu)^2$\\
 Tránsito & $\delta=(R_p/R_\star)^2$;\quad $R_J=7.15\times10^7$ m
 \end{tabular}

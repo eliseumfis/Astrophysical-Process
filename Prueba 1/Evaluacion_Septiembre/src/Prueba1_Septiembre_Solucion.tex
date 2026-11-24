@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Prueba 1 (septiembre) --- Solución completa}
+\fancyhead[R]{\small\thepage}
+\newcommand{\Teff}{T_{\rm ef}}
+\newcommand{\Ang}{\text{\AA}}
+\newcommand{\pts}[1]{\hfill{\small\textbf{[#1]}}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=azul,colframe=azul,coltext=white,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=12pt,bottom=12pt]
+{\small Procesos Físicos en Astrofísica --- Prueba 1}\\[4pt]
+{\Huge\bfseries Prueba de septiembre}\\[6pt]
+{\Large Solución completa, paso a paso}\\[6pt]
+{\small 90 minutos $\bullet$ 50 puntos $\bullet$ Sección A: las ocho (20) $\bullet$ Sección B: tres de cinco (30)}
+\end{tcolorbox}
+
+\begin{clave}
+\textbf{Cómo usar esta solución.} Cada respuesta usa sólo el formulario oficial de la evaluación y cita el tema del resumen donde está la teoría. La pauta da puntos por cada etapa: escribe la fórmula, sustituye con unidades y encuadra el resultado. Las respuestas finales van en recuadro.
+\end{clave}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pregunta & Respuesta & Pregunta & Respuesta\\
+\midrule
+A1 & $5796$ K & B1 & $1.27$;\ $u=0.43$;\ $0.70\,R_J$\\
+A2 & $6.99$ mag & B2 & $0.263$ m$^2$kg$^{-1}$;\ $3.2\times10^{13}$ cm$^{-3}$;\ $\tau=263$\\
+A3 & $\tau_V=1.38$; enrojecimiento & B3 & $838$;\ $3.7\times10^{-3}$;\ Saha, Boltzmann, Ca\,II\\
+A4 & $\tau=1.29$ & B4 & $22.4$ m\AA;\ $34.5$ m\AA, microturb.;\ $9.9$ MHz\\
+A5 & $1215$ \AA\ (Ly$\alpha$) & B5 & $0.393\,S$;\ $6344$ K;\ $7.35\times10^7$ W\,m$^{-2}$, $\tau=2/3$\\
+A6 & $2.6\times10^8$ s$^{-1}$; em. estimulada & & \\
+A7 & $2.9\times10^{-5}$; Saha & & \\
+A8 & $a=4.0\times10^{-3}$; ens. colisional & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\section{Sección A}
+%======================================================================
+\begin{ejercicio}{A1. Temperatura efectiva por el máximo (Tema 1)\pts{2}}
+El continuo tiene su máximo en 500 nm. Calcula $\Teff$.
+\begin{solucion}
+Ley de Wien, $\lambda_{\max}T=2.898\times10^{-3}$ m\,K:
+\[
+T=\frac{2.898\times10^{-3}\ {\rm m\,K}}{500\times10^{-9}\ {\rm m}}=\boxed{5796\ {\rm K}}
+\]
+Es una estrella de tipo solar (G, en el rango 5200--6000 K del formulario).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A2. Módulo de distancia (Tema 1)\pts{2}}
+Una estrella está a 250 pc. Calcula $m-M$.
+\begin{solucion}
+\[
+m-M=5\log_{10}\Big(\frac{d}{10\ {\rm pc}}\Big)=5\log_{10}(25)=5\times1.398=\boxed{6.99\ {\rm mag}}
+\]
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A3. Extinción (Tema 1)\pts{3}}
+$A_V=1.5$ mag. Calcula $\tau_V$ y nombra el efecto de que el polvo extinga más el azul.
+\begin{solucion}
+De $A_\nu=1.086\,\tau_\nu$:
+\[
+\tau_V=\frac{A_V}{1.086}=\frac{1.5}{1.086}=\boxed{1.38}
+\]
+(la estrella se atenúa en $10^{0.4\times1.5}=e^{1.38}\approx4.0$). El efecto es el \textbf{enrojecimiento interestelar}: la estrella se ve más roja de lo que es.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A4. Profundidad donde $T=1.1\,\Teff$ (Tema 2)\pts{2}}
+Atmósfera gris en equilibrio radiativo.
+\begin{solucion}
+De $T^4=\frac34\Teff^4\big(\tau+\frac23\big)$ con $T/\Teff=1.1$:
+\[
+1.1^4=1.4641=\tfrac34\big(\tau+\tfrac23\big)\ \Rightarrow\ \tau+\tfrac23=\frac{1.4641}{0.75}=1.952\ \Rightarrow\ \boxed{\tau=1.29}
+\]
+(Comprobación: es mayor que $2/3$, como debe ser, porque la temperatura sube hacia adentro.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A5. Transición $n=2\to1$ (Tema 4)\pts{2}}
+Calcula la longitud de onda en \AA.
+\begin{solucion}
+Rydberg con $R_H=1.097\times10^{-3}$ \AA$^{-1}$ (del formulario, para $\lambda$ en \AA):
+\[
+\frac1\lambda=1.097\times10^{-3}\Big(\frac{1}{1^2}-\frac{1}{2^2}\Big)=1.097\times10^{-3}\times0.75=8.228\times10^{-4}\ \Ang^{-1}\ \Rightarrow\ \boxed{\lambda=1215\ \Ang}
+\]
+Es Lyman $\alpha$, en el ultravioleta.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A6. Mg\,II 2796 \AA\ (Tema 4)\pts{3}}
+$f_{12}=0.61$, $g_1=2$, $g_2=4$. Calcula $A_{21}$ y nombra el proceso cuya tasa es proporcional al campo de radiación y que retira un átomo del nivel superior.
+\begin{solucion}
+\[
+A_{21}=\frac{6.670\times10^{15}}{\lambda_{\Ang}^2}\frac{g_1}{g_2}f_{12}=\frac{6.670\times10^{15}}{(2796)^2}\times\frac24\times0.61=\boxed{2.6\times10^{8}\ {\rm s^{-1}}}
+\]
+(vida media $1/A_{21}=3.8$ ns: transición permitida). El proceso es la \textbf{emisión estimulada}, con tasa $n_2B_{21}\bar J$: es proporcional al campo y baja el átomo del nivel 2 al 1. (La absorción también depende del campo, pero retira átomos del nivel \emph{inferior}; la espontánea no depende del campo.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A7. Poblaciones del hidrógeno a $10^4$ K (Tema 4)\pts{3}}
+Calcula $n_2/n_1$ y nombra la ecuación que fija la fracción ionizada.
+\begin{solucion}
+Boltzmann con $g_n=2n^2$ ($g_1=2$, $g_2=8$), $\Delta E=10.2$ eV y $kT=8.617\times10^{-5}\times10^4=0.8617$ eV:
+\[
+\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-\Delta E/kT}=4\,e^{-10.2/0.8617}=4\,e^{-11.84}=\boxed{2.9\times10^{-5}}
+\]
+La fracción ionizada la fija la \textbf{ecuación de Saha}.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{A8. Parámetro de Voigt (Tema 5)\pts{3}}
+$\gamma=2\times10^8$ s$^{-1}$, $\Delta\nu_D=3.94\times10^9$ Hz. Calcula $a$ y nombra el mecanismo de las alas de amortiguamiento.
+\begin{solucion}
+\[
+a=\frac{\gamma}{4\pi\Delta\nu_D}=\frac{2\times10^8}{4\pi\times3.94\times10^9}=\boxed{4.0\times10^{-3}}
+\]
+Las alas de amortiguamiento son lorentzianas y las produce el \textbf{ensanchamiento colisional (por presión)}, junto con el natural; en una fotosfera domina el colisional. (El núcleo gaussiano, en cambio, es Doppler térmico.)
+\end{solucion}
+\end{ejercicio}
+
+%======================================================================
+\section{Sección B (se eligen tres; aquí están las cinco)}
+%======================================================================
+\begin{ejercicio}{B1. Eddington--Barbier y oscurecimiento al limbo (Tema 2)\pts{10}}
+$S(\tau)=a+b\tau$, con $a=2.0$, $b=1.5$.
+\begin{solucion}
+\textbf{(a)} [4] Eddington--Barbier: $I(0,\mu)=S(\tau=\mu)$, así que
+\[
+\boxed{I(0,\mu)=a+b\mu=2.0+1.5\,\mu}
+\]
+$I(0,1)=2.0+1.5=3.5$ e $I(0,0.5)=2.0+0.75=2.75$, de modo que
+\[
+\frac{I(0,1)}{I(0,0.5)}=\frac{3.5}{2.75}=\boxed{1.27}
+\]
+El centro del disco es un 27\% más brillante que el punto con $\mu=0.5$.
+
+\textbf{(b)} [3] Se escribe $\frac{I(\mu)}{I(1)}=\frac{a+b\mu}{a+b}=1-\frac{b}{a+b}(1-\mu)$ y se compara con $1-u(1-\mu)$:
+\[
+u=\frac{b}{a+b}=\frac{1.5}{3.5}=\boxed{0.43}
+\]
+(Esta atmósfera no es la gris, para la que $b/a=3/2$ y $u=0.6$.)
+
+\textbf{(c)} [3] Profundidad de tránsito $\delta=(R_p/R_\star)^2$:
+\[
+R_p=\sqrt{\delta}\,R_\star=\sqrt{0.0064}\times0.9\times6.96\times10^8\ {\rm m}=0.08\times6.264\times10^8=5.01\times10^7\ {\rm m}
+\]
+\[
+\frac{R_p}{R_J}=\frac{5.01\times10^7}{7.15\times10^7}=\boxed{0.70\,R_J}
+\]
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{B2. Opacidad y el átomo de hidrógeno (Temas 3 y 4)\pts{10}}
+\begin{solucion}
+\textbf{(a)} [4] Media de Rosseland = media armónica pesada (pesos $\frac14$ y $\frac34$):
+\[
+\frac{1}{\kappa_R}=\frac{1/4}{5}+\frac{3/4}{0.2}=0.05+3.75=3.80\ {\rm kg\,m^{-2}}\ \Rightarrow\ \boxed{\kappa_R=0.263\ {\rm m^2\,kg^{-1}}}
+\]
+La controla la parte transparente ($0.2$); la media aritmética ($0.25\times5+0.75\times0.2=1.4$) sería unas cinco veces mayor.
+
+\textbf{(b)} [3] Inglis--Teller:
+\[
+\log_{10}N_e=23.26-7.5\log_{10}20=23.26-9.76=13.50\ \Rightarrow\ \boxed{N_e=3.2\times10^{13}\ {\rm cm^{-3}}}
+\]
+Del orden de una fotosfera solar.
+
+\textbf{(c)} [3] Con $\kappa$ y $\rho$ uniformes, $\tau=\int\kappa\rho\,{\rm d}s=\kappa\rho L$:
+\[
+\tau=0.263\times10^{-4}\times10^{7}=\boxed{263}
+\]
+La capa es ópticamente muy gruesa (recorrido libre $\ell=1/\kappa\rho=3.8\times10^4$ m, mucho menor que $10^7$ m).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{B3. Excitación e ionización del calcio (Tema 4)\pts{10}}
+Ca\,I: $E_{\rm ion}=6.11$ eV; $T=5800$ K, $P_e=10$ dyn\,cm$^{-2}$, $U_{II}/U_I=1.0$.
+\begin{solucion}
+\textbf{(a)} [4] Saha en forma logarítmica ($\log(U_{II}/U_I)=0$):
+\[
+\log_{10}\frac{N_{II}}{N_I}=-\frac{5040\times6.11}{5800}+\tfrac52\log_{10}5800-\log_{10}10-0.176
+\]
+\[
+=-5.309+9.409-1-0.176=2.923\ \Rightarrow\ \boxed{\frac{N_{II}}{N_I}=8.4\times10^{2}}
+\]
+
+\textbf{(b)} [3] Boltzmann con $kT=8.617\times10^{-5}\times5800=0.4998$ eV:
+\[
+\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-\Delta E/kT}=\frac42\,e^{-3.15/0.4998}=2\,e^{-6.30}=\boxed{3.7\times10^{-3}}
+\]
+
+\textbf{(c)} [3] En (a) se usó la \textbf{ecuación de Saha} (reparto entre etapas de ionización) y en (b) la \textbf{ecuación de Boltzmann} (reparto entre niveles de una etapa). Domina el \textbf{Ca\,II}: hay $\sim840$ iones por cada átomo neutro (sólo el 0.12\% queda como Ca\,I). El Ca\,III es despreciable porque la segunda ionización cuesta 11.87 eV. Como Ca\,II domina y la línea K parte de su estado fundamental, Ca\,II H y K son las líneas más intensas del Sol.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{B4. La forma de una línea de hierro (Tema 5)\pts{10}}
+$\lambda_0=5250$ \AA, $T=5500$ K, $m=9.30\times10^{-26}$ kg.
+\begin{solucion}
+\textbf{(a)} [4] Velocidad térmica y anchura Doppler:
+\[
+\sqrt{\frac{2kT}{m}}=\sqrt{\frac{2\times1.381\times10^{-23}\times5500}{9.30\times10^{-26}}}=\sqrt{1.633\times10^{6}}=1278\ {\rm m\,s^{-1}}
+\]
+\[
+\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{\frac{2kT}{m}}=5250\ \Ang\times\frac{1278}{2.998\times10^8}=\boxed{0.0224\ \Ang=22.4\ {\rm m\AA}}
+\]
+
+\textbf{(b)} [3] Con $\xi_t=1500$ m\,s$^{-1}$, en cuadratura:
+\[
+\sqrt{1278^2+1500^2}=1971\ {\rm m\,s^{-1}}\ \Rightarrow\ \Delta\lambda_D=5250\times\frac{1971}{2.998\times10^8}=\boxed{0.0345\ \Ang=34.5\ {\rm m\AA}}
+\]
+La contribución mayor es la de la \textbf{microturbulencia} (1500 frente a 1278 m\,s$^{-1}$): el hierro es pesado y se mueve poco térmicamente.
+
+\textbf{(c)} [3] Anchura natural (FWHM):
+\[
+\Delta\nu_{\rm nat}=\frac{\gamma}{2\pi}=\frac{6.25\times10^7}{2\pi}=\boxed{9.9\times10^{6}\ {\rm Hz}}
+\]
+Las alas de amortiguamiento las produce el \textbf{ensanchamiento colisional (por presión)}, en las líneas metálicas de estrellas frías por interacción de van der Waals con el H neutro, sumado al natural (perfil lorentziano).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{B5. Transporte radiativo y atmósfera gris (Temas 1 y 2)\pts{10}}
+\begin{solucion}
+\textbf{(a)} [4] Capa uniforme sin fondo, de la solución formal con $I(0)=0$:
+\[
+I=S\big(1-e^{-\tau_0}\big)=S\big(1-e^{-0.5}\big)=S(1-0.607)=\boxed{0.393\,S}
+\]
+La capa es delgada-intermedia: no llega a $S$ (sólo con $\tau_0\gg1$) y es algo menor que $S\tau_0=0.5S$.
+
+\textbf{(b)} [3] Ley gris con $\tau=1$:
+\[
+T(1)=\Teff\Big[\tfrac34\big(1+\tfrac23\big)\Big]^{1/4}=6000\times(1.25)^{1/4}=6000\times1.057=\boxed{6344\ {\rm K}}
+\]
+
+\textbf{(c)} [3] Flujo emergente:
+\[
+F=\sigma\Teff^4=5.670\times10^{-8}\times(6000)^4=\boxed{7.35\times10^{7}\ {\rm W\,m^{-2}}}
+\]
+$T=\Teff$ se cumple en $\boxed{\tau=2/3}$, la fotosfera: $T^4(2/3)=\frac34\Teff^4\cdot\frac43=\Teff^4$. Es también la profundidad de la que sale el flujo ($F=\pi S(2/3)$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Si tienes que elegir tres preguntas de la Sección B]
+B5 y B1 son casi directas con el formulario. B4 y B2 son cuentas sin trampas. B3 es la más larga, por la Saha logarítmica: suma los términos con cuidado y recuerda que $\log(U_{II}/U_I)=0$ cuando el cociente vale 1.
+\end{nota}
+
+\end{document}

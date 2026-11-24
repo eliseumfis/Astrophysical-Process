@@ -30,7 +30,7 @@ Para usar una línea en la ecuación de transferencia hacen falta $\alpha_\nu$ y
 \end{idea}
 
 \begin{clave}
-\textbf{Para el examen:} $E_n=-13.6/n^2$ eV; $E_{\rm ion}=13.6$ eV, $E_2=10.2$ eV; $R_H=1.097\times10^7$ m$^{-1}$; Inglis--Teller $\log N_e=23.26-7.5\log n_{\max}$; $A_{21}=6.670\times10^{15}(g_1/g_2)f_{12}/\lambda_{\rm\AA}^2$; vida $\tau=1/\sum A_j$; factor estimulado $1-e^{-h\nu/kT}$ con $hc/k=1.4388\times10^4\,\mu$m\,K; Saha logarítmica $\log\frac{N_{r+1}}{N_r}=-\frac{5040E_{\rm ion}}{T}+\frac52\log T-\log P_e-0.176+\log\frac{U_{r+1}}{U_r}$.
+\textbf{Para el examen:} $E_n=-13.6/n^2$ eV; $E_{\rm ion}=13.6$ eV, $E_2=10.2$ eV; $R_H=1.097\times10^7$ m$^{-1}=1.097\times10^{-3}$ \AA$^{-1}$; Inglis--Teller $\log N_e=23.26-7.5\log n_{\max}$; $A_{21}=6.670\times10^{15}(g_1/g_2)f_{12}/\lambda_{\rm\AA}^2$; vida $\tau=1/\sum A_j$; factor estimulado $1-e^{-h\nu/kT}$ con $hc/k=1.4388\times10^4\,\mu$m\,K; Saha logarítmica $\log\frac{N_{r+1}}{N_r}=-\frac{5040E_{\rm ion}}{T}+\frac52\log T-\log P_e-0.176+\log\frac{U_{r+1}}{U_r}$.
 \end{clave}
 
 %======================================================================
@@ -54,8 +54,11 @@ Estructura fina ($\sim\alpha^2$Ry, $\alpha\approx1/137$) y la hiperfina rompen l
 
 \paragraph{Fórmula de Rydberg y series.} $\Delta E=13.6\big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\big)$ eV $=hc/\lambda$:
 \begin{equation}
-\boxed{\frac1\lambda=R_H\Big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\Big),\qquad R_H=\frac{\rm Ry}{hc}=1.097\times10^7\ {\rm m^{-1}}}
+\boxed{\frac1\lambda=R_H\Big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\Big),\qquad R_H=\frac{\rm Ry}{hc}=1.097\times10^7\ {\rm m^{-1}}=1.097\times10^{-3}\ \text{\AA}^{-1}}
 \end{equation}
+\begin{nota}[Atajo del formulario oficial]
+Con $R_H=1.097\times10^{-3}$ \AA$^{-1}$ la longitud de onda sale directamente en \AA, sin convertir desde metros. Ejemplo: Ly$\alpha$, $\frac1\lambda=1.097\times10^{-3}\times\frac34=8.228\times10^{-4}$ \AA$^{-1}\Rightarrow\lambda=1215$ \AA.
+\end{nota}
 \begin{itemize}
   \item \textbf{Lyman} ($n_1=1$): UV, Ly$\alpha$ 121.6 nm; sólo desde el espacio.
   \item \textbf{Balmer} ($n_1=2$): visible. H$\alpha$ 656.3, H$\beta$ 486.1, H$\gamma$ 434.0 nm; límite $4/R_H=364.6$ nm. Es la única serie en el visible: por eso el H domina los espectros ópticos.
@@ -195,9 +198,9 @@ O & $>3\times10^4$ & He\,II $\lambda$4686: nivel inferior a 48.4 eV de He$^+$; m
 B & $10^4$--$3\times10^4$ & He\,I $\lambda$4471: nivel a 20.96 eV; máximo $\sim15\,300$ K\\
 A & 7500--$10^4$ & Balmer, máximo 9520 K; metales aún ionizados\\
 F & 6000--7500 & H se debilita; suben Ca\,II y metales\\
-G & 5300--6000 & Ca\,II H y K dominantes (desde el fundamental de Ca\,II); metales neutros\\
-K & 3900--5300 & metales neutros (Fe\,I, $E_{\rm ion}=7.9$ eV), Ca\,I\\
-M & $<3900$ & bandas de TiO ($D_0=6.87$ eV); casi nada de H en $n=2$\\
+G & 5200--6000 & Ca\,II H y K dominantes (desde el fundamental de Ca\,II); metales neutros\\
+K & 3700--5200 & metales neutros (Fe\,I, $E_{\rm ion}=7.9$ eV), Ca\,I\\
+M & $\lesssim3700$ & bandas de TiO ($D_0=6.87$ eV); casi nada de H en $n=2$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -215,7 +218,9 @@ M & $<3900$ & bandas de TiO ($D_0=6.87$ eV); casi nada de H en $n=2$\\
 \begin{formula}{Átomo de hidrógeno (Clase 7)}
 \begin{tabular}{@{}ll@{}}
 Bohr & $E_n=-13.6Z^2/n^2$ eV;\quad $r_n=a_0n^2/Z$, $a_0=0.529$ \AA;\quad $g_n=2n^2$\\
-Rydberg & $1/\lambda=R_H(1/n_1^2-1/n_2^2)$, $R_H=1.097\times10^7$ m$^{-1}$\\
+Rydberg & $1/\lambda=R_H(1/n_1^2-1/n_2^2)$, $R_H=1.097\times10^7$ m$^{-1}=1.097\times10^{-3}$ \AA$^{-1}$\\
+Secuencia (oficial) & O $\gtrsim30\,000$, B 10\,000--30\,000, A 7500--10\,000, F 6000--7500,\\
+ & G 5200--6000, K 3700--5200, M $\lesssim3700$ K\\
 Series & Lyman $n_1=1$ (UV); Balmer $n_1=2$ (visible, límite 364.6 nm);\\
  & Paschen $n_1=3$ (IR)\\
 Energías clave & $E_{\rm ion}=13.6$ eV, $E_2=10.2$ eV, $E_3-E_1=12.09$ eV;\ He\,II: 54.4 eV\\
