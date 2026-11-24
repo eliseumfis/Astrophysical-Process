@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Tema 2 --- Atmósfera gris, Eddington--Barbier y oscurecimiento al limbo (Clases 4--5)}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Tema 2}{Atmósfera gris, Eddington--Barbier y oscurecimiento al limbo}{Clases 4 y 5: equilibrio radiativo, aproximación gris, ecuaciones de momentos, aproximación de Eddington y de dos flujos, $T^4(\tau)=\frac34T_{\rm ef}^4(\tau+\frac23)$, función de Hopf, estructura de presión y $\log g$; relaciones de Eddington--Barbier, función de contribución, oscurecimiento al limbo gris y real, tránsitos de exoplanetas e interferometría (Böhm-Vitense caps.~5--6 y 9; R\&L \S1.4 y \S1.8).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el tema en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+En ETL la función fuente es $B_\nu(T)$, así que \textbf{todo el espectro se sigue de una sola función: $T(\tau)$}. La Clase 4 la obtiene; la Clase 5 lee la luz que sale.
+\begin{enumerate}
+  \item \textbf{Equilibrio radiativo:} el flujo $F=\sigma T_{\rm ef}^4$ es el mismo a toda profundidad. Con opacidad gris ($\kappa_\nu=\kappa$) eso es $J=S$.
+  \item \textbf{Momentos} de $\mu\,\dd I/\dd\tau=I-S$: $\dd H/\dd\tau=J-S=0$ (así que $H$ es constante) y $\dd K/\dd\tau=H$.
+  \item \textbf{Cierre de Eddington} $K=J/3$ y \textbf{condición de superficie} $J(0)=2H$ (dos flujos, nada entra desde afuera):
+  \[
+  \boxed{T^4(\tau)=\tfrac34T_{\rm ef}^4\big(\tau+\tfrac23\big)}\quad\Rightarrow\quad T(\tfrac23)=T_{\rm ef},\quad T(0)=2^{-1/4}T_{\rm ef}\approx0.84\,T_{\rm ef}.
+  \]
+  \item \textbf{Presión:} el equilibrio hidrostático da $\dd P/\dd\tau=g/\kappa$, $P(\frac23)\approx2g/3\kappa$. Una atmósfera modelo queda fijada por \textbf{dos números}, $T_{\rm ef}$ y $\log g$.
+  \item \textbf{Luz emergente:} con $S(\tau)=a+b\tau$ (lineal), la solución formal da exactamente
+  \[
+  \boxed{I(0,\mu)=S(\tau=\mu)},\qquad\boxed{F=\pi S(\tau=\tfrac23)},\qquad \frac{I(\mu)}{I(1)}=\frac{2+3\mu}{5}=0.4+0.6\mu .
+  \]
+\end{enumerate}
+\textbf{Lectura física:} el flujo se forma en $\tau=2/3$, donde $T=T_{\rm ef}$; por eso $T_{\rm ef}$ es la temperatura real de la capa que vemos. El limbo es oscuro porque allí se ve una capa más alta y más fría: el oscurecimiento al limbo \emph{mide el gradiente de temperatura}.
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $T^4=\frac34T_{\rm ef}^4(\tau+\frac23)$; $T(0)=0.841\,T_{\rm ef}$; $I(0,\mu)=S(\mu)$; $F=\pi S(2/3)$; $I(\mu)/I(1)=1-u(1-\mu)$ con $u=0.6$; $\mu=\sqrt{1-(r/R)^2}$; profundidad de tránsito $\delta=(R_p/R_\star)^2$; $P(2/3)\approx2g/3\kappa$.
+\end{clave}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.7\textwidth]{fig2_Tgris.pdf}
+\caption{Estructura de temperatura de la atmósfera gris: aproximación de Eddington (continua) y solución exacta con la función de Hopf (a trazos, ajuste $q(\tau)\approx0.7104-0.1331e^{-3.4488\tau}$). Difieren como mucho un $\sim4\%$, en la superficie.}
+\end{figure}
+
+%======================================================================
+\section{Resumen por clase}
+%======================================================================
+\subsection{Clase 4: la atmósfera gris}
+\paragraph{Por qué $T(\tau)$.} Una estrella es opaca casi en todas partes (del centro a la superficie $\tau\sim10^{11}$); la energía sale por caminata aleatoria. Cuando $\tau\to1$ un fotón puede escapar sin volver a ser absorbido: esa región es la \textbf{atmósfera}, y su capa $\tau=2/3$ es la \textbf{fotosfera}. En ETL, $S_\nu=B_\nu(T)$, así que conocer $T(\tau)$ es conocer el espectro; añadiendo el equilibrio hidrostático se obtiene $P(\tau)$, que fija la densidad y la ionización.
+
+\paragraph{Equilibrio radiativo.} Estado estacionario: cada capa recibe, emite y transmite energía sin cambiar de temperatura, y en la atmósfera la energía la lleva la radiación:
+\begin{equation}
+F=\sigma T_{\rm ef}^4=\text{constante con la profundidad}\iff\int\kappa_\nu J_\nu\dd\nu=\int\kappa_\nu S_\nu\dd\nu .
+\end{equation}
+
+\paragraph{Aproximación gris.} $\kappa_\nu=\kappa$ independiente de la frecuencia (la justifica la media de Rosseland, Tema 3). Entonces $\tau$ es la misma a toda frecuencia, se integra en $\nu$ y se trabaja con $I=\int I_\nu\dd\nu$, $J$, $H$, $K$, y
+\begin{equation}
+S=\int B_\nu(T)\dd\nu=\frac{\sigma}{\pi}T^4,\qquad \boxed{J=S}\quad\text{(equilibrio radiativo gris)}.
+\end{equation}
+
+\paragraph{Ecuación de transferencia plano-paralela.} Con la profundidad óptica vertical medida hacia adentro, $\dd\tau=-\kappa\rho\,\dd z$, y $\dd\tau_{\rm rayo}=-\dd\tau/\mu$:
+\begin{equation}
+\mu\frac{\dd I}{\dd\tau}=I-S .
+\end{equation}
+
+\paragraph{Ecuaciones de momentos.} Multiplicando por $\frac12$ e integrando en $\mu\in[-1,1]$ ($S$ isótropa sale de la integral), y luego por $\frac12\mu$ (con $\int\mu\,\dd\mu=0$):
+\begin{equation}
+\boxed{\frac{\dd H}{\dd\tau}=J-S,\qquad\frac{\dd K}{\dd\tau}=H}
+\end{equation}
+En el caso gris $J=S$, así que $\dd H/\dd\tau=0$ y, con $F=4\pi H$,
+\begin{equation}
+H=\frac{\sigma T_{\rm ef}^4}{4\pi}=\text{constante}.
+\end{equation}
+Queda $\dd K/\dd\tau=H$: una ecuación para dos incógnitas ($K$ y $J$), así que hace falta un cierre.
+
+\paragraph{Aproximación de Eddington y dos flujos.} En lo profundo el campo es isótropo y $K=J/3$ exactamente; se supone válido en toda la atmósfera:
+\begin{equation}
+\boxed{K=\tfrac13J}\qquad\text{(aproximación de Eddington)}.
+\end{equation}
+Modelo de dos flujos: $I=I^+$ para $\mu>0$, $I=I^-$ para $\mu<0$, uniformes en cada hemisferio. Con $\int_0^1\dd\mu=1$, $\int_0^1\mu\,\dd\mu=\frac12$, $\int_0^1\mu^2\dd\mu=\frac13$:
+\begin{equation}
+J=\tfrac12(I^++I^-),\qquad H=\tfrac14(I^+-I^-),\qquad K=\tfrac16(I^++I^-)=\tfrac13J .
+\end{equation}
+En la superficie nada entra desde afuera, $I^-(0)=0$, así que $J(0)=\frac12I^+$ y $H(0)=\frac14I^+$:
+\begin{equation}
+\boxed{J(0)=2H}
+\end{equation}
+
+\paragraph{Derivación de $T(\tau)$.}
+\begin{enumerate}
+  \item Integrar $\dd K/\dd\tau=H$ con $H$ constante: $K=H\tau+C$.
+  \item Eddington: $J=3K=3H\tau+3C$.
+  \item Superficie $J(0)=2H\Rightarrow C=\frac23H$, así que $J=3H\big(\tau+\frac23\big)$.
+  \item Equilibrio radiativo $J=S=\frac{\sigma}{\pi}T^4$ y $H=\frac{\sigma T_{\rm ef}^4}{4\pi}$: $\frac{\sigma}{\pi}T^4=\frac{3\sigma T_{\rm ef}^4}{4\pi}\big(\tau+\frac23\big)$.
+\end{enumerate}
+\begin{equation}
+\boxed{T^4(\tau)=\frac34T_{\rm ef}^4\Big(\tau+\frac23\Big)}
+\end{equation}
+
+\paragraph{Lectura del resultado.}
+\begin{itemize}
+  \item \textbf{Fotosfera:} $T(\frac23)=T_{\rm ef}$. La $T_{\rm ef}$, definida contablemente por $F=\sigma T_{\rm ef}^4$, es la temperatura real del gas en $\tau=2/3$.
+  \item \textbf{Superficie finita:} $T(0)=2^{-1/4}T_{\rm ef}\approx0.841\,T_{\rm ef}$. Lo alto de la atmósfera no está frío: lo calienta la radiación que sube.
+  \item \textbf{$T$ sube hacia adentro} $\Rightarrow$ $S=B(T)$ sube hacia adentro $\Rightarrow$ gas frío sobre fuente caliente: \textbf{líneas de absorción} (Tema 1).
+  \item Sol: $T(0)\approx4854$ K y $T(2/3)=5772$ K: las capas visibles abarcan sólo unos 900 K. Gas a $2T_{\rm ef}$: $16=\frac34(\tau+\frac23)\Rightarrow\tau\approx20.7$.
+\end{itemize}
+
+\paragraph{Precisión: la función de Hopf.} La solución gris exacta (Hopf, Milne) es $T^4=\frac34T_{\rm ef}^4[\tau+q(\tau)]$, con $q(0)=1/\sqrt3=0.577$ y $q(\infty)=0.7104$. El $2/3$ de Eddington queda en medio: error $<1\%$ en profundidad y $\sim4\%$ en la superficie (donde el campo es menos isótropo).
+
+\paragraph{Estructura de presión.} Equilibrio hidrostático $\dd P/\dd r=-\rho g$ con $g=GM/R^2$ constante en la capa delgada; dividiendo por $\dd\tau/\dd r=-\kappa\rho$:
+\begin{equation}
+\boxed{\frac{\dd P}{\dd\tau}=\frac{g}{\kappa}}\quad\Rightarrow\quad P(\tau)=\frac{g}{\kappa}\tau\ \ (\kappa\ \text{gris},\ P(0)\approx0),\qquad P\big(\tfrac23\big)\approx\frac{2g}{3\kappa}.
+\end{equation}
+Mayor $g$ (estrella compacta) $\Rightarrow$ mayor presión fotosférica; mayor $\kappa$ $\Rightarrow$ menor (la misma $\tau$ se alcanza más arriba). Sol: $g=274$ m\,s$^{-2}$, $\kappa\sim0.03$ m$^2$kg$^{-1}$ $\Rightarrow P(\frac23)\approx6\times10^3$ Pa (unos pocos por ciento de una atmósfera terrestre).
+\textbf{$\log g$ (cgs) es el segundo parámetro}: Sol 4.44, gigante roja 1--2, enana blanca $\approx8$. Controla la densidad electrónica, y con ella el balance de ionización (Saha) y el ensanchamiento por presión: es la base de la \emph{clase de luminosidad}.
+
+\paragraph{Primera atmósfera modelo.} $T(\tau)$ y $P(\tau)$, dados $(T_{\rm ef},\log g)$, más $S=B(T)$ y la solución formal, predicen el espectro. Los modelos reales (ATLAS, MARCS, PHOENIX) quitan la hipótesis gris pero conservan el esqueleto. Además, $S(\tau)=\frac{\sigma}{\pi}T^4$ resulta \textbf{lineal} en $\tau$:
+\begin{equation}
+S(\tau)=\frac{3F}{4\pi}\Big(\tau+\frac23\Big)=a+b\tau,\qquad a=\frac{F}{2\pi},\quad b=\frac{3F}{4\pi},\quad\frac ba=\frac32 .
+\end{equation}
+
+\subsection{Clase 5: la radiación emergente y el oscurecimiento hacia el limbo}
+\paragraph{¿De qué profundidad viene la luz?} Solución formal hacia afuera en la superficie, a ángulo $\mu$:
+\begin{equation}
+I(0,\mu)=\int_0^\infty S(\tau)\,e^{-\tau/\mu}\frac{\dd\tau}{\mu}.
+\end{equation}
+Es un promedio de $S$ pesado por la \textbf{función de contribución} $C(\tau)=e^{-\tau/\mu}/\mu$, normalizada ($\int C\dd\tau=1$) y con profundidad media $\avg\tau=\mu$. Centro del disco ($\mu=1$): se ve en promedio hasta $\tau=1$; limbo ($\mu\to0$): capas someras y frías.
+
+\paragraph{Eddington--Barbier.} Con $S=a+b\tau$ y $\int_0^\infty e^{-\tau/\mu}\frac{\dd\tau}{\mu}=1$, $\int_0^\infty\tau e^{-\tau/\mu}\frac{\dd\tau}{\mu}=\mu$:
+\begin{equation}
+\boxed{I(0,\mu)=a+b\mu=S(\tau=\mu)}
+\end{equation}
+Exacto para $S$ lineal; para $S(\tau)$ general es la aproximación de orden dominante. Integrando sobre el hemisferio exterior:
+\begin{equation}
+F=2\pi\int_0^1(a+b\mu)\mu\,\dd\mu=2\pi\Big(\frac a2+\frac b3\Big)=\pi\Big(a+\frac23b\Big)\quad\Rightarrow\quad\boxed{F=\pi S\big(\tau=\tfrac23\big)}
+\end{equation}
+El $2/3$ sale del peso $\mu$ del flujo: $\int_0^1\mu^2\dd\mu\big/\int_0^1\mu\,\dd\mu=\frac{1/3}{1/2}=\frac23$. (Ojo: el ``flujo astrofísico'' de Böhm-Vitense es $F/\pi$.) Junto con $T(\frac23)=T_{\rm ef}$: \textbf{la temperatura efectiva es la temperatura de la capa cuya luz vemos}.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig2_limbo.pdf}
+\caption{Izquierda: función de contribución para tres ángulos; su profundidad media es $\mu$. Derecha: ley gris $0.4+0.6\mu$ y, a trazos, $B_\lambda(T(\tau=\mu))$ en la misma atmósfera gris a cuatro longitudes de onda: sólo por la sensibilidad de Planck a $T$, el azul se oscurece más que el rojo.}
+\end{figure}
+
+\paragraph{Oscurecimiento al limbo.} Un punto al radio proyectado $r$ se ve con $\sin\theta=r/R$, así que $\mu=\sqrt{1-(r/R)^2}$ (centro $\mu=1$, limbo $\mu\to0$). Dividiendo por el centro y con $b/a=3/2$:
+\begin{equation}
+\boxed{\frac{I(\mu)}{I(1)}=\frac{a+b\mu}{a+b}=\frac{2+3\mu}{5}=0.4+0.6\mu=1-u(1-\mu),\quad u=0.6}
+\end{equation}
+El limbo extremo cae a 0.4 del brillo central. \textbf{Sólo hay oscurecimiento si $b\neq0$}: una atmósfera isoterma daría un disco uniforme. Es una medida directa de $\dd T/\dd\tau$. Ejemplo: $r=0.8R_\odot\Rightarrow\mu=0.6$, $I/I(1)=0.76$, luz formada en $\tau\approx0.6$.
+
+\paragraph{Gris frente a real.} $u=0.6$ es bolométrico y ajusta al Sol en el verde. Depende de $\lambda$ por dos razones que actúan en el mismo sentido: (1) a una frecuencia $I_\nu=B_\nu(T(\tau=\mu))$ y la sensibilidad $\dd\ln B_\nu/\dd\ln T=\frac{xe^x}{e^x-1}$ ($x=h\nu/kT$) crece hacia el azul (ocurre incluso en una atmósfera gris); (2) la atmósfera real no es gris, así que $\tau_\nu=2/3$ cae a distinta profundidad física en cada color. Resultado: azul más oscurecido ($u\to0.8$), rojo menos ($u\to0.5$). Medido en el Sol (Böhm-Vitense): en el limbo, el violeta cae al 14\% y el IR (2\,$\mu$m) sólo al 73\%.
+
+\paragraph{Historia.} Schwarzschild (1906) comparó el perfil centro--limbo con un modelo convectivo (adiabático) y uno radiativo: sólo el radiativo ($\approx0.4+0.6\mu$) ajustaba. Así se estableció que las capas externas del Sol transportan la energía por radiación.
+
+\paragraph{Tránsitos de exoplanetas.} Profundidad para una estrella de brillo uniforme:
+\begin{equation}
+\delta=\Big(\frac{R_p}{R_\star}\Big)^2 .
+\end{equation}
+Con oscurecimiento al limbo el fondo de la curva es \emph{redondeado}: a mitad del tránsito el planeta tapa la zona brillante del centro, cerca de la entrada y la salida tapa limbo tenue. Usar coeficientes equivocados sesga $R_p$ unos pocos por ciento (y la densidad del planeta el triple). Kepler y TESS usan la ley cuadrática $I/I(1)=1-u_1(1-\mu)-u_2(1-\mu)^2$ con coeficientes de modelos no grises (Claret). Júpiter caliente ($R_p/R_\star\approx0.12$): $\delta\approx1.4\%$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.66\textwidth]{fig2_transito.pdf}
+\caption{Curvas de luz de un planeta con $R_p/R_\star=0.1$ que cruza el centro del disco, para tres coeficientes de oscurecimiento. Con $u=0$ el fondo es plano y la profundidad es $(R_p/R_\star)^2=1\%$; al crecer $u$ el centro se hace más profundo y los bordes menos.}
+\end{figure}
+
+\paragraph{Interferometría.} CHARA y VLTI resuelven discos estelares, pero devuelven primero un diámetro de \emph{disco uniforme}; el diámetro verdadero (y de ahí $R$ y $T_{\rm ef}$) exige una corrección de unos pocos por ciento calculada con $I(\mu)$.
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Atmósfera gris (Clase 4)}
+\begin{tabular}{@{}ll@{}}
+Equilibrio radiativo & $F=\sigma T_{\rm ef}^4$ constante;\quad gris: $J=S=\frac{\sigma}{\pi}T^4$\\
+Transferencia & $\mu\,\dd I/\dd\tau=I-S$,\quad $\dd\tau=-\kappa\rho\,\dd z$\\
+Momentos & $\dd H/\dd\tau=J-S$,\quad $\dd K/\dd\tau=H$;\quad $H=\sigma T_{\rm ef}^4/4\pi$\\
+Dos flujos & $J=\frac12(I^++I^-)$, $H=\frac14(I^+-I^-)$, $K=\frac13J$;\quad $J(0)=2H$\\
+Eddington & $K=J/3$\\
+Temperatura & $T^4=\frac34T_{\rm ef}^4(\tau+\frac23)$;\quad $T(\frac23)=T_{\rm ef}$;\quad $T(0)=2^{-1/4}T_{\rm ef}=0.841\,T_{\rm ef}$\\
+Hopf & $T^4=\frac34T_{\rm ef}^4[\tau+q(\tau)]$, $q$: $0.577\to0.7104$\\
+Presión & $\dd P/\dd\tau=g/\kappa$;\quad $P(\tau)=g\tau/\kappa$;\quad $P(\frac23)\approx2g/3\kappa$\\
+Función fuente & $S=a+b\tau$, $a=F/2\pi$, $b=3F/4\pi$, $b/a=3/2$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Radiación emergente (Clase 5)}
+\begin{tabular}{@{}ll@{}}
+Solución formal & $I(0,\mu)=\int_0^\infty S(\tau)e^{-\tau/\mu}\dd\tau/\mu$;\quad $\avg\tau=\mu$\\
+Eddington--Barbier & $I(0,\mu)=S(\tau=\mu)$;\quad $F=\pi S(\tau=\frac23)$\\
+Geometría del disco & $\mu=\cos\theta=\sqrt{1-(r/R)^2}$\\
+Limbo (gris) & $I(\mu)/I(1)=(2+3\mu)/5=0.4+0.6\mu=1-u(1-\mu)$, $u=0.6$\\
+Ley cuadrática & $I/I(1)=1-u_1(1-\mu)-u_2(1-\mu)^2$\\
+Tránsito & $\delta=(R_p/R_\star)^2$;\quad $R_J=7.15\times10^7$ m
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1, 2 y 9 son la Hoja de Problemas 2 (P1, P2 y P4); los 3--5 son del examen de práctica; el resto son problemas propuestos en las clases.
+
+\begin{ejercicio}{(Hoja 2, P1) Dos flujos y la temperatura superficial}
+Con el campo de dos flujos verifique $J=\frac12(I^++I^-)$, $H=\frac14(I^+-I^-)$ y $K=\frac13J$, y de ahí $J(0)=2H$. Muestre que $T(0)=2^{-1/4}T_{\rm ef}$ y explique por qué la superficie está más fría que $T_{\rm ef}$.
+\begin{solucion}
+$J=\frac12\big[\int_{-1}^0I^-\dd\mu+\int_0^1I^+\dd\mu\big]=\frac12(I^-+I^+)$. $H=\frac12\big[I^-\int_{-1}^0\mu\,\dd\mu+I^+\int_0^1\mu\,\dd\mu\big]=\frac12\big[-\frac12I^-+\frac12I^+\big]=\frac14(I^+-I^-)$. $K=\frac12\cdot\frac13(I^-+I^+)=\frac16(I^++I^-)=\frac13J$.
+En la superficie $I^-=0$: $J(0)=\frac12I^+=2\cdot\frac14I^+=\boxed{2H}$.
+De $J=3H(\tau+\frac23)$ en $\tau=0$: $J(0)=2H$; con $J=\frac{\sigma}{\pi}T^4$ y $H=\frac{\sigma T_{\rm ef}^4}{4\pi}$: $\frac{\sigma}{\pi}T(0)^4=\frac{\sigma T_{\rm ef}^4}{2\pi}\Rightarrow\boxed{T(0)=2^{-1/4}T_{\rm ef}=0.841\,T_{\rm ef}}$.
+\textbf{Por qué es más fría:} en la superficie sólo llega radiación desde abajo (medio cielo vacío), así que $J$ es la mitad de lo que sería en un campo isótropo con el mismo $I^+$; en equilibrio radiativo $S=J$, y con menos calentamiento el gas está más frío. $T_{\rm ef}$ se alcanza más abajo, en $\tau=2/3$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 2, P2) Eddington--Barbier en flujo}
+Deduzca $F=\pi S(\tau=2/3)$ de $F=2\pi\int_0^1I(0,\mu)\mu\,\dd\mu$ con $I=a+b\mu$. ¿De dónde sale el $2/3$? ¿Por qué la forma en intensidad elige otra profundidad, y cuál se aplica a una estrella no resuelta?
+\begin{solucion}
+$F=2\pi\big[a\int_0^1\mu\,\dd\mu+b\int_0^1\mu^2\dd\mu\big]=2\pi\big(\frac a2+\frac b3\big)=\pi\big(a+\frac23b\big)=\boxed{\pi S(\frac23)}$.
+El $2/3$ es la profundidad $\avg\tau=\mu$ promediada con el peso $\mu$ del flujo (proyección del área): $\frac{\int\mu\cdot\mu\,\dd\mu}{\int\mu\,\dd\mu}=\frac{1/3}{1/2}=\frac23$. La forma en intensidad describe \emph{un solo rayo} a ángulo $\mu$, que penetra hasta $\tau=\mu$; el flujo suma todos los rayos del hemisferio. Una estrella \textbf{no resuelta} sólo da flujo (todo el disco a la vez), así que se aplica $F=\pi S(2/3)$; la forma en intensidad se usa cuando el disco se resuelve (Sol, interferometría).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A4) Eddington--Barbier en intensidad}
+Con $S(\tau)=2.0+1.5\tau$, calcule $I(0,\mu=0.5)$.
+\begin{solucion}
+$I(0,0.5)=S(\tau=0.5)=2.0+1.5\times0.5=\boxed{2.75}$ (en las unidades de $S$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A8) Temperatura en lo alto de la atmósfera}
+Atmósfera gris con $T_{\rm ef}=5772$ K. Calcule $T(0)$ y diga si es mayor o menor que $T_{\rm ef}$.
+\begin{solucion}
+$T(0)=2^{-1/4}\times5772=0.8409\times5772=\boxed{4854\ {\rm K}}$: \textbf{más fría} que $T_{\rm ef}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B2) La atmósfera gris del Sol}
+Con $T_{\rm ef}=5772$ K: (a) $T(\tau=1)$; (b) el flujo emergente; (c) $T(\tau=2/3)$, comentario, y nombre de la aproximación.
+\begin{solucion}
+\textbf{(a)} $T(1)=5772\big[\frac34(1+\frac23)\big]^{1/4}=5772\times1.25^{1/4}=5772\times1.057=\boxed{6103\ {\rm K}}$.
+\textbf{(b)} $F=\sigma T_{\rm ef}^4=5.670\times10^{-8}\times5772^4=\boxed{6.29\times10^7\ {\rm W\,m^{-2}}}$.
+\textbf{(c)} $T(\frac23)=5772\big[\frac34\cdot\frac43\big]^{1/4}=\boxed{5772\ {\rm K}}=T_{\rm ef}$: es la fotosfera, la capa de la que sale el flujo ($F=\pi S(2/3)$). La ley viene de la \textbf{aproximación de Eddington} ($K=J/3$, campo de dos flujos).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 4) Una estrella A}
+Una estrella A tiene $T_{\rm ef}=9000$ K. Halle su temperatura superficial y la de su fotosfera.
+\begin{solucion}
+$T(0)=0.841\times9000=\boxed{7568\ {\rm K}}$; $T(\frac23)=\boxed{9000\ {\rm K}}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 5) Un punto del disco solar}
+Un punto sin manchas está en $r=0.5R_\odot$. Halle $\mu$, su brillo relativo al centro y la profundidad óptica de la que sale su luz.
+\begin{solucion}
+$\mu=\sqrt{1-0.5^2}=\boxed{0.866}$. $I/I(1)=0.4+0.6\times0.866=\boxed{0.920}$ (8\% más tenue que el centro). Por Eddington--Barbier su luz sale de $\boxed{\tau\approx0.87}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 5) Radio de un planeta en tránsito}
+Un tránsito tiene $\delta=0.01$ en una estrella de $R_\star=1.1R_\odot$. Halle $R_p$ en radios de Júpiter.
+\begin{solucion}
+$R_p=\sqrt{\delta}\,R_\star=0.1\times1.1\times6.96\times10^8=7.66\times10^7$ m $=\boxed{1.07\,R_J}$. (Con oscurecimiento al limbo la profundidad a mitad del tránsito es algo mayor que $(R_p/R_\star)^2$; ignorarlo sobreestima $R_p$.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 2, P4 / Clase 4) Enana frente a gigante}
+Dos estrellas con $T_{\rm ef}\approx5000$ K y la misma opacidad fotosférica difieren en $\log g$ en 3 dex. ¿En qué factor difieren sus presiones fotosféricas? ¿Cuál tiene mayor densidad electrónica? ¿Cuál tiene mayor opacidad por H$^-$ ($\kappa_{\rm H^-}\propto\rho^{1/2}T^9$)?
+\begin{solucion}
+$P(\frac23)\approx2g/3\kappa\propto g$ con $\kappa$ igual: $P_{\rm enana}/P_{\rm gigante}=\boxed{10^3}$. A la misma $T$, $\rho\propto P$, así que la enana es $10^3$ veces más densa. A 5000 K el H está neutro y los electrones vienen de metales casi totalmente ionizados, así que $N_e\propto\rho$: \textbf{la enana} tiene $\sim10^3$ veces más electrones. El H$^-$ necesita H neutro y electrones libres; con $\kappa_{\rm H^-}\propto\rho^{1/2}T^9$ a igual $T$: $\kappa_{\rm enana}/\kappa_{\rm gigante}=(10^3)^{1/2}\approx\boxed{32}$, mayor en la \textbf{enana}. (Hay una tensión con el enunciado, que supuso $\kappa$ igual: es la aproximación de primer paso.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 5, $\star$) Por qué el limbo es más oscuro en el azul}
+Usando $B_\nu(T)$, argumente por qué el oscurecimiento al limbo es más fuerte en el azul.
+\begin{solucion}
+El centro muestra la capa $\tau\approx1$ y el limbo una capa más fría; el contraste es $B_\nu(T_{\rm limbo})/B_\nu(T_{\rm centro})$. Para un $\delta T/T$ dado, $\delta\ln B_\nu=\frac{\dd\ln B_\nu}{\dd\ln T}\frac{\delta T}{T}$ con $\frac{\dd\ln B_\nu}{\dd\ln T}=\frac{xe^x}{e^x-1}$, $x=\frac{h\nu}{kT}$. En Wien ($x\gg1$) esto vale $\approx x$ (grande); en RJ ($x\ll1$) vale $\approx1$. A 5772 K: $x=6.2$ a 0.4\,$\mu$m da sensibilidad 6.2, y a 0.8\,$\mu$m da 3.3. El mismo gradiente de $T$ produce más contraste en el azul.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Presión fotosférica del Sol y de una gigante}
+Con $g_\odot=274$ m\,s$^{-2}$ y $\kappa\sim0.03$ m$^2$kg$^{-1}$, estime $P(2/3)$. ¿Y para una gigante de igual $T_{\rm ef}$ y $\log g=1.5$?
+\begin{solucion}
+$P(\frac23)\approx\frac23\cdot\frac{274}{0.03}=\boxed{6\times10^3\ {\rm Pa}}$. La gigante tiene $g$ menor en $10^{4.44-1.5}\approx10^{2.9}\approx900$, así que $P\sim\boxed{7\ {\rm Pa}}$, unas $10^3$ veces menor. Esa diferencia queda impresa en la ionización y en las alas de las líneas: es lo que lee la clase de luminosidad.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Poner $T(0)=T_{\rm ef}$: la superficie está a $0.84\,T_{\rm ef}$; $T_{\rm ef}$ está en $\tau=2/3$.
+\item Confundir las dos formas de Eddington--Barbier: un rayo ve $\tau=\mu$; el flujo ve $\tau=2/3$.
+\item Usar $\mu=r/R$ en vez de $\mu=\sqrt{1-(r/R)^2}$.
+\item Olvidar que $S=\frac{\sigma}{\pi}T^4$ (integrada en frecuencia), no $\sigma T^4$.
+\item Decir que el oscurecimiento al limbo se debe a que ``el limbo está más lejos'': se debe al gradiente de temperatura; una atmósfera isoterma no lo tendría.
+\item Pensar que la aproximación gris o la de Eddington son exactas: Eddington falla $\sim4\%$ en la superficie; gris ignora que $\tau_\nu$ cambia con el color.
+\item Escribir $P\propto1/g$: en $P(\frac23)\approx2g/3\kappa$, mayor gravedad da \emph{mayor} presión.
+\end{itemize}
+\end{nota}
+
+\end{document}

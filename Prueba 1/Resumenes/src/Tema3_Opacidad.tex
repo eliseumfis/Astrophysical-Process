@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Tema 3 --- Fuentes de opacidad y media de Rosseland (Clase 6)}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Tema 3}{Fuentes de opacidad y la media de Rosseland}{Clase 6: procesos ligado-ligado, ligado-libre, libre-libre, dispersión, moléculas y polvo; el ion H$^-$; sección eficaz de Thomson y $\kappa_{es}$; ley de Kramers; media de Rosseland y difusión radiativa; media de Planck; qué opacidad domina en cada estrella; zonas de ionización parcial y mecanismo $\kappa$ (Böhm-Vitense caps.~7--8; R\&L \S1.7--1.8, \S3.4, \S5.1--5.3).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el tema en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+Los Temas 1 y 2 usaron $\kappa_\nu$ como dato. Este tema dice de dónde sale y cómo reducirla a un solo número.
+\begin{enumerate}
+  \item \textbf{Seis procesos}, nombrados por el estado del electrón antes y después: \emph{ligado-ligado} (líneas), \emph{ligado-libre} (fotoionización, bordes con $\kappa\propto\nu^{-3}$ encima), \emph{libre-libre} (bremsstrahlung inverso, $\propto\rho^2$ por volumen, sin umbral), \emph{dispersión} (Thomson, gris; Rayleigh $\propto\lambda^{-4}$), \emph{moléculas} ($T\lesssim4000$ K, bandas) y \emph{polvo} ($T\lesssim1500$ K).
+  \item \textbf{Thomson:} $\sigma_T=\frac{8\pi}{3}r_e^2=6.65\times10^{-29}$ m$^2$, independiente de la frecuencia. Para gas ionizado, $\kappa_{es}=0.02(1+X)$ m$^2$kg$^{-1}$: el \emph{suelo} de la opacidad.
+  \item \textbf{Kramers:} la absorción continua (ligado-libre + libre-libre) promediada va como $\kappa\propto\rho\,T^{-7/2}$.
+  \item \textbf{Rosseland:} en gas ópticamente grueso la radiación se difunde, y la media correcta es \emph{armónica}, pesada por $\partial B_\nu/\partial T$:
+  \[
+  \boxed{\frac{1}{\kappa_R}=\frac{\int\frac{1}{\kappa_\nu}\frac{\partial B_\nu}{\partial T}\dd\nu}{\int\frac{\partial B_\nu}{\partial T}\dd\nu}},\qquad F=-\frac{c}{3\kappa_R\rho}\frac{\dd(aT^4)}{\dd r}.
+  \]
+  La dominan las \textbf{ventanas transparentes}: el flujo sale por donde $\kappa_\nu$ es menor.
+  \item \textbf{Quién domina:} H$^-$ en el Sol y las estrellas frías; Kramers (ligado-libre/libre-libre) en las A y B y en los interiores; dispersión por electrones en las más calientes; moléculas y polvo en las más frías.
+\end{enumerate}
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $\kappa_{es}=0.02(1+X)$ m$^2$kg$^{-1}$ ($=0.034$ para $X=0.7$); $\kappa_K\propto\rho T^{-7/2}$; $1/\kappa_R=\sum w_i/\kappa_i$ (media armónica pesada); $\ell=1/\kappa\rho$; fuente de opacidad de la fotosfera solar: \textbf{H$^-$}; en un interior caliente totalmente ionizado: \textbf{dispersión por electrones}.
+\end{clave}
+
+%======================================================================
+\section{Resumen por clase}
+%======================================================================
+\subsection{De qué se compone la opacidad}
+\begin{enumerate}
+  \item \textbf{Ligado-ligado (líneas).} Un electrón ligado salta entre dos niveles; sólo lo hace un fotón con $h\nu=E_2-E_1$. Sección eficaz enorme en el centro de la línea y casi nula a unas decenas de pm (anchura Doppler). Requiere (i) nivel inferior poblado (Boltzmann y Saha, Tema 4) y (ii) transición permitida. Millones de líneas en el UV se funden en una opacidad cuasi continua: \emph{line blanketing}.
+  \item \textbf{Ligado-libre (fotoionización).} Un fotón con $h\nu>\chi$ expulsa el electrón; el exceso $h\nu-\chi$ es energía cinética. Absorbe un continuo por encima de $\nu_0=\chi/h$ y nada por debajo: \textbf{borde de absorción}, con $\kappa\approx\propto\nu^{-3}$ por encima. Hidrógeno, $\chi_n=13.6/n^2$ eV: borde de Lyman 912 \AA, de Balmer 3646 \AA, de Paschen 8204 \AA.
+  \item \textbf{Libre-libre (bremsstrahlung inverso).} Un electrón libre absorbe un fotón al pasar junto a un ion (el ion se lleva el momento: un electrón solo no puede, porque no conservaría a la vez energía y momento). Coeficiente por volumen $\propto n_en_i\propto\rho^2$, así que la opacidad por masa va como $\rho$. Sin umbral; crece hacia bajas frecuencias ($\approx\nu^{-3}$). Domina en gas caliente, denso y totalmente ionizado.
+  \item \textbf{Dispersión.} Redirige el fotón sin destruirlo. Sobre electrones libres: \emph{Thomson}, gris. Sobre electrones ligados con $h\nu$ muy por debajo de la transición más cercana: \emph{Rayleigh}, $\sigma\propto\lambda^{-4}$ (enrojece). Es el caso de $\varepsilon$ pequeño: empuja $S_\nu$ hacia $J_\nu$.
+  \item \textbf{Moléculas} ($T\lesssim4000$ K: TiO, VO, H$_2$O, CO, CN). Los niveles vibracionales y rotacionales dividen cada transición electrónica en miles de componentes: \emph{bandas}. En las enanas M y gigantes frías el TiO domina el óptico.
+  \item \textbf{Polvo} ($T\lesssim1500$ K: silicatos, carbono). Sección eficaz geométrica $\sim\pi a^2$, mucho mayor que una atómica y casi gris para $\lambda\lesssim a$: una fracción de masa pequeña domina la opacidad (enanas marrones, vientos AGB, ISM: extinción y enrojecimiento).
+\end{enumerate}
+
+\paragraph{El ion H$^-$.} Un átomo de H con un segundo electrón débilmente ligado (\textbf{0.75 eV}). Casi cualquier fotón óptico o IR cercano lo arranca (umbral $\lambda=hc/0.75\ {\rm eV}=1.65\,\mu$m; más allá queda el libre-libre del H$^-$). Necesita \textbf{H neutro + unos pocos electrones libres}, cedidos por metales fáciles de ionizar: exactamente las condiciones del Sol y las estrellas más frías. Es la opacidad dominante de la fotosfera solar, y por eso el continuo solar parece liso. Escalado aproximado: $\kappa_{\rm H^-}\propto\rho^{1/2}T^9$.
+
+\subsection{La dispersión de Thomson}
+La onda $E=E_0\cos\omega t$ hace oscilar al electrón: $a=\frac{eE_0}{m_e}\cos\omega t$, $\avg{a^2}=\frac{e^2E_0^2}{2m_e^2}$. Potencia de Larmor y flujo incidente:
+\[
+P=\frac{e^2\avg{a^2}}{6\pi\varepsilon_0c^3}=\frac{e^4E_0^2}{12\pi\varepsilon_0m_e^2c^3},\qquad\avg{F_{\rm inc}}=\tfrac12\varepsilon_0cE_0^2 .
+\]
+\begin{equation}
+\boxed{\sigma_T=\frac{P}{\avg{F_{\rm inc}}}=\frac{8\pi}{3}r_e^2=6.65\times10^{-29}\ {\rm m^2}},\qquad r_e=\frac{e^2}{4\pi\varepsilon_0m_ec^2}=2.82\times10^{-15}\ {\rm m}.
+\end{equation}
+\textbf{No aparece la frecuencia: la dispersión por electrones es gris.} Patrón dipolar $\dd P/\dd\Omega\propto\sin^2\Theta$ ($\Theta$ desde $\vect E$): nada a lo largo de $\vect E$, máximo a $90^\circ$.
+
+Opacidad por masa: H puro ionizado ($n_e/\rho=1/m_p$): $\kappa_{es}=\sigma_T/m_p\approx0.04$ m$^2$kg$^{-1}$. Composición general, totalmente ionizada: $n_e/\rho\approx(1+X)/2m_p$,
+\begin{equation}
+\boxed{\kappa_{es}=\frac{\sigma_T(1+X)}{2m_p}=0.02(1+X)\ {\rm m^2\,kg^{-1}}}\ =0.034\ {\rm m^2\,kg^{-1}}\ (X=0.70)=0.34\ {\rm cm^2\,g^{-1}}.
+\end{equation}
+\begin{nota}[Por qué $(1+X)/2$]
+Cada unidad de masa de H aporta $1/m_p$ electrones; la de He (y metales), $\approx1/2m_p$ (2 electrones por 4 nucleones). Total: $\frac{X}{m_p}+\frac{1-X}{2m_p}=\frac{1+X}{2m_p}$.
+\end{nota}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.36\textwidth]{fig3_thomson.pdf}
+\caption{Patrón de la dispersión de Thomson: el electrón oscila a lo largo de $\vect E$ y radia como un dipolo.}
+\end{figure}
+
+\subsection{La opacidad de Kramers}
+Promediada en frecuencia, la absorción continua ligado-libre + libre-libre sigue
+\begin{equation}
+\boxed{\kappa_K\propto\rho\,T^{-7/2}}
+\end{equation}
+\begin{itemize}
+  \item $\propto\rho$: hacen falta dos partículas (electrón + ion para libre-libre; vía Saha, también para ligado-libre).
+  \item $T^{-3}$: al subir $T$ el espectro de Planck se desplaza a frecuencias altas, donde $\kappa_\nu\propto\nu^{-3}$ es menor.
+  \item $T^{-1/2}$ restante: factores de Saha y Boltzmann (cuántos absorbentes hay).
+\end{itemize}
+Domina a temperaturas intermedias, entre el régimen del H$^-$ y el suelo de dispersión. Ejemplo: duplicar $T$ a $\rho$ fija baja $\kappa_K$ en un factor $2^{-3.5}=0.088$.
+
+\subsection{La media de Rosseland}
+En lo profundo ($\tau\gg1$) la radiación es casi isótropa y casi planckiana. Con $\mu\,\dd I_\nu/\dd r=-\kappa_\nu\rho(I_\nu-B_\nu)$ y $I_\nu\approx B_\nu$ a orden cero, la primera corrección es
+\[
+I_\nu=B_\nu-\frac{\mu}{\kappa_\nu\rho}\frac{\dd B_\nu}{\dd r}\quad\Rightarrow\quad F_\nu=2\pi\int_{-1}^1I_\nu\mu\,\dd\mu=-\frac{4\pi}{3\kappa_\nu\rho}\frac{\partial B_\nu}{\partial T}\frac{\dd T}{\dd r}
+\]
+(el término $B_\nu$ integra a cero). Integrando en $\nu$ e igualando a una ley de difusión gris:
+\begin{equation}
+\boxed{\frac{1}{\kappa_R}=\frac{\int_0^\infty\frac{1}{\kappa_\nu}\frac{\partial B_\nu}{\partial T}\dd\nu}{\int_0^\infty\frac{\partial B_\nu}{\partial T}\dd\nu}}\qquad\text{(media armónica pesada por }\partial B_\nu/\partial T).
+\end{equation}
+Con $\int\frac{\partial B_\nu}{\partial T}\dd\nu=\frac{ac}{\pi}T^3$:
+\begin{equation}
+\boxed{F=-\frac{4acT^3}{3\kappa_R\rho}\frac{\dd T}{\dd r}=-\frac{c}{3\kappa_R\rho}\frac{\dd(aT^4)}{\dd r}}\qquad\text{(difusión radiativa: interiores estelares)}.
+\end{equation}
+\textbf{Rasgos.} (1) Al promediar $1/\kappa_\nu$, la dominan las frecuencias \textbf{menos opacas}: el flujo sale por las ventanas. Ejemplo: mitad con $\kappa=100$ y mitad con $\kappa=1$: media aritmética 50.5, pero $\kappa_R=1.98$. (2) El peso $\partial B_\nu/\partial T$ se concentra donde fluye la energía: una ventana en la cola de Wien cuenta poco. (3) Vale mientras el gas sea grueso en todas las frecuencias con peso.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig3_rosseland.pdf}
+\caption{Izquierda: el peso de Rosseland se desplaza a frecuencias altas al subir $T$, donde $\kappa_\nu\propto\nu^{-3}$ es menor; eso explica tres de las siete medias potencias de Kramers. Derecha: forma de la opacidad media frente a $T$ con aproximaciones analíticas (subida por H$^-$, pendiente de Kramers, suelo de dispersión). La altura del máximo es ilustrativa.}
+\end{figure}
+
+\paragraph{Rosseland frente a Planck.} En gas \emph{grueso que difunde}, Rosseland (armónica). En gas \emph{delgado que emite}, la media de Planck, directa:
+\begin{equation}
+\kappa_P=\frac{\int\kappa_\nu B_\nu\dd\nu}{\int B_\nu\dd\nu}.
+\end{equation}
+
+\subsection{Qué domina, y dónde}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Entorno & Opacidad dominante\\
+\midrule
+atmósferas frías ($\lesssim4000$ K) & bandas moleculares (TiO, H$_2$O), polvo\\
+Sol y enanas frías ($\sim5000$--7000 K) & H$^-$\\
+atmósferas A y B ($\sim10^4$ K) & ligado-libre del H, líneas metálicas\\
+interiores ($10^5$--$10^6$ K) & Kramers (ligado-libre/libre-libre); joroba del hierro\\
+gas caliente totalmente ionizado ($\gtrsim10^7$ K) & dispersión por electrones (Thomson)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con la temperatura, $\kappa_R$ sube abruptamente (H$^-$, ionización del H) hasta un máximo cerca de $10^4$ K, cae con pendiente $T^{-7/2}$ y se estabiliza en $\kappa_{es}$. Por eso el límite de Eddington de las estrellas más masivas usa $\kappa_{es}$.
+
+\subsection{Por qué la opacidad es complicada}
+Depende de $\rho$, $T$ y toda la composición, a través del estado de ionización (Saha) y los niveles de cada ion: decenas de millones de líneas. Se \textbf{tabula} una vez (OPAL, OP, Ferguson a baja $T$) y los modelos interpolan; las tablas OPAL de los 90 subieron la opacidad del grupo del hierro y resolvieron el problema de las masas de las cefeidas.
+
+\paragraph{Zonas de ionización parcial y mecanismo $\kappa$.} Donde una especie se ioniza (H cerca de $10^4$ K, He\,II cerca de $4\times10^4$ K, Fe cerca de $2\times10^5$ K) la opacidad tiene jorobas, y \emph{comprimir el gas sube su opacidad}. Al comprimirse, la capa bloquea la radiación, sube la presión y la empuja hacia afuera; al expandirse la opacidad baja y libera el calor: una \emph{válvula} (Eddington) que mantiene la pulsación radial. La zona de He\,II impulsa las cefeidas y las RR Lyrae (banda de inestabilidad; su borde rojo lo fija la convección); la joroba del hierro impulsa las pulsaciones de las estrellas masivas calientes.
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Opacidad (Clase 6)}
+\begin{tabular}{@{}ll@{}}
+Bordes del H & $\chi_n=13.6/n^2$ eV;\ Lyman 912 \AA, Balmer 3646 \AA, Paschen 8204 \AA\\
+H$^-$ & energía de enlace 0.75 eV, umbral 1.65\,$\mu$m;\ $\kappa_{\rm H^-}\propto\rho^{1/2}T^9$\\
+Thomson & $\sigma_T=\frac{8\pi}{3}r_e^2=6.65\times10^{-29}$ m$^2$;\ $r_e=2.82\times10^{-15}$ m;\ $\dd P/\dd\Omega\propto\sin^2\Theta$\\
+Disp. por electrones & $\kappa_{es}=0.02(1+X)$ m$^2$kg$^{-1}$ (H puro: 0.04; $X=0.7$: 0.034)\\
+Kramers & $\kappa_K\propto\rho T^{-7/2}$\\
+Rosseland & $1/\kappa_R=\int\kappa_\nu^{-1}\partial_TB_\nu\dd\nu\big/\int\partial_TB_\nu\dd\nu$;\quad discreto: $1/\kappa_R=\sum_iw_i/\kappa_i$\\
+Difusión & $F=-\frac{c}{3\kappa_R\rho}\frac{\dd(aT^4)}{\dd r}$\\
+Planck & $\kappa_P=\int\kappa_\nu B_\nu\dd\nu/\int B_\nu\dd\nu$ (gas delgado)\\
+Recorrido libre & $\ell=1/\kappa\rho$\\
+Eddington & $L_{\rm Edd}=4\pi GMc/\kappa_{es}$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+El ejercicio 1 es la Hoja de Problemas 2 (P3) y coincide con el examen B3(a); los 2--4 son del examen de práctica; el resto son problemas propuestos en la clase y ejercicios tipo examen.
+
+\begin{ejercicio}{(Hoja 2, P3 / Examen B3a) Media de Rosseland}
+Un gas tiene $\kappa_\nu=10$ en un tercio del espectro (pesos iguales) y $\kappa_\nu=0.1$ en el resto. Halle $\kappa_R$, compárela con la media aritmética y explique qué parte del espectro la controla.
+\begin{solucion}
+$\dfrac{1}{\kappa_R}=\dfrac13\cdot\dfrac{1}{10}+\dfrac23\cdot\dfrac{1}{0.1}=0.0333+6.667=6.70\ \Rightarrow\ \boxed{\kappa_R=0.149}$ (m$^2$kg$^{-1}$ en el examen).
+Media aritmética pesada: $\frac13(10)+\frac23(0.1)=\boxed{3.40}$, unas 23 veces mayor (la media simple de los dos valores, 5.05, es aún peor).
+\textbf{Por qué armónica:} en difusión el flujo en cada frecuencia es $F_\nu\propto1/\kappa_\nu$, como corrientes en resistencias en paralelo: el total lo llevan los canales de menor ``resistencia''. Lo controla la parte \textbf{transparente} ($\kappa=0.1$): $\kappa_R$ queda cerca de $0.1/(2/3)=0.15$, y la parte opaca apenas importa.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A7) Opacidad por dispersión de electrones}
+(a) Calcule $\kappa_{es}$ en un interior totalmente ionizado con $X=0.7$. (b) Nombre la fuente de la opacidad continua de la fotosfera solar.
+\begin{solucion}
+\textbf{(a)} $\kappa_{es}=0.02(1+X)=0.02\times1.7=\boxed{0.034\ {\rm m^2\,kg^{-1}}}$ ($=0.34$ cm$^2$g$^{-1}$). \textbf{(b)} El ion negativo de hidrógeno, \textbf{H$^-$}.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B3c) Recorrido libre medio}
+Con $\kappa_R=0.149$ m$^2$kg$^{-1}$ y $\rho=10^{-3}$ kg\,m$^{-3}$, calcule $\ell$. ¿Qué opacidad domina en un interior caliente totalmente ionizado?
+\begin{solucion}
+$\ell=\dfrac{1}{\kappa\rho}=\dfrac{1}{0.149\times10^{-3}}=\boxed{6.7\times10^3\ {\rm m}}$. En un interior caliente totalmente ionizado domina la \textbf{dispersión por electrones} (Thomson).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Derivación de la sección eficaz de Thomson}
+Deduzca $\sigma_T$ a partir de Larmor y diga por qué es gris.
+\begin{solucion}
+$\avg{a^2}=\frac{e^2E_0^2}{2m_e^2}$; Larmor $P=\frac{e^2\avg{a^2}}{6\pi\varepsilon_0c^3}=\frac{e^4E_0^2}{12\pi\varepsilon_0m_e^2c^3}$; Poynting $\avg F=\frac12\varepsilon_0cE_0^2$. Cociente: $\sigma_T=\frac{e^4}{6\pi\varepsilon_0^2m_e^2c^4}=\frac{8\pi}{3}\Big(\frac{e^2}{4\pi\varepsilon_0m_ec^2}\Big)^2=\boxed{\frac{8\pi}{3}r_e^2=6.65\times10^{-29}\ {\rm m^2}}$. La frecuencia $\omega$ no aparece (el electrón libre no tiene frecuencia propia y se supone $h\nu\ll m_ec^2$): es gris.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 6) El ion H$^-$}
+Explique, con la energía de enlace 0.75 eV, por qué el H$^-$ es una fuente de opacidad fuerte en el óptico pero se destruye en las estrellas calientes.
+\begin{solucion}
+Umbral: $\lambda=\frac{hc}{0.75\ {\rm eV}}=\frac{1.24\ \mu{\rm m\,eV}}{0.75\ {\rm eV}}=\boxed{1.65\ \mu{\rm m}}$: todo fotón visible e IR cercano puede arrancar el electrón, así que absorbe en todo el óptico. En una estrella caliente (i) el enlace de 0.75 eV es mucho menor que $kT$ y las colisiones/fotones lo rompen de inmediato, y (ii) el propio hidrógeno se ioniza ($T\gtrsim10^4$ K): no queda H neutro al cual pegar un electrón. Por eso el H$^-$ domina sólo en el Sol y las estrellas más frías.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 6) ¿Dónde domina la dispersión por electrones?}
+$\kappa_{es}$ no depende de $\rho$ ni de $T$, mientras que $\kappa_K\propto\rho T^{-7/2}$. ¿En qué estrellas domina $\kappa_{es}$?
+\begin{solucion}
+Al subir $T$ (y bajar $\rho$), $\kappa_K$ cae como $T^{-7/2}$ hasta quedar bajo el valor constante $\kappa_{es}$: domina en las estrellas \textbf{más calientes y masivas} (O tempranas, núcleos calientes, gas a $\gtrsim10^7$ K), donde todo está ionizado y no quedan electrones ligados para las absorciones ligado-libre. Por eso su límite de Eddington se calcula con $\kappa_{es}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Kramers y temperatura}
+En una capa de un interior estelar domina Kramers. Si la temperatura sube un 20\% a densidad fija, ¿cuánto cambia la opacidad? ¿Y si además la densidad se duplica?
+\begin{solucion}
+$\kappa'/\kappa=(1.2)^{-3.5}=\boxed{0.53}$. Con $\rho$ duplicada: $2\times0.53=\boxed{1.06}$: los dos efectos casi se compensan.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Eddington con composición solar}
+Calcule $L_{\rm Edd}$ para $1\,M_\odot$ con $\kappa_{es}=0.034$ m$^2$kg$^{-1}$.
+\begin{solucion}
+$L_{\rm Edd}=\dfrac{4\pi GM_\odot c}{\kappa_{es}}=\dfrac{4\pi(6.674\times10^{-11})(1.989\times10^{30})(2.998\times10^8)}{0.034}=1.47\times10^{31}$ W $\approx\boxed{3.8\times10^4L_\odot}$. Es mayor que con H puro (0.04) porque el helio aporta menos electrones por unidad de masa.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Promediar las opacidades aritméticamente: en difusión la media es armónica y la dominan las ventanas.
+\item Olvidar los pesos (fracciones del espectro) en la media armónica.
+\item Escribir $\kappa_{es}=0.02X$ o $0.04(1+X)$: es $0.02(1+X)$ m$^2$kg$^{-1}$.
+\item Pensar que la dispersión de Thomson depende de $\lambda$: es gris (la de Rayleigh sí va como $\lambda^{-4}$).
+\item Decir que el continuo solar es ``radiación de cuerpo negro'' como proceso aparte: lo emite el H$^-$ (ligado-libre); Planck es el cociente $j_\nu/\kappa_\nu$ en ETL, no un canal propio.
+\item Confundir Rosseland (gas grueso, armónica) con Planck (gas delgado, directa).
+\item Creer que el libre-libre tiene un umbral: no lo tiene; es el ligado-libre el que tiene bordes.
+\end{itemize}
+\end{nota}
+
+\end{document}

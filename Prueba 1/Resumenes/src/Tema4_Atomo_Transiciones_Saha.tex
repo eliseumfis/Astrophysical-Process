@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Tema 4 --- Átomo de hidrógeno, coeficientes de Einstein, Saha y Boltzmann (Clases 7--9)}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Tema 4}{El átomo de hidrógeno, las transiciones radiativas y las poblaciones}{Clases 7, 8 y 9: modelo de Bohr, $E_n=-13.6Z^2/n^2$ eV, $g_n=2n^2$, fórmula de Rydberg y series, salto de Balmer, línea de 21 cm, Inglis--Teller; coeficientes de Einstein, balance detallado, emisión estimulada, coeficiente de absorción de línea, función fuente de línea, fuerza de oscilador, reglas de selección y líneas prohibidas; ecuaciones de Boltzmann y Saha, máximo de Balmer en las estrellas A, secuencia espectral OBAFGKM (R\&L \S1.6, \S9.5, \S10.3--10.5; Böhm-Vitense caps.~10--11).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el tema en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+Para usar una línea en la ecuación de transferencia hacen falta $\alpha_\nu$ y $S_\nu$. Este tema las construye en tres pasos:
+\begin{enumerate}
+  \item \textbf{Dónde están las líneas (Clase 7).} Bohr: $E_n=-13.6\,Z^2/n^2$ eV, $g_n=2n^2$. Rydberg: $\frac1\lambda=R_H\big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\big)$. Balmer ($n_1=2$) cae en el visible. Por debajo del límite de Balmer (364.6 nm) se enciende la absorción ligado-libre desde $n=2$: \textbf{salto de Balmer}.
+  \item \textbf{Con qué probabilidad (Clase 8).} Tres procesos: emisión espontánea $n_2A_{21}$, absorción $n_1B_{12}\bar J$, emisión estimulada $n_2B_{21}\bar J$. El balance detallado da relaciones atómicas, válidas \emph{siempre}:
+  \begin{gather*}
+  \boxed{g_1B_{12}=g_2B_{21},\qquad\frac{A_{21}}{B_{21}}=\frac{2h\nu^3}{c^2}},\\
+  \alpha_\nu=\frac{h\nu}{4\pi}(n_1B_{12}-n_2B_{21})\phi_\nu\xrightarrow{\rm ETL}\frac{h\nu}{4\pi}n_1B_{12}\phi_\nu\big(1-e^{-h\nu/kT}\big).
+  \end{gather*}
+  Un solo número atómico (p.\,ej. $f_{12}$) fija los otros: $A_{21}=6.670\times10^{15}\frac{g_1}{g_2}\frac{f_{12}}{\lambda_{\rm \AA}^2}$ s$^{-1}$.
+  \item \textbf{Cuántos átomos absorben (Clase 9).} Boltzmann reparte entre niveles; Saha entre etapas de ionización:
+  \[
+  \frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-\Delta E/kT},\qquad\frac{N_{r+1}N_e}{N_r}=2\frac{U_{r+1}}{U_r}\Big(\frac{2\pi m_ekT}{h^2}\Big)^{3/2}e^{-E_{\rm ion}/kT}.
+  \]
+\end{enumerate}
+\textbf{Resultado central:} la fracción de H \emph{neutro y en $n=2$} es (Saha) $\times$ (Boltzmann), con máximo $5.6\times10^{-6}$ a \textbf{9520 K} ($P_e=100$ dyn\,cm$^{-2}$), cuando ya \textbf{dos tercios del H están ionizados}. Por eso Balmer es máximo en las estrellas \textbf{A}. Repetido para cada especie, explica toda la secuencia \textbf{OBAFGKM como secuencia de temperatura}, no de composición (Payne, 1925).
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $E_n=-13.6/n^2$ eV; $E_{\rm ion}=13.6$ eV, $E_2=10.2$ eV; $R_H=1.097\times10^7$ m$^{-1}$; Inglis--Teller $\log N_e=23.26-7.5\log n_{\max}$; $A_{21}=6.670\times10^{15}(g_1/g_2)f_{12}/\lambda_{\rm\AA}^2$; vida $\tau=1/\sum A_j$; factor estimulado $1-e^{-h\nu/kT}$ con $hc/k=1.4388\times10^4\,\mu$m\,K; Saha logarítmica $\log\frac{N_{r+1}}{N_r}=-\frac{5040E_{\rm ion}}{T}+\frac52\log T-\log P_e-0.176+\log\frac{U_{r+1}}{U_r}$.
+\end{clave}
+
+%======================================================================
+\section{Resumen por clase}
+%======================================================================
+\subsection{Clase 7: el átomo de hidrógeno}
+\paragraph{Pregunta motivadora.} Las líneas de Balmer son máximas en las estrellas A ($\sim9500$ K) y más débiles en las más calientes y las más frías, aunque el H nunca se agota. La respuesta exige el átomo.
+
+\paragraph{Modelo de Bohr.} Coulomb $=$ centrípeta: $\frac{Ze^2}{4\pi\varepsilon_0r^2}=\frac{m_ev^2}{r}$. Cuantización $m_evr=n\hbar$:
+\begin{equation}
+r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_ee^2}\frac{n^2}{Z}=a_0\frac{n^2}{Z},\quad a_0=0.529\ \text{\AA};\qquad E=\tfrac12m_ev^2-\frac{Ze^2}{4\pi\varepsilon_0r}=-\frac{Ze^2}{8\pi\varepsilon_0r}
+\end{equation}
+\begin{equation}
+\boxed{E_n=-\frac{m_ee^4}{2(4\pi\varepsilon_0)^2\hbar^2}\frac{Z^2}{n^2}=-13.6\,\frac{Z^2}{n^2}\ {\rm eV}}
+\end{equation}
+Los niveles convergen a $E_\infty=0$ como $1/n^2$ (separación entre vecinos $\propto n^{-3}$). Ionizar desde $n=1$ cuesta 13.6 eV. Bohr acierta las energías (propiedad especial del potencial de Coulomb; su postulado $L=n\hbar$ es falso: el estado fundamental tiene $\ell=0$). Cada $n$ contiene $\ell=0,\dots,n-1$, $m$, $m_s=\pm\frac12$:
+\begin{equation}
+\boxed{g_n=2\sum_{\ell=0}^{n-1}(2\ell+1)=2n^2}
+\end{equation}
+Estructura fina ($\sim\alpha^2$Ry, $\alpha\approx1/137$) y la hiperfina rompen ligeramente la degeneración.
+
+\paragraph{Fórmula de Rydberg y series.} $\Delta E=13.6\big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\big)$ eV $=hc/\lambda$:
+\begin{equation}
+\boxed{\frac1\lambda=R_H\Big(\frac{1}{n_1^2}-\frac{1}{n_2^2}\Big),\qquad R_H=\frac{\rm Ry}{hc}=1.097\times10^7\ {\rm m^{-1}}}
+\end{equation}
+\begin{itemize}
+  \item \textbf{Lyman} ($n_1=1$): UV, Ly$\alpha$ 121.6 nm; sólo desde el espacio.
+  \item \textbf{Balmer} ($n_1=2$): visible. H$\alpha$ 656.3, H$\beta$ 486.1, H$\gamma$ 434.0 nm; límite $4/R_H=364.6$ nm. Es la única serie en el visible: por eso el H domina los espectros ópticos.
+  \item \textbf{Paschen} ($n_1=3$): IR (límite 820 nm). Brackett ($n_1=4$): límite 1458 nm.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.68\textwidth]{fig4_niveles.pdf}
+\caption{Niveles del hidrógeno a escala: $n=2$ ya está a tres cuartos del camino al continuo y los niveles altos se apiñan en el último eV, por eso las series convergen.}
+\end{figure}
+
+\paragraph{Qué necesita una línea de Balmer.} Un átomo con el electrón en $n=2$ \emph{y} neutro: dos requisitos opuestos. Poblar $n=2$ cuesta 10.2 eV ($\equiv1.18\times10^5$ K, sólo la cola de Boltzmann llega): necesita gas caliente. Pero si está demasiado caliente, el H se ioniza (13.6 eV). El compromiso cae cerca de 9500 K (Clase 9). \textbf{Números a retener: 10.2 eV y 13.6 eV.}
+
+\paragraph{Salto de Balmer.} Un fotón en el límite lleva 3.4 eV, la energía de enlace de $n=2$; más azul, ioniza desde $n=2$: la absorción pasa de líneas a continuo ligado-libre. La opacidad extra hace escapar la luz desde capas más altas y frías: el flujo cae. Tamaño $D=\log_{10}(F_{\rm larga}/F_{\rm corta})$; máximo en las A (misma población que las líneas) y depende de $P_e$. Salto (temperatura) y anchura de las líneas (presión) separan $T$ de $g$.
+
+\paragraph{La línea de 21 cm.} El estado fundamental se desdobla por la interacción espín electrón--protón (hiperfina): $\Delta E=5.9\times10^{-6}$ eV, $\nu=1420$ MHz. Es prohibida (dipolar magnética, $A\approx2.9\times10^{-15}$ s$^{-1}$, $\sim10^7$ años por átomo), pero el H neutro es tan abundante que traza el gas de toda la Galaxia.
+
+\paragraph{Tamaño del átomo e Inglis--Teller.} $r_n=a_0n^2$: $n=10\to53$ \AA, $n=100\to0.5\,\mu$m. Cuando el radio se acerca a la separación entre partículas, los campos de los vecinos perturban los niveles altos y las líneas se funden antes del límite. Calibración:
+\begin{equation}
+\boxed{\log_{10}N_e=23.26-7.5\log_{10}n_{\max}}\quad(N_e\ {\rm en\ cm^{-3}})
+\end{equation}
+con $n_{\max}$ el nivel superior de la última línea de Balmer separable. Sol ($N_e\approx10^{13}$): $n_{\max}\approx23$. Enana blanca ($N_e\approx10^{17}$): $n_{\max}\approx7$ (pocas líneas, muy anchas). \textbf{Contar líneas mide una densidad}: primera medida de presión (base de la clase de luminosidad).
+
+\paragraph{Iones hidrogenoides.} Escalado $Z^2$: He\,II tiene $E_{\rm ion}=13.6\times4=54.4$ eV; mostrar líneas de He\,II exige primero ionizar el He neutro (24.6 eV) y luego excitar niveles muy separados: sólo en las estrellas O.
+
+\begin{nota}[El cuerpo negro no es un proceso aparte]
+Todo fotón lo emite un proceso ligado-ligado, ligado-libre o libre-libre. Kirchhoff dice que en ETL cada proceso emite y absorbe en la proporción $B_\nu$. Las líneas se ven sólo por el gradiente de temperatura (Eddington--Barbier: en la línea se ve más arriba, más frío). Grueso e isotermo: Planck exacto, sin líneas. Delgado: $I\approx\tau_\nu B_\nu\propto\kappa_\nu$, líneas en emisión.
+\end{nota}
+
+\subsection{Clase 8: transiciones radiativas y coeficientes de Einstein}
+\paragraph{Átomo de dos niveles.} Niveles 1 y 2 con $E_i$, $g_i$, $n_i$ (por volumen); $h\nu_0=E_2-E_1$. Perfil normalizado $\phi_\nu$ ($\int\phi_\nu\dd\nu=1$) e intensidad media pesada por el perfil $\bar J=\int J_\nu\phi_\nu\dd\nu$. Tasas por volumen y por segundo:
+\begin{itemize}
+  \item \textbf{Emisión espontánea} $n_2A_{21}$: no depende del campo; $A_{21}$ [s$^{-1}$] es la probabilidad de decaimiento por segundo; $n_2(t)=n_2(0)e^{-A_{21}t}$, vida media $1/A_{21}$.
+  \item \textbf{Absorción} $n_1B_{12}\bar J$.
+  \item \textbf{Emisión estimulada} $n_2B_{21}\bar J$: el fotón emitido copia frecuencia, dirección y fase del incidente.
+\end{itemize}
+\begin{nota}[Convenios]
+Aquí $B$ se define frente a $\bar J$ (intensidad): $A_{21}/B_{21}=2h\nu^3/c^2$. Otros textos lo definen frente a $u_\nu$: $A_{21}/B_{21}=8\pi h\nu^3/c^3$ y $B^{(u)}=(c/4\pi)B^{(J)}$. $g_1B_{12}=g_2B_{21}$ vale en ambos.
+\end{nota}
+
+\paragraph{Relaciones de Einstein por balance detallado.} En una cavidad en ET: poblaciones de Boltzmann $\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-h\nu_0/kT}$ y $\bar J=B_\nu(T)$. Igualando subidas y bajadas:
+\[
+n_1B_{12}\bar J=n_2A_{21}+n_2B_{21}\bar J\ \Rightarrow\ \bar J=\frac{A_{21}/B_{21}}{\frac{g_1B_{12}}{g_2B_{21}}e^{h\nu_0/kT}-1}\overset{!}{=}\frac{2h\nu_0^3/c^2}{e^{h\nu_0/kT}-1}.
+\]
+Para que valga a toda $T$ (con $T\to\infty$ el denominador de Planck se anula):
+\begin{equation}
+\boxed{g_1B_{12}=g_2B_{21},\qquad\frac{A_{21}}{B_{21}}=\frac{2h\nu_0^3}{c^2}}
+\end{equation}
+Son relaciones entre \textbf{constantes atómicas} (funciones de onda), sin $T$, $\rho$ ni campo: \emph{valen fuera del equilibrio}, aunque se dedujeron con él. Basta un coeficiente para fijar los tres. Ej.: H$\alpha$, $A_{21}=4.41\times10^7$ s$^{-1}$ (vida 23 ns), $B_{21}=3.14\times10^{10}$, $B_{12}=\frac{18}{8}B_{21}=7.06\times10^{10}$ cm$^2$Hz\,sr\,erg$^{-1}$.
+
+\paragraph{La emisión estimulada tiene que existir.} Con $B_{21}=0$ el balance da $\bar J=\frac{A_{21}}{B_{12}}\frac{g_2}{g_1}e^{-h\nu/kT}$: \textbf{la ley de Wien}, no Planck. El cociente es $\frac{B^{\rm Planck}}{B^{\rm Wien}}=\frac{1}{1-e^{-h\nu/kT}}$: 1.007 a 5000 \AA, 4.5 a 10\,$\mu$m, 41 a 100\,$\mu$m (5772 K).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\textwidth]{fig4_planck_wien.pdf}
+\caption{Lo que aporta la emisión estimulada: el cociente Planck/Wien es despreciable en el óptico y domina en el infrarrojo.}
+\end{figure}
+
+\paragraph{Coeficiente de absorción de línea.} La estimulada va con la absorción, con signo menos (su fotón entra al mismo haz). Igualando la energía que las transiciones sacan del campo, $h\nu_0(n_1B_{12}-n_2B_{21})\bar J$, con $4\pi\int\alpha_\nu J_\nu\dd\nu$ para cualquier $J_\nu$:
+\begin{equation}
+\boxed{\alpha_\nu=\frac{h\nu_0}{4\pi}(n_1B_{12}-n_2B_{21})\phi_\nu\ \xrightarrow{\rm Boltzmann}\ \frac{h\nu_0}{4\pi}n_1B_{12}\phi_\nu\big(1-e^{-h\nu_0/kT}\big)}
+\end{equation}
+($\alpha_\nu$ por volumen, cm$^{-1}$; $\kappa_\nu=\alpha_\nu/\rho$.) El término $-n_2B_{21}$ es \emph{absorción negativa}. Con $hc/k=1.4388\times10^4\,\mu$m\,K, $\frac{h\nu}{kT}=\frac{1.4388\times10^4}{\lambda_{\mu{\rm m}}T}$. A 5772 K la corrección es 0.7\% a 5000 \AA, 29\% a 2\,$\mu$m, 78\% a 10\,$\mu$m, y un factor $8\times10^4$ a 21 cm. En radio, $1-e^{-x}\approx x$ y $\alpha_\nu\propto\nu^{-2}$.
+\begin{itemize}
+  \item Estimulada/espontánea $=\frac{1}{e^{h\nu/kT}-1}=\bar n$ (número de ocupación): 0.0069 a 5000 \AA\ en el Sol; $1.5\times10^3$ para 21 cm a 100 K. Vida del nivel con campo: $1/[A_{21}(1+\bar n)]$.
+  \item \textbf{Máseres:} si $n_2/g_2>n_1/g_1$ (inversión, imposible con Boltzmann a $T>0$), $\alpha_\nu<0$ y el haz crece como $e^{|\tau|}$: OH, H$_2$O (22 GHz), SiO.
+\end{itemize}
+
+\paragraph{Función fuente de una línea.} Emisión espontánea: $j_\nu=\frac{h\nu_0}{4\pi}n_2A_{21}\phi_\nu$. Dividiendo ($h\nu_0/4\pi$ y $\phi_\nu$ se cancelan, con redistribución completa):
+\begin{equation}
+\boxed{S=\frac{n_2A_{21}}{n_1B_{12}-n_2B_{21}}=\frac{2h\nu_0^3/c^2}{\frac{g_2n_1}{g_1n_2}-1}\ \xrightarrow{\rm Boltzmann}\ B_\nu(T)}
+\end{equation}
+Depende sólo del cociente de poblaciones (ni de la abundancia ni del perfil). \textbf{No-ETL} para una línea significa que $n_2/n_1$ se aparta de Boltzmann; las probabilidades de transición son las mismas. Si $n_2/n_1$ supera Boltzmann, $S>B_\nu$ y la línea es menos profunda.
+
+\paragraph{Fuerza de oscilador.} Sección eficaz integrada clásica (cgs): $\int\sigma_\nu\dd\nu=\frac{\pi e^2}{m_ec}=0.02654$ cm$^2$Hz por electrón (en SI, $e^2/4\varepsilon_0m_ec$). La real es $f_{12}$ veces esto ($f$ de orden 1 en líneas fuertes: Na\,D2 0.641, Ly$\alpha$ 0.416):
+\begin{equation}
+\boxed{B_{12}=\frac{4\pi^2e^2}{h\nu_0m_ec}f_{12},\qquad A_{21}=\frac{8\pi^2e^2\nu_0^2}{m_ec^3}\frac{g_1}{g_2}f_{12}=6.670\times10^{15}\,\frac{g_1}{g_2}\frac{f_{12}}{\lambda_{\rm\AA}^2}\ {\rm s^{-1}}}
+\end{equation}
+Las tablas dan $\log gf$ ($g_1f_{12}$). Regla de suma: $\sum_jf_{1j}=$ número de electrones (H: Ly$\alpha$ 0.416 + resto Lyman 0.149 + continuo 0.435). Ly$\alpha$: $g_1=2$ (1s), $g_2=6$ (sólo 2p es accesible) $\Rightarrow A=6.26\times10^8$ s$^{-1}$, vida 1.6 ns. \textbf{El error de $f$ pasa directo a la abundancia} ($\alpha_\nu\propto n_1f_{12}$): 25\% en $f$ son 0.1 dex; suele ser el mayor término del presupuesto de error.
+
+\paragraph{Reglas de selección y líneas prohibidas.} Dipolar eléctrico ($\vect d=-e\vect r$, impar):
+\begin{itemize}
+  \item la paridad cambia y $\Delta\ell=\pm1$ para el electrón que salta (1s$\to$2s está prohibida);
+  \item $\Delta J=0,\pm1$ (no $0\to0$); $\Delta m=0,\pm1$; $\Delta S=0$ (acoplamiento LS).
+\end{itemize}
+Permitidas: $A\sim10^8$ s$^{-1}$. Prohibidas (dipolar magnética, cuadrupolar; factores $10^{-5}$, $10^{-8}$), entre corchetes: [O\,III] 5007 ($A=2\times10^{-2}$ s$^{-1}$, 50 s), [N\,II] 6583, [O\,II] 3729 (7.9 h). Además $A\propto\nu^3$. Un nivel con varias vías vive $\tau=1/\sum_jA_j$.
+\textbf{Densidad crítica:} la desexcitación colisional ($N_eq_{21}$) compite con $A_{21}$:
+\begin{equation}
+N_{e,{\rm crit}}=\frac{A_{21}}{q_{21}}
+\end{equation}
+[O\,III] 5007: $7\times10^5$ cm$^{-3}$; [O\,II] 3729: $1.4\times10^3$. Fotosfera $\sim10^{13}$ (suprimidas), nebulosas $10^3$--$10^4$ (intensas). El ``nebulio'' era [O\,III] (Bowen, 1927).
+
+\subsection{Clase 9: excitación, ionización y la secuencia espectral}
+\paragraph{Ecuación de Boltzmann.} Un estado de energía $E$ tiene probabilidad $\propto e^{-E/kT}$ (darle $E$ al átomo baja la entropía del resto en $E/T$); un nivel tiene $g_i$ estados:
+\begin{equation}
+\boxed{\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-\Delta E/kT},\qquad\frac{n_i}{N}=\frac{g_ie^{-E_i/kT}}{U(T)},\qquad U(T)=\sum_jg_je^{-E_j/kT}}
+\end{equation}
+($E_i$ medida desde el fundamental.) A $T$ baja $U\to g_1$: H\,I en fotosferas $U_I=2$; protón $U_{II}=1$. La suma para el H diverge ($g_n=2n^2$) pero se corta físicamente (Inglis--Teller). Sol (5772 K, $kT=0.497$ eV): $n_2/n_1=4e^{-20.52}=5.0\times10^{-9}$; con $\sim10^{17}$ H por cm$^3$ son $\sim5\times10^8$ absorbentes de Balmer por cm$^3$, suficientes para H$\alpha$. A $10^4$ K: $2.9\times10^{-5}$ (5800 veces más con menos de un factor 2 en $T$).
+
+\paragraph{Ecuación de Saha.} Boltzmann entre el átomo y (ion + electrón libre con momento $p$), contando los estados del electrón: $\dd g_e=\frac{2V}{h^3}4\pi p^2\dd p$ con $V=1/N_e$ (el volumen por electrón). Integrando con $\int_0^\infty4\pi p^2e^{-p^2/2m_ekT}\dd p=(2\pi m_ekT)^{3/2}$ y pasando a totales con $U$:
+\begin{equation}
+\boxed{\frac{N_{r+1}N_e}{N_r}=2\frac{U_{r+1}}{U_r}\Big(\frac{2\pi m_ekT}{h^2}\Big)^{3/2}e^{-E_{\rm ion}/kT}=4.83\times10^{15}\,\frac{U_{r+1}}{U_r}T^{3/2}e^{-E_{\rm ion}/kT}\ {\rm cm^{-3}}}
+\end{equation}
+Forma de cálculo, con $P_e=N_ekT$ en dyn\,cm$^{-2}$, $E_{\rm ion}$ en eV:
+\begin{equation}
+\boxed{\log_{10}\frac{N_{r+1}}{N_r}=-\frac{5040\,E_{\rm ion}}{T}+\frac52\log_{10}T-\log_{10}P_e-0.176+\log_{10}\frac{U_{r+1}}{U_r}}
+\end{equation}
+\begin{itemize}
+  \item $e^{-E_{\rm ion}/kT}$: Boltzmann para arrancar el electrón; la ionización se enciende en un rango estrecho de $T$.
+  \item $(2\pi m_ekT/h^2)^{3/2}$: estados traslacionales disponibles por volumen ($2.4\times10^{21}$ cm$^{-3}$ a $10^4$ K, frente a $N_e\sim10^{13}$).
+  \item $N_e$ a la izquierda: $N_{II}/N_I\propto1/N_e$. \textbf{Más caliente y menos denso $\Rightarrow$ más ionizado.} Boltzmann no tiene $N_e$ porque la excitación no libera ninguna partícula.
+\end{itemize}
+Sol: $N_{II}/N_I=1.4\times10^{-4}$ (un H de cada 7000 ionizado); los electrones libres vienen de los metales (5--8 eV), y se pegan al H para formar H$^-$. Subir $P_e$ en 10 desplaza la curva de ionización $\sim1000$ K hacia arriba.
+
+\paragraph{Por qué Balmer es máximo en las A.} Fracción de todo el H neutro y en $n=2$:
+\begin{equation}
+\frac{n_2}{N_H}=\underbrace{\frac{1}{1+N_{II}/N_I}}_{\text{neutro (Saha)}}\times\underbrace{\frac{g_2}{U_I}e^{-E_2/kT}}_{\text{en }n=2\text{ (Boltzmann)}},\qquad E_2=10.2\ {\rm eV},\ g_2=8,\ U_I=2 .
+\end{equation}
+A $P_e=100$: 7500 K $\to5.5\times10^{-7}$ (falta excitación); 9500 K $\to5.6\times10^{-6}$; 12\,000 K $\to2.0\times10^{-6}$ (falta H neutro). Máximo en \textbf{9520 K}. Derivando $\ln f$ a $P_e$ fija (Saha $\propto T^{5/2}e^{-E_{\rm ion}/kT}$):
+\begin{equation}
+\boxed{\Big(\frac{N_{II}}{N_I+N_{II}}\Big)_{\max}=\frac{E_2}{E_{\rm ion}+\frac52kT}\approx\frac{10.2}{13.6+2.05}=0.65}
+\end{equation}
+Balmer es más intenso cuando ya \emph{dos tercios} del H están ionizados. A menor $P_e$ (supergigante) el máximo baja: 8510 K ($P_e=10$), 9520 K (100), 10\,790 K (1000).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig4_saha_boltzmann.pdf}
+\caption{Izquierda: fracción ionizada del H según Saha, a tres presiones electrónicas. Derecha: fracción de todo el H neutra y en $n=2$; el máximo se mueve con $P_e$ (es la base de la clasificación bidimensional: temperatura y gravedad).}
+\end{figure}
+
+\paragraph{La secuencia espectral.} Cada línea necesita su etapa y su nivel, así que cada una tiene su máximo:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tipo & $T_{\rm ef}$ [K] & Rasgo dominante y por qué\\
+\midrule
+O & $>3\times10^4$ & He\,II $\lambda$4686: nivel inferior a 48.4 eV de He$^+$; máximo $\sim33\,000$ K\\
+B & $10^4$--$3\times10^4$ & He\,I $\lambda$4471: nivel a 20.96 eV; máximo $\sim15\,300$ K\\
+A & 7500--$10^4$ & Balmer, máximo 9520 K; metales aún ionizados\\
+F & 6000--7500 & H se debilita; suben Ca\,II y metales\\
+G & 5300--6000 & Ca\,II H y K dominantes (desde el fundamental de Ca\,II); metales neutros\\
+K & 3900--5300 & metales neutros (Fe\,I, $E_{\rm ion}=7.9$ eV), Ca\,I\\
+M & $<3900$ & bandas de TiO ($D_0=6.87$ eV); casi nada de H en $n=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Ca\,II H y K} son las líneas más fuertes del Sol aunque Ca/H $=2\times10^{-6}$: parten del \emph{estado fundamental} de Ca\,II (factor de Boltzmann 1) y el 99.3\% del Ca está como Ca\,II en el Sol. En una A, el 93\% es Ca\,III.
+  \item \textbf{He en una estrella A}: hay tres veces más He neutro que en una B, pero un factor 4000 menos de átomos en el nivel de 20.96 eV: es un efecto de excitación.
+  \item \textbf{Fe\,I}: decenas de niveles a 1--2 eV del fundamental ($U\approx25$), miles de líneas.
+  \item \textbf{Moléculas}: el equilibrio de disociación se cuenta igual que Saha con un átomo libre en lugar del electrón: $\frac{n_An_B}{n_{AB}}=\big(\frac{2\pi\mu kT}{h^2}\big)^{3/2}\frac{U_AU_B}{U_{AB}}e^{-D_0/kT}$ (sin el factor 2 del espín). El TiO pasa de la mitad del Ti a 3000 K a casi nada a 4000 K.
+\end{itemize}
+\textbf{Cecilia Payne (1925)} aplicó Saha y Boltzmann a 18 elementos y mostró que OBAFGKM es una secuencia de temperatura y que H y He superan a los demás en un factor $\sim10^6$ (Russell lo confirmó en 1929).
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Átomo de hidrógeno (Clase 7)}
+\begin{tabular}{@{}ll@{}}
+Bohr & $E_n=-13.6Z^2/n^2$ eV;\quad $r_n=a_0n^2/Z$, $a_0=0.529$ \AA;\quad $g_n=2n^2$\\
+Rydberg & $1/\lambda=R_H(1/n_1^2-1/n_2^2)$, $R_H=1.097\times10^7$ m$^{-1}$\\
+Series & Lyman $n_1=1$ (UV); Balmer $n_1=2$ (visible, límite 364.6 nm);\\
+ & Paschen $n_1=3$ (IR)\\
+Energías clave & $E_{\rm ion}=13.6$ eV, $E_2=10.2$ eV, $E_3-E_1=12.09$ eV;\ He\,II: 54.4 eV\\
+Inglis--Teller & $\log_{10}N_e=23.26-7.5\log_{10}n_{\max}$ ($N_e$ en cm$^{-3}$)\\
+21 cm & 1420 MHz, $\Delta E=5.9\times10^{-6}$ eV, dipolar magnética
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Transiciones radiativas (Clase 8)}
+\begin{tabular}{@{}ll@{}}
+Tasas & $n_2A_{21}$,\ $n_1B_{12}\bar J$,\ $n_2B_{21}\bar J$;\quad $\bar J=\int J_\nu\phi_\nu\dd\nu$\\
+Einstein & $g_1B_{12}=g_2B_{21}$,\quad $A_{21}/B_{21}=2h\nu^3/c^2$\\
+Absorción de línea & $\alpha_\nu=\frac{h\nu_0}{4\pi}(n_1B_{12}-n_2B_{21})\phi_\nu\to\frac{h\nu_0}{4\pi}n_1B_{12}\phi_\nu(1-e^{-h\nu_0/kT})$\\
+Factor estimulado & $1-e^{-h\nu/kT}$,\quad $h\nu/kT=1.4388\times10^4/(\lambda_{\mu\rm m}T)$\\
+Función fuente & $S=\frac{2h\nu^3/c^2}{g_2n_1/g_1n_2-1}\to B_\nu(T)$\\
+Oscilador & $A_{21}=6.670\times10^{15}\frac{g_1}{g_2}\frac{f_{12}}{\lambda_{\rm\AA}^2}$ s$^{-1}$;\quad $B_{12}=\frac{4\pi^2e^2}{h\nu_0m_ec}f_{12}$ (cgs)\\
+Vida media & $\tau=1/\sum_jA_j$ (se suman las tasas, no los tiempos)\\
+Selección & $\Delta\ell=\pm1$, cambio de paridad, $\Delta J=0,\pm1$ (no $0\to0$), $\Delta S=0$\\
+Densidad crítica & $N_{e,\rm crit}=A_{21}/q_{21}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Excitación e ionización (Clase 9)}
+\begin{tabular}{@{}ll@{}}
+Boltzmann & $n_2/n_1=(g_2/g_1)e^{-\Delta E/kT}$;\quad $n_i/N=g_ie^{-E_i/kT}/U$\\
+Saha & $\frac{N_{r+1}N_e}{N_r}=4.83\times10^{15}\frac{U_{r+1}}{U_r}T^{3/2}e^{-E_{\rm ion}/kT}$ cm$^{-3}$\\
+Saha (log) & $\log\frac{N_{r+1}}{N_r}=-\frac{5040E_{\rm ion}}{T}+\frac52\log T-\log P_e-0.176+\log\frac{U_{r+1}}{U_r}$\\
+A $P_e$ fija & $N_{II}/N_I=0.667\,(U_{II}/U_I)\,T^{5/2}e^{-E_{\rm ion}/kT}/P_e$\\
+H neutro en $n=2$ & $\frac{n_2}{N_H}=\frac{1}{1+N_{II}/N_I}\cdot\frac{8}{2}e^{-10.2/kT}$;\ máx. $5.6\times10^{-6}$ a 9520 K ($P_e=100$)\\
+Máximo & $N_{II}/(N_I+N_{II})=E_2/(E_{\rm ion}+\frac52kT)\approx0.65$\\
+Constantes & $k=8.617\times10^{-5}$ eV\,K$^{-1}$;\ $U_I(\rm H)=2$, $U_{II}=1$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--4 son la Hoja de Problemas 3; los 5--8 son del examen de práctica; el resto son problemas propuestos en las clases.
+
+\begin{ejercicio}{(Hoja 3, P1) H$\delta$ y el límite de Balmer}
+Halle $\lambda$ de H$\delta$ ($n=6\to2$), del límite de Balmer, y la energía de un fotón en el límite.
+\begin{solucion}
+$\frac1\lambda=1.097\times10^7\big(\frac14-\frac1{36}\big)=1.097\times10^7\times0.2222=2.438\times10^6$ m$^{-1}\Rightarrow\boxed{\lambda=410.2\ {\rm nm}}$.
+Límite ($n_2\to\infty$): $\lambda=4/R_H=\boxed{364.6\ {\rm nm}}$. Energía: $13.6/2^2=\boxed{3.40\ {\rm eV}}$ (la energía de enlace de $n=2$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 3, P2) Ca\,II K}
+Ca\,II K: $\lambda=3934$ \AA, $f_{12}=0.65$, $g_1=2$, $g_2=4$. Halle $A_{21}$ y la vida media.
+\begin{solucion}
+$A_{21}=6.670\times10^{15}\times\frac24\times\frac{0.65}{3934^2}=\boxed{1.40\times10^8\ {\rm s^{-1}}}$; vida $1/A_{21}=\boxed{7.1\ {\rm ns}}$. Transición permitida.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 3, P3) Hidrógeno a 8000 K}
+Fotosfera con $T=8000$ K, $P_e=100$ dyn\,cm$^{-2}$, $U_I=2$, $U_{II}=1$. Calcule (a) $N_{II}/N_I$, (b) fracción neutra, (c) fracción de neutros en $n=2$, (d) el producto, como fracción del máximo $5.6\times10^{-6}$.
+\begin{solucion}
+\textbf{(a)} $\log\frac{N_{II}}{N_I}=-\frac{5040\times13.6}{8000}+2.5\log8000-2-0.176+\log0.5=-8.568+9.758-2-0.176-0.301=-1.287\Rightarrow\boxed{0.052}$.
+\textbf{(b)} Neutra: $1/1.052=\boxed{0.951}$.
+\textbf{(c)} $kT=8.617\times10^{-5}\times8000=0.689$ eV; $\frac{n_2}{N_I}=\frac82e^{-10.2/0.689}=4e^{-14.80}=\boxed{1.50\times10^{-6}}$.
+\textbf{(d)} $0.951\times1.50\times10^{-6}=\boxed{1.43\times10^{-6}}$, es decir $\boxed{0.25}$ del máximo: a 8000 K el H está casi todo neutro, pero $n=2$ está poco poblado (falta excitación).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 3, P4) Factor de emisión estimulada}
+A partir de $\alpha_\nu=\frac{h\nu_0}{4\pi}(n_1B_{12}-n_2B_{21})\phi_\nu$ y $g_1B_{12}=g_2B_{21}$, muestre que con Boltzmann $\alpha_\nu=\frac{h\nu_0}{4\pi}n_1B_{12}\phi_\nu(1-e^{-h\nu_0/kT})$. Evalúe el paréntesis para H$\alpha$ a 9500 K y para 21 cm a 100 K.
+\begin{solucion}
+$n_2B_{21}=n_1B_{12}\cdot\frac{n_2}{n_1}\frac{B_{21}}{B_{12}}=n_1B_{12}\cdot\frac{g_2}{g_1}e^{-h\nu_0/kT}\cdot\frac{g_1}{g_2}=n_1B_{12}e^{-h\nu_0/kT}$. Sustituyendo, $\alpha_\nu=\frac{h\nu_0}{4\pi}n_1B_{12}\phi_\nu\big(1-e^{-h\nu_0/kT}\big)$ $\checkmark$.
+H$\alpha$: $x=\frac{1.4388\times10^4}{0.6563\times9500}=2.308$, $1-e^{-x}=\boxed{0.90}$ (la estimulada cancela el 10\%).
+21 cm: $x=\frac{1.4388\times10^4}{2.1\times10^5\times100}=6.85\times10^{-4}$, $1-e^{-x}\approx x=\boxed{6.85\times10^{-4}}$: la absorción neta es $\sim1500$ veces menor que sin emisión estimulada.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A5) Transición $n=4\to2$}
+Calcule $\lambda$ del fotón emitido, en \AA.
+\begin{solucion}
+$\frac1\lambda=R_H\big(\frac14-\frac1{16}\big)=1.097\times10^7\times0.1875\Rightarrow\boxed{\lambda=4862\ \text{\AA}}$ (H$\beta$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A6) Hidrógeno a $10^4$ K}
+$T=10^4$ K, $P_e=100$ dyn\,cm$^{-2}$. (a) $N_{II}/N_I$. (b) ¿Más o menos de la mitad ionizado?
+\begin{solucion}
+\textbf{(a)} $\log\frac{N_{II}}{N_I}=-6.854+10-2-0.176-0.301=0.669\Rightarrow\boxed{4.7}$. \textbf{(b)} Fracción ionizada $4.7/5.7=0.82$: \textbf{más de la mitad}. (Fracción neutra 0.18, la mitad que a 9500 K: el corte de Saha es muy pronunciado.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B3b) Densidad por Inglis--Teller}
+La última línea de Balmer resuelta es $n=14$. Estime $N_e$.
+\begin{solucion}
+$\log N_e=23.26-7.5\log14=23.26-8.596=14.66\Rightarrow\boxed{N_e=4.6\times10^{14}\ {\rm cm^{-3}}}$ ($4.6\times10^{20}$ m$^{-3}$). Es más denso que la fotosfera solar ($10^{13}$): mayor gravedad o mayor $P_e$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B4) La línea D2 del sodio}
+Na\,D2: $\lambda_0=5890$ \AA, $f_{12}=0.641$, $g_1=2$, $g_2=4$. (a) $A_{21}$. (b) El nivel decae además por otra vía con $A=5.0\times10^7$ s$^{-1}$: vida total. (c) Factor estimulado a 1\,$\mu$m y 5772 K; ¿importa más en el IR o el UV?
+\begin{solucion}
+\textbf{(a)} $A_{21}=6.670\times10^{15}\times\frac12\times\frac{0.641}{5890^2}=\boxed{6.16\times10^7\ {\rm s^{-1}}}$.
+\textbf{(b)} Se suman las \emph{tasas}: $\tau=\frac{1}{6.16\times10^7+5.0\times10^7}=\boxed{8.96\times10^{-9}\ {\rm s}}$ (sumar tiempos de vida está mal).
+\textbf{(c)} $x=\frac{1.4388\times10^4}{1\times5772}=2.493$, $1-e^{-x}=\boxed{0.917}$. Importa más en el \textbf{infrarrojo} (donde $h\nu\lesssim kT$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 7) Ly$\alpha$, Pa$\beta$ y He\,II}
+(a) $\lambda$ de Ly$\alpha$ y Pa$\beta$ ($n=5\to3$); ¿en qué banda? (b) Muestre que $E_{\rm ion}$(He\,II) $=54.4$ eV.
+\begin{solucion}
+\textbf{(a)} Ly$\alpha$: $\frac1\lambda=R_H\cdot\frac34\Rightarrow\boxed{121.5\ {\rm nm}}$ (UV, sólo desde el espacio). Pa$\beta$: $\frac1\lambda=R_H\big(\frac19-\frac1{25}\big)=7.80\times10^5$ m$^{-1}\Rightarrow\boxed{1282\ {\rm nm}}$ (IR cercano).
+\textbf{(b)} $E_1=-13.6\,Z^2=-13.6\times4=-54.4$ eV $\Rightarrow\boxed{54.4\ {\rm eV}}$. Sólo las estrellas O tienen fotones y temperaturas para formar He$^+$ y excitarlo: las líneas de He\,II marcan la clase O.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 8) Mitad de la absorción cancelada}
+¿A qué $\lambda$ cancela la emisión estimulada la mitad de la absorción a 5772 K? ¿Es observable desde el suelo?
+\begin{solucion}
+$e^{-h\nu/kT}=\frac12\Rightarrow\frac{h\nu}{kT}=\ln2\Rightarrow\lambda=\frac{1.4388\times10^4}{0.693\times5772}=\boxed{3.6\ \mu{\rm m}}$. Cae en la banda L (3.5--4.1\,$\mu$m), una ventana atmosférica parcial: observable desde sitios altos y secos.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 8) Máseres}
+Muestre que $\alpha_\nu<0$ si $n_2/g_2>n_1/g_1$. ¿Qué le pasa a un haz? ¿Por qué Boltzmann no lo permite?
+\begin{solucion}
+$\alpha_\nu=\frac{h\nu_0}{4\pi}n_1B_{12}\phi_\nu\big(1-\frac{g_1n_2}{g_2n_1}\big)$, negativo si $\frac{n_2}{g_2}>\frac{n_1}{g_1}$. Entonces $\tau_\nu<0$ y la solución formal da $I\propto e^{|\tau_\nu|}$: el haz se \textbf{amplifica} exponencialmente (máser/láser). Con Boltzmann $\frac{n_2/g_2}{n_1/g_1}=e^{-h\nu/kT}<1$ para toda $T>0$: hace falta un bombeo que llene el nivel superior.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 9) Boltzmann y Saha a $10^4$ K}
+(a) $n_2/n_1$ del H a $10^4$ K; factor respecto de 5772 K. (b) Explique por qué Saha contiene $N_e$ y Boltzmann no; ¿el máximo de Balmer de una supergigante está a mayor o menor $T$?
+\begin{solucion}
+\textbf{(a)} $kT=0.8617$ eV: $n_2/n_1=4e^{-11.84}=\boxed{2.9\times10^{-5}}$; frente a $5.0\times10^{-9}$ a 5772 K, un factor $\boxed{5800}$ con sólo un 73\% más de $T$.
+\textbf{(b)} La ionización libera un electrón, cuyos estados disponibles dependen del volumen por electrón $1/N_e$; la excitación no libera ninguna partícula. Así $N_{II}/N_I\propto1/N_e$. Una supergigante tiene $P_e$ baja, el H se ioniza a menor $T$ y el máximo de Balmer cae \textbf{más abajo} (8510 K con $P_e=10$ frente a 9520 K con 100).
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Usar $g_n=n^2$ o $2n$: es $g_n=2n^2$ (salvo cuando sólo algunos subniveles son accesibles, como 2p en Ly$\alpha$: $g_2=6$).
+\item Olvidar el $\log(U_{II}/U_I)=\log0.5$ en Saha, o poner $P_e$ en Pa en lugar de dyn\,cm$^{-2}$ ($1$ Pa $=10$ dyn\,cm$^{-2}$).
+\item Sumar tiempos de vida en vez de tasas: $\tau=1/\sum A_j$.
+\item Decir que las relaciones de Einstein sólo valen en equilibrio: son relaciones atómicas, válidas siempre.
+\item Aplicar Boltzmann para decidir la ionización: la etapa la fija Saha (con $N_e$); Boltzmann sólo reparte dentro de una etapa.
+\item Pensar que Balmer es máximo cuando el H está mayoritariamente neutro: es máximo con $\sim2/3$ ionizado.
+\item Interpretar la secuencia espectral como de composición: es de temperatura (ionización y excitación).
+\item Mezclar convenios de $B$ (frente a $J$ o frente a $u_\nu$).
+\end{itemize}
+\end{nota}
+
+\end{document}

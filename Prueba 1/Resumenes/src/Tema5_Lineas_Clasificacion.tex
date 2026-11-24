@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Tema 5 --- Perfiles de línea, curva de crecimiento y parámetros estelares (Clases 10--11)}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Tema 5}{Perfiles de línea, curva de crecimiento y parámetros estelares}{Clases 10 y 11: anchura equivalente; ensanchamiento natural, colisional y Stark, Doppler térmico y microturbulencia, perfil de Voigt, Zeeman, rotación, macroturbulencia y perfil instrumental; qué mecanismos cambian $W_\lambda$; poder resolvente; $\log g$ por la anchura de las líneas de H, $T_{\rm ef}$ por razones de líneas y por flujo y diámetro, $v\sin i$, curva de crecimiento y [Fe/H]; el caso de Vega (R\&L \S10.6; Böhm-Vitense; Gray, \emph{Stellar Photospheres}).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el tema en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+El Tema 4 dio $\alpha_\nu=\frac{h\nu}{4\pi}(n_1B_{12}-n_2B_{21})\phi_\nu$ con $\phi_\nu$ sin especificar. Este tema construye $\phi_\nu$ y lee la estrella.
+\begin{enumerate}
+  \item \textbf{Anchura equivalente} $W_\lambda=\int\frac{F_c-F_\lambda}{F_c}\dd\lambda$: el área de la línea, independiente de la resolución.
+  \item \textbf{Dos familias de perfiles locales:} \emph{lorentzianas} (natural $\gamma=\sum A$, colisional $\gamma_{col}=2N_p\sigma\bar v$; se suman las $\gamma$) y \emph{gaussianas} (Doppler térmico $\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{2kT/m}$ y microturbulencia $\xi_t$, en cuadratura). Su convolución es el \textbf{perfil de Voigt}: núcleo gaussiano y alas lorentzianas, con $a=\gamma/4\pi\Delta\nu_D$.
+  \item \textbf{Locales frente a globales.} Los mecanismos que reforman $\phi_\nu$ (natural, colisional/Stark, Doppler, microturbulencia, Zeeman) cambian $\tau_\nu$, y con ello $W_\lambda$ \emph{sólo si la línea está saturada}. Rotación, macroturbulencia e instrumento difuminan el flujo con un núcleo de área unidad: \textbf{nunca cambian $W_\lambda$}.
+  \item \textbf{Curva de crecimiento:} $W_\lambda\propto N$ (lineal), luego meseta $\propto\sqrt{\ln\tau_0}$ (saturada, la fija $\Delta\lambda_D$ y $\xi_t$), luego $\propto\sqrt{a\tau_0}$ (amortiguamiento).
+  \item \textbf{Parámetros de una estrella:} $T_{\rm ef}$ (qué líneas aparecen y sus razones; o flujo + diámetro), $\log g$ (anchura Stark de las líneas de H), [Fe/H] (área de una línea débil), $v\sin i$ (anchura de una línea estrecha) y $v_r$ (desplazamiento).
+\end{enumerate}
+\textbf{Clasificación MK:} G2\,V afirma un estado de ionización y excitación cercano a 5800 K (tipo) y un ensanchamiento por presión cercano a $\log g=4.4$ (clase de luminosidad).
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} $\Delta\lambda/\lambda_0=v_r/c$; $\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{\frac{2kT}{m}+\xi_t^2}$ (FWHM $=1.665\Delta\lambda_D$); $\Delta\nu_{\rm nat}=\gamma/2\pi$; $a=\frac{\gamma}{4\pi\Delta\nu_D}=\frac{\gamma\lambda_0^2}{4\pi c\Delta\lambda_D}$; $R=\lambda/\Delta\lambda$, $\Delta v=c/R$; $\Delta\lambda_L=\lambda_0v\sin i/c$, FWHM rotacional $1.559\Delta\lambda_L$ ($u=0.6$); línea débil $W_\lambda=\sqrt\pi\Delta\lambda_D\tau_0\propto Nf\lambda^2$; Stark $\Delta\log g=3\,\Delta\log\Delta\lambda_S$ (A, B).
+\end{clave}
+
+%======================================================================
+\section{Resumen por clase}
+%======================================================================
+\subsection{Clase 10: la forma de una línea espectral}
+\paragraph{Anchura equivalente.}
+\begin{equation}
+\boxed{W_\lambda=\int\frac{F_c-F_\lambda}{F_c}\dd\lambda}
+\end{equation}
+Es la anchura de un rectángulo negro que quita la misma energía (unidades de longitud de onda, típicamente m\AA). El espectrógrafo convoluciona el espectro: la profundidad y la anchura observadas son instrumentales; \textbf{el área no}. Lo estropean las mezclas con líneas vecinas y el continuo mal colocado.
+
+\paragraph{De la anchura equivalente a la densidad de columna (línea débil).} Con $\int\sigma_\nu\dd\nu=\frac{e^2f_{12}}{4\varepsilon_0m_ec}$:
+\begin{equation}
+W_\lambda=\frac{e^2}{4\varepsilon_0m_ec^2}Nf_{12}\lambda^2=8.85\times10^{-13}\ {\rm cm}\times Nf_{12}\lambda^2\quad(N\ {\rm en\ cm^{-2}},\ \lambda,W\ {\rm en\ cm}).
+\end{equation}
+Fe\,I a 5000 \AA, $f=0.01$, $W=10$ m\AA\ $\Rightarrow N=4.5\times10^{12}$ cm$^{-2}$. No aparece ninguna anchura: \textbf{una línea débil cuenta absorbentes}.
+
+\paragraph{Cómo entra el perfil.} $\phi_\nu$ normalizado ($\int\phi_\nu\dd\nu=1$, unidades Hz$^{-1}$) separa intensidad (en $B_{12}$ y las poblaciones) de forma. $W_\lambda=\int(1-e^{-\tau_\lambda})\dd\lambda$ con $\tau_\lambda\propto Nf_{12}\phi_\lambda$.
+\begin{itemize}
+  \item \textbf{Débil} ($\tau\ll1$): $W_\lambda\simeq\int\tau_\lambda\dd\lambda\propto Nf_{12}$; la forma se integra.
+  \item \textbf{Saturada} ($\tau\gg1$ en el núcleo): el núcleo negro no quita más; sólo crecen las longitudes de onda con $\tau\sim1$, y un perfil más ancho tiene más de ellas.
+\end{itemize}
+
+\paragraph{Qué fija la anchura.}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mecanismo & Lo fija & Perfil\\
+\midrule
+natural & constantes atómicas & lorentziano\\
+colisional (presión, Stark, van der Waals) & densidad & lorentziano\\
+Zeeman & campo $B$ & componentes desdobladas\\
+Doppler térmico & $T$ y masa atómica & gaussiano\\
+microturbulencia & movimientos de pequeña escala $\xi_t$ & gaussiano\\
+\midrule
+rotación & $v\sin i$ & convolución, $W_\lambda$ igual\\
+macroturbulencia & movimientos de gran escala & convolución, $W_\lambda$ igual\\
+velocidad radial & movimiento global $v_r$ & desplazamiento, no anchura\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Ensanchamiento natural.} Un nivel que decae con tasa $A_{21}$ vive $\tau=1/A_{21}$, así que $\Delta E\approx\hbar/\tau$ y $\Delta\nu\approx A_{21}/2\pi$. El decaimiento exponencial $e^{-\gamma t/2}$ tiene transformada de Fourier cuyo cuadrado es una lorentziana:
+\begin{equation}
+\phi_\nu^{\rm nat}=\frac{\gamma/4\pi^2}{(\nu-\nu_0)^2+(\gamma/4\pi)^2},\qquad\gamma=\sum_{k<2}A_{2k}+\sum_{k<1}A_{1k},\qquad\boxed{\Delta\nu_{\rm nat}=\frac{\gamma}{2\pi}},\ \ \Delta\lambda_{\rm nat}=\frac{\gamma\lambda_0^2}{2\pi c}.
+\end{equation}
+Ambos niveles aportan (el fundamental no tiene anchura: Ly$\alpha$ toma su anchura sólo del nivel superior). Línea óptica fuerte: $\gamma\sim10^8$ s$^{-1}$, $\Delta\lambda_{\rm nat}\sim10^{-4}$ \AA: nunca se resuelve sola. Las alas caen sólo como $\Delta\nu^{-2}$.
+
+\paragraph{Ensanchamiento colisional.} Cada encuentro con un vecino desplaza los niveles y deja al átomo con una fase no correlacionada. Con encuentros cada $\Delta t=1/(N_p\sigma\bar v)$, el espectro es de nuevo lorentziano con
+\begin{equation}
+\gamma_{col}=\frac{2}{\Delta t}=2N_p\sigma\bar v,\qquad\gamma=\gamma_{rad}+\gamma_{col}.
+\end{equation}
+Fotosfera solar ($N_p\approx10^{17}$ cm$^{-3}$ de H neutro, $\sigma\approx10^{-15}$ cm$^2$, $\bar v\approx10$ km\,s$^{-1}$): $\gamma_{col}\approx2\times10^8$ s$^{-1}$ (van der Waals), mayor que el radiativo. \textbf{El hidrógeno es el más sensible}: sus estados de igual $n$ y distinto $\ell$ están degenerados, así que el campo los mezcla y el desplazamiento es lineal en el campo (Stark lineal), con
+\begin{equation}
+\Delta\nu_S\propto n^2N_e^{2/3},
+\end{equation}
+que contra el apiñamiento $n^{-3}$ de la serie reproduce Inglis--Teller. Mayor $g$ $\Rightarrow$ mayor $N_e$ $\Rightarrow$ líneas de H más anchas: así se mide $\log g$ (en una enana blanca las líneas de Balmer tienen cientos de \AA).
+
+\paragraph{Doppler térmico y microturbulencia.} $\frac{\Delta\lambda}{\lambda_0}=\frac{v_r}{c}=-\frac{\Delta\nu}{\nu_0}$ ($v_r>0$ si se aleja). Un movimiento global desplaza; uno aleatorio ensancha. Las velocidades a lo largo de la visual de un gas maxwelliano son gaussianas:
+\begin{equation}
+\phi_\nu^D=\frac{1}{\sqrt\pi\Delta\nu_D}\exp\Big[-\Big(\frac{\nu-\nu_0}{\Delta\nu_D}\Big)^2\Big],\qquad\boxed{\Delta\nu_D=\frac{\nu_0}{c}\sqrt{\frac{2kT}{m}},\quad\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{\frac{2kT}{m}}}
+\end{equation}
+($\Delta\lambda_D$ es la semianchura a $1/e$; FWHM $=2\sqrt{\ln2}\,\Delta\lambda_D=1.665\,\Delta\lambda_D$.) Va como $m^{-1/2}$: H/Fe $=\sqrt{55.85/1.008}=7.4$. A 6000 K: H$\alpha$ $\Delta\lambda_D=0.218$ \AA; Fe a 5000 \AA, 22 m\AA. La \textbf{microturbulencia} (convección/granulación, celdas menores que el recorrido libre) se suma en cuadratura:
+\begin{equation}
+\boxed{\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{\frac{2kT}{m}+\xi_t^2}}\qquad\xi_t\approx1\text{--}2\ {\rm km\,s^{-1}}\ \text{(Sol)},\ \text{hasta 5 (supergigantes)}.
+\end{equation}
+Es un parámetro ajustado, no una velocidad medida.
+
+\paragraph{Perfil de Voigt.} Cada átomo lleva la lorentziana; el gas lo desplaza según la gaussiana: el perfil observado es su convolución.
+\begin{equation}
+\boxed{\phi_\nu=\frac{H(a,u)}{\sqrt\pi\Delta\nu_D},\quad H(a,u)=\frac a\pi\int_{-\infty}^\infty\frac{e^{-y^2}\dd y}{(u-y)^2+a^2},\quad u=\frac{\nu-\nu_0}{\Delta\nu_D},\quad a=\frac{\gamma}{4\pi\Delta\nu_D}}
+\end{equation}
+$a$ es la semianchura lorentziana en unidades de anchuras Doppler. Para $a\ll1$: \textbf{núcleo} $H\simeq e^{-u^2}$ ($|u|\lesssim1$, lo fijan $T$ y $\xi_t$) y \textbf{alas} $H\simeq\frac{a}{\sqrt\pi u^2}$ ($|u|\gg1$, las fija $\gamma$, es decir la presión). Fe a 5250 \AA, 5800 K: $\Delta\nu_D=2.5\times10^9$ Hz; con $\gamma=10^9$ s$^{-1}$, $a\approx0.03$ (típico $10^{-3}$--$10^{-1}$).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_voigt.pdf}
+\caption{Perfil de Voigt ($a=0.15$). En escala lineal el núcleo es casi gaussiano; en escala logarítmica las alas siguen a la lorentziana mucho después de que la gaussiana se ha extinguido.}
+\end{figure}
+
+\paragraph{Zeeman.} Un campo $B$ rompe la degeneración en $m$: $2J+1$ subniveles separados $\mu_BgB$. Triplete normal: una componente $\pi$ sin desplazar y dos $\sigma$ en
+\begin{equation}
+\Delta\lambda_B=\frac{e}{4\pi m_ec^2}g\lambda^2B=4.67\times10^{-13}\,g\lambda^2B\ \text{\AA}\quad(\lambda\ {\rm en\ \AA},\ B\ {\rm en\ G}).
+\end{equation}
+Crece como $\lambda^2$ (Doppler como $\lambda$): más fácil en el IR. Fe a 5000 \AA, $g=1.2$: 1 G $\to$ 0.014 m\AA; 1 kG $\to$ 14 m\AA\ ($\sim$ anchura Doppler); 3 kG (mancha) $\to$ 42 m\AA, visiblemente desdoblada. Bajo $\sim1$ kG el campo se mide en \emph{polarización} (las $\sigma$ tienen polarización circular opuesta a lo largo del campo).
+
+\paragraph{Rotación, macroturbulencia, instrumento.} Una franja a distancia fraccionaria $x$ del eje tiene $v_z=v\sin i\,x$; el máximo desplazamiento (limbo) es
+\begin{equation}
+\Delta\lambda_L=\frac{\lambda_0v\sin i}{c}.
+\end{equation}
+La línea observada es la intrínseca convolucionada con un núcleo nulo fuera de $\pm\Delta\lambda_L$ (semielipse para disco uniforme). La \emph{macroturbulencia} (celdas mayores que el recorrido libre) desplaza perfiles completos. El \emph{instrumento} convoluciona con anchura $\lambda/R$.
+
+\paragraph{Qué cambia $W_\lambda$.}
+\begin{itemize}
+  \item \textbf{Rotación, macroturbulencia e instrumento nunca cambian $W_\lambda$}, a ninguna profundidad: son convoluciones del flujo emergente con núcleos de área unidad.
+  \item \textbf{Los que reforman $\alpha_\nu$} (natural, colisional, Doppler, microturbulencia, Zeeman) cambian $W_\lambda$ \emph{sólo cuando la línea satura}. Mientras es delgada, $W_\lambda\propto Nf_{12}\lambda^2$.
+\end{itemize}
+
+\subsection{Clase 11: clasificación espectral y parámetros estelares}
+\paragraph{El instrumento.} Rendija $\to$ colimador $\to$ red $\to$ cámara $\to$ CCD. Ecuación de la red $d(\sin\alpha+\sin\beta)=m\lambda$; igualando la dispersión angular con la anchura de difracción de $N$ surcos:
+\begin{equation}
+\boxed{R\equiv\frac{\lambda}{\Delta\lambda}=mN,\qquad\Delta v=\frac cR}
+\end{equation}
+$R=2000$: 2.5 \AA, 150 km\,s$^{-1}$ (cartografiados). $R=22\,500$: 13.3 km\,s$^{-1}$ (APOGEE). $R=10^5$: 3 km\,s$^{-1}$ (UVES, ESPRESSO). La \emph{posición} se mide mucho mejor que $c/R$ (HARPS: 1 m\,s$^{-1}$ con $c/R=2.6$ km\,s$^{-1}$). Calibraciones: longitud de onda (lámpara Th--Ar, peine láser) y normalización del continuo (en estrellas frías el seudocontinuo queda bajo y $W_\lambda$ sale pequeña).
+
+\paragraph{Dos clases de ensanchamiento.} \textbf{Locales} (sobre $\phi_\nu$): natural, térmico, microturbulencia, presión/Stark, Zeeman; cambian $\tau_\nu$ y mueven la línea por la curva de crecimiento. \textbf{Globales} (sobre $F_\lambda$): rotación, macroturbulencia, instrumento; cambian profundidad y anchura, no $W_\lambda$. La frontera: tamaño de la celda frente al recorrido libre del fotón. Bajar $R$ hace la línea menos profunda y más ancha en el mismo factor; si el perfil instrumental domina, la profundidad central es $0.94\,W_\lambda/{\rm FWHM}_{\rm inst}$ ($0.94=2\sqrt{\ln2/\pi}$).
+
+\paragraph{Gravedad por la anchura de una línea de H.} Se mide la anchura total a media profundidad de una línea de Balmer (H$\gamma\approx15$ \AA\ en una A); instrumento, rotación y Doppler son despreciables; el error lo pone el continuo (1\% sobre $\sim40$ \AA\ $\to\sim10\%$ en anchura). Cadena: (1) Stark $\Delta\lambda_S\propto N_e^{2/3}$; (2) Saha liga $N_e$ con la presión; (3) hidrostática $P\approx2g/3\kappa$. En A/B ($\kappa$ ligado-libre del H, independiente de $P$): $P\propto g$, $N_e\propto g^{1/2}$. En F/G/K ($\kappa$ = H$^-$ $\propto P^{1/2}$): $P\propto g^{2/3}$, $N_e\propto g^{1/3}$.
+\begin{equation}
+\boxed{\Delta\lambda_S\propto g^{1/3}\ (\text{A, B}),\quad\Delta\lambda_S\propto g^{2/9}\ (\text{F, G, K});\qquad\Delta\log g=q\,\Delta\log\Delta\lambda_S,\ q=3\ \text{o}\ 9/2}
+\end{equation}
+El punto cero viene de una rejilla de modelos (calibrada con el Sol, binarias eclipsantes y enanas blancas). Un 10\% en anchura son 0.12 dex en una A. En estrellas frías se usan las alas de van der Waals (Mg\,I b, Na\,D, Ca\,I 4226) o el equilibrio de ionización Fe\,II/Fe\,I. Escala: Sol 4.4, gigante roja $\sim1.5$, supergigante roja $\sim0$, enana blanca $\sim8$; clase de luminosidad Ia (supergigante), III (gigante), V (secuencia principal).
+
+\paragraph{Temperatura por razones de líneas.} Pares vecinos de distintas etapas o niveles: He\,II 4686/He\,I 4471 (O), He\,I 4471/Mg\,II 4481 (B), Ca\,II K/Balmer (F, G). La razón cancela exposición, distancia y polvo (por eso la clasificación precede a la corrección por enrojecimiento); no cancela las mezclas. Cada línea tiene su máximo (He\,II 33\,000 K, He\,I 15\,300 K, Balmer 9520 K\dots), así que una razón es buen termómetro cerca de esos máximos. Sistema MK: tipo por comparación con estándares ($\sim$una subclase, $\sim200$ K cerca de A0). Sin líneas: Wien, colores calibrados, o flujo bolométrico + diámetro angular (todas necesitan corregir por polvo, que enrojece como una $T$ menor).
+
+\paragraph{Rotación por la anchura de una línea estrecha.} Se mide la FWHM de una línea metálica débil y aislada; se restan en cuadratura el instrumento ($\lambda/R$) y el gas ($1.665\lambda v_D/c$, $v_D=\sqrt{2kT/m+\xi_t^2}$); se divide por el factor de forma (FWHM rotacional $=\sqrt3\Delta\lambda_L$ para $u=0$, $=1.559\Delta\lambda_L$ para $u=0.6$) y se multiplica por $c/\lambda$. Es una primera estimación (la rotación no es gaussiana); un valor publicado ajusta el perfil o usa el primer cero de su transformada de Fourier ($0.660\,c/(\lambda v\sin i)$). Bajo $\sim5$ km\,s$^{-1}$ la macroturbulencia ($\zeta_{RT}=3$--10 km\,s$^{-1}$) se confunde con la rotación. \textbf{Sólo se mide $v\sin i$}: romper la degeneración exige interferometría, un eclipse o estadística.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_rotacion.pdf}
+\caption{Izquierda: núcleo rotacional para disco uniforme ($u=0$) y con oscurecimiento al limbo ($u=0.6$, más estrecho porque el limbo rápido es más tenue). Derecha: la misma línea difuminada por tres $v\sin i$; la anchura equivalente se conserva.}
+\end{figure}
+
+\paragraph{Abundancias y curva de crecimiento.} Se mide $W_\lambda$. Tres regímenes:
+\begin{itemize}
+  \item \textbf{Lineal} ($\tau_0\lesssim1$, pendiente 1): $W_\lambda=\sqrt\pi\,\Delta\lambda_D\tau_0\propto N$. Cuenta átomos.
+  \item \textbf{Saturado} (pendiente casi nula): núcleo negro, $W_\lambda\propto\sqrt{\ln\tau_0}$; la meseta la fija $v_D$, así que hay que conocer $\xi_t$.
+  \item \textbf{Amortiguamiento} (pendiente $\frac12$): las alas llevan el área, $W_\lambda\propto\sqrt{a\tau_0}$; hace falta $\gamma$.
+\end{itemize}
+Comprobación: $\tau_0=\frac{W_\lambda}{\lambda}\frac{c}{\sqrt\pi v_D}\lesssim1$. Un análisis real usa decenas de líneas: las débiles dan la abundancia, y $\xi_t$ se elige para que débiles e intensas den lo mismo. [Fe/H] $=\log_{10}$ del cociente Fe/H relativo al Sol. Medida \emph{diferencial} (misma línea, estrella del mismo tipo): se cancelan $f$, excitación, ionización y opacidad continua, y [Fe/H] $=\log(W_\star/W_{\rm std})$ en el régimen lineal.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_cog.pdf}
+\caption{Izquierda: curva de crecimiento para $a=0.01$ con sus tres asíntotas. Derecha: perfiles débil, saturado y con alas de amortiguamiento.}
+\end{figure}
+
+\paragraph{Una estrella de principio a fin: Vega.} (i) $f_{\rm bol}=2.99\times10^{-5}$ erg\,cm$^{-2}$s$^{-1}$ y $\theta=3.32$ mas $\Rightarrow T_{\rm ef}=\big[f_{\rm bol}/\sigma(\theta/2)^2\big]^{1/4}=9500$ K (A0, confirmado por Balmer máximo, sin He\,I y Ca\,II K débil). (ii) H$\gamma$ de 15 \AA\ $\Rightarrow\log g=3.9\pm0.2$ (rejilla), clase V. (iii) Fe\,II 4508: 9.5 m\AA\ frente a 30 m\AA\ en una estándar A0\,V ($\tau_0=0.14$ y 0.43, ambas lineales) $\Rightarrow$ [Fe/H] $=\log(9.5/30)=-0.50$. (iv) $v\sin i=21.5$ km\,s$^{-1}$; (v) $v_r=-13.9$ km\,s$^{-1}$. Vega es A0\,V; la interferometría muestra que rota cerca de la ruptura ($v\approx200$ km\,s$^{-1}$) vista casi desde el polo ($i=6.2^\circ$). $T_{\rm ef}$ y $v\sin i$ no suponen ETL; $\log g$ y [Fe/H] sí (correcciones no-ETL de 0.1--0.5 dex).
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Perfiles de línea (Clase 10)}
+\begin{tabular}{@{}ll@{}}
+Anchura equivalente & $W_\lambda=\int(F_c-F_\lambda)/F_c\,\dd\lambda$;\quad débil: $W_\lambda=8.85\times10^{-13}\,{\rm cm}\,Nf\lambda^2$\\
+Doppler & $\Delta\lambda/\lambda_0=v_r/c$\\
+Natural & $\phi=\frac{\gamma/4\pi^2}{(\nu-\nu_0)^2+(\gamma/4\pi)^2}$;\quad $\Delta\nu_{\rm nat}=\gamma/2\pi$;\quad $\Delta\lambda_{\rm nat}=\gamma\lambda_0^2/2\pi c$\\
+Colisional & $\gamma_{col}=2N_p\sigma\bar v$;\quad $\gamma=\gamma_{rad}+\gamma_{col}$;\quad Stark (H): $\Delta\nu_S\propto n^2N_e^{2/3}$\\
+Doppler térmico & $\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{2kT/m+\xi_t^2}$;\quad FWHM $=1.665\Delta\lambda_D$\\
+Voigt & $\phi=H(a,u)/\sqrt\pi\Delta\nu_D$;\ $a=\frac{\gamma}{4\pi\Delta\nu_D}=\frac{\gamma\lambda_0^2}{4\pi c\Delta\lambda_D}$;\ núcleo $e^{-u^2}$, alas $\frac{a}{\sqrt\pi u^2}$\\
+Zeeman & $\Delta\lambda_B=4.67\times10^{-13}g\lambda^2B$ \AA\ ($\lambda$ en \AA, $B$ en G)\\
+Rotación & $\Delta\lambda_L=\lambda_0v\sin i/c$;\ FWHM $\sqrt3\Delta\lambda_L$ ($u=0$), $1.559\Delta\lambda_L$ ($u=0.6$)
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Clasificación y parámetros (Clase 11)}
+\begin{tabular}{@{}ll@{}}
+Poder resolvente & $R=\lambda/\Delta\lambda=mN$;\quad $\Delta v=c/R$\\
+Instrumento dominante & profundidad central $=0.94\,W_\lambda/{\rm FWHM}_{\rm inst}$\\
+Gravedad & $\Delta\lambda_S\propto g^{1/3}$ (A, B), $g^{2/9}$ (F--K);\ $\Delta\log g=3\Delta\log\Delta\lambda_S$ (A)\\
+Curva de crecimiento & lineal $W=\sqrt\pi\Delta\lambda_D\tau_0$;\ saturada $\propto\sqrt{\ln\tau_0}$;\ amortig. $\propto\sqrt{a\tau_0}$\\
+Prueba de linealidad & $\tau_0=\frac{W_\lambda}{\lambda}\frac{c}{\sqrt\pi v_D}\lesssim1$\\
+Abundancia diferencial & [Fe/H] $=\log_{10}(W_\star/W_{\rm std})$ (líneas débiles)\\
+$T_{\rm ef}$ por diámetro & $f_{\rm bol}=\sigma T_{\rm ef}^4(\theta/2)^2$\\
+Rotación (estimación) & $\Delta\lambda_{\rm rot}=\sqrt{W_{\rm obs}^2-(\lambda/R)^2-(1.665\lambda v_D/c)^2}$, $v\sin i=\frac{c}{\lambda}\frac{\Delta\lambda_{\rm rot}}{1.559}$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--4 son la Hoja de Problemas 4; el 5 es del examen de práctica; el resto son problemas propuestos en las clases.
+
+\begin{ejercicio}{(Hoja 4, P1) Anchura Doppler de Ca\,II K}
+Ca\,II K, $\lambda_0=3934$ \AA, $T=6000$ K, $m=6.64\times10^{-26}$ kg. Halle $\Delta\lambda_D$ sin microturbulencia y con $\xi_t=1.5$ km\,s$^{-1}$.
+\begin{solucion}
+$\sqrt{2kT/m}=\sqrt{\frac{2(1.381\times10^{-23})(6000)}{6.64\times10^{-26}}}=1580$ m\,s$^{-1}$. $\Delta\lambda_D=3934\times\frac{1580}{2.998\times10^8}=\boxed{0.0207\ \text{\AA}=20.7\ {\rm m\AA}}$.
+Con $\xi_t$: $v_D=\sqrt{1580^2+1500^2}=2178$ m\,s$^{-1}$, $\Delta\lambda_D=\boxed{28.6\ {\rm m\AA}}$. La microturbulencia es tan importante como el término térmico (el calcio es pesado).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 4, P2) Elemento de resolución}
+Con $R=30\,000$ a 3934 \AA, halle $\Delta\lambda$ y $c/R$.
+\begin{solucion}
+$\Delta\lambda=3934/30\,000=\boxed{0.131\ \text{\AA}}$; $c/R=\boxed{10.0\ {\rm km\,s^{-1}}}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 4, P3) Anchura total registrada}
+La misma estrella tiene $v\sin i=12$ km\,s$^{-1}$. (a) $\Delta\lambda_L$ y $1.559\Delta\lambda_L$. (b) Anchura intrínseca $1.665\Delta\lambda_D$ (con $\xi_t$). (c) Anchura total sumando en cuadratura rotación, instrumento e intrínseca.
+\begin{solucion}
+\textbf{(a)} $\Delta\lambda_L=3934\times\frac{12}{2.998\times10^5}=\boxed{0.157\ \text{\AA}}$; $1.559\Delta\lambda_L=\boxed{0.245\ \text{\AA}}$.
+\textbf{(b)} $1.665\times0.0286=\boxed{0.048\ \text{\AA}}$.
+\textbf{(c)} $\sqrt{0.245^2+0.131^2+0.048^2}=\boxed{0.28\ \text{\AA}}$. Domina la rotación, seguida del instrumento; la anchura intrínseca casi no cuenta.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 4, P4) Línea débil y error en $\log g$}
+Una línea débil tiene $W_\lambda=25$ m\AA\ y $\Delta\lambda_D=28.6$ m\AA. (a) $\tau_0$. (b) $W_\lambda$ si los absorbentes se duplican (régimen lineal). (c) En una A, error en $\log g$ si la anchura de Balmer se mide al 8\% y al 20\%.
+\begin{solucion}
+\textbf{(a)} $\tau_0=\frac{W_\lambda}{\sqrt\pi\Delta\lambda_D}=\frac{25}{1.7725\times28.6}=\boxed{0.49}$: régimen lineal.
+\textbf{(b)} $W\propto N$: $\boxed{50\ {\rm m\AA}}$.
+\textbf{(c)} $\Delta\log g=3\log_{10}(1.08)=\boxed{0.10\ {\rm dex}}$; $3\log_{10}(1.20)=\boxed{0.24\ {\rm dex}}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B5) Línea de magnesio}
+Mg ($A=24$), $\lambda_0=5175$ \AA, $T=6000$ K. (a) $\Delta\lambda_D$ sin microturbulencia. (b) Con $\xi_t=1.0$ km\,s$^{-1}$; ¿qué contribución es mayor? (c) Con $\gamma=2\times10^8$ s$^{-1}$, anchura natural en frecuencia; ¿qué fija el núcleo gaussiano de una línea fotosférica?
+\begin{solucion}
+\textbf{(a)} $m=24\times1.661\times10^{-27}$ kg; $\sqrt{2kT/m}=2039$ m\,s$^{-1}$; $\Delta\lambda_D=5175\times\frac{2039}{2.998\times10^8}=\boxed{0.0352\ \text{\AA}}$.
+\textbf{(b)} $v_D=\sqrt{2039^2+1000^2}=2271$ m\,s$^{-1}$, $\Delta\lambda_D=\boxed{0.0392\ \text{\AA}}$; el \textbf{térmico} es mayor (2039 frente a 1000 m\,s$^{-1}$).
+\textbf{(c)} $\Delta\nu_{\rm nat}=\frac{\gamma}{2\pi}=\boxed{3.2\times10^7\ {\rm Hz}}$. El núcleo gaussiano lo fija el \textbf{ensanchamiento Doppler térmico} (más microturbulencia).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 10) Escalado de la anchura Doppler}
+Para H a 5000 \AA\ y 6000 K, $\Delta\lambda_D=166$ m\AA. Halle $\Delta\lambda_D$ para Mg ($A=24.3$) a la misma $\lambda$ y 10\,000 K.
+\begin{solucion}
+$\Delta\lambda_D\propto\sqrt{T/m}$: $166\sqrt{\frac{10\,000}{6000}\cdot\frac{1.008}{24.3}}=166\times0.263=\boxed{43.6\ {\rm m\AA}}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 10) Parámetro de Voigt y alas}
+$\gamma=2\times10^8$ s$^{-1}$, $\Delta\nu_D=2.5\times10^9$ Hz. (a) $a$. (b) Con $\tau_0=10^4$ y $H\simeq a/\sqrt\pi u^2$, ¿a cuántas anchuras Doppler cae $\tau$ a 1?
+\begin{solucion}
+\textbf{(a)} $a=\frac{2\times10^8}{4\pi\times2.5\times10^9}=\boxed{6.4\times10^{-3}}$.
+\textbf{(b)} $\tau(u)=\tau_0\frac{a}{\sqrt\pi u^2}=1\Rightarrow u=\sqrt{\frac{\tau_0a}{\sqrt\pi}}=\sqrt{\frac{10^4\times6.4\times10^{-3}}{1.7725}}=\boxed{6.0}$ anchuras Doppler: muy en las alas, donde la gaussiana ya es despreciable ($e^{-36}$).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 10) Resolución y anchura equivalente}
+Una línea débil aislada tiene $W_\lambda=40$ m\AA. Con la mitad de poder resolvente aparece la mitad de profunda. (a) ¿$W_\lambda$ ahora? (b) ¿Factor en la FWHM? (c) ¿Cambia (a) si la estrella rota rápido?
+\begin{solucion}
+\textbf{(a)} $\boxed{40\ {\rm m\AA}}$: el instrumento es una convolución de área unidad. \textbf{(b)} Misma área con la mitad de profundidad: FWHM $\times\boxed{2}$. \textbf{(c)} \textbf{No}: la rotación también es una convolución de área unidad.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 11) Espectrógrafo y rotación lenta}
+$R=40\,000$ a 5000 \AA. (a) Elemento de resolución y $c/R$. (b) $v\sin i=8$ km\,s$^{-1}$, anchura intrínseca 0.065 \AA: anchura medida (cuadratura, factor 1.559) frente a la de una estrella sin rotación.
+\begin{solucion}
+\textbf{(a)} $\Delta\lambda=\boxed{0.125\ \text{\AA}}$, $c/R=\boxed{7.5\ {\rm km\,s^{-1}}}$.
+\textbf{(b)} $\Delta\lambda_L=5000\times8/2.998\times10^5=0.133$ \AA; $1.559\Delta\lambda_L=0.208$ \AA. Total $\sqrt{0.208^2+0.125^2+0.065^2}=\boxed{0.25\ \text{\AA}}$; sin rotación $\sqrt{0.125^2+0.065^2}=\boxed{0.14\ \text{\AA}}$. Aunque $v\sin i\approx c/R$, la rotación casi duplica la anchura: es medible.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 11) Baja resolución}
+$W_\lambda=80$ m\AA\ a 5500 \AA, observada con $R=10^5$ y $R=5000$. (a) Anchura instrumental en cada caso. (b) ¿Qué le pasa a $W_\lambda$? (c) Profundidad central con $R=5000$.
+\begin{solucion}
+\textbf{(a)} $5500/10^5=\boxed{0.055\ \text{\AA}}$ y $5500/5000=\boxed{1.1\ \text{\AA}}$. \textbf{(b)} No cambia: el difuminado conserva el área. \textbf{(c)} $0.94\times0.080/1.1=\boxed{0.068}$: una línea de 80 m\AA\ queda como una depresión del 7\%.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 11) ¿Lineal o saturada?}
+A 5000 \AA, $\Delta\lambda_D=40$ m\AA\ y $W_\lambda=55$ m\AA. (a) $\tau_0$ suponiendo régimen lineal. (b) ¿Se justifica? ¿Qué pasa con $W_\lambda$ si se duplican los absorbentes?
+\begin{solucion}
+\textbf{(a)} $\tau_0=\frac{55}{1.7725\times40}=\boxed{0.78}$. \textbf{(b)} Marginal: $\tau_0<1$ pero cerca, así que la línea ya está empezando a saturar (a $\tau_0\approx0.8$ la $W_\lambda$ de una gaussiana queda $\sim$20--25\% por debajo de la relación lineal). Al duplicar $N$, $W_\lambda$ crece \textbf{menos que el doble} (no llega a 110 m\AA): se entra en la rodilla de la curva de crecimiento.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 11) $T_{\rm ef}$ de Vega}
+$f_{\rm bol}=2.99\times10^{-5}$ erg\,cm$^{-2}$s$^{-1}$, $\theta=3.32$ mas. Halle $T_{\rm ef}$.
+\begin{solucion}
+$\theta/2=\frac{3.32\times10^{-3}}{2\times206\,265}=8.05\times10^{-9}$ rad. $T_{\rm ef}=\Big[\frac{f_{\rm bol}}{\sigma(\theta/2)^2}\Big]^{1/4}=\Big[\frac{2.99\times10^{-5}}{5.67\times10^{-5}\times(8.05\times10^{-9})^2}\Big]^{1/4}=\boxed{9500\ {\rm K}}$ (cgs: $\sigma=5.67\times10^{-5}$ erg\,cm$^{-2}$s$^{-1}$K$^{-4}$). No necesita distancia ni ETL.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Decir que la rotación o la baja resolución cambian $W_\lambda$: sólo la redistribuyen.
+\item Sumar la microturbulencia linealmente: va en cuadratura con la velocidad térmica.
+\item Confundir $\Delta\lambda_D$ (semianchura a $1/e$) con la FWHM ($1.665\Delta\lambda_D$).
+\item Usar $\Delta\nu_{\rm nat}=\gamma$ o $\gamma/4\pi$: la FWHM natural es $\gamma/2\pi$ (y $a$ usa la semianchura $\gamma/4\pi$).
+\item Usar la masa del H para un ion pesado (o la masa en u sin convertir a kg).
+\item Leer una abundancia de una línea saturada sin conocer $\xi_t$.
+\item Pensar que se mide $v$: sólo se mide $v\sin i$.
+\item Olvidar que en estrellas frías la gravedad se lee mejor del equilibrio Fe\,I/Fe\,II que de las líneas de H.
+\end{itemize}
+\end{nota}
+
+\end{document}
