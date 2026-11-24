@@ -16,7 +16,14 @@ Astrophysical-Process/
 │   ├── Practice Exam/            Examen de práctica, soluciones (EN/ES) y hoja de fórmulas
 │   ├── Resumen_Materia.pdf       Resumen de las clases 1–9
 │   ├── Formulario.pdf
-│   └── Ejercicios_Soluciones.pdf
+│   ├── Ejercicios_Soluciones.pdf
+│   └── Resumenes/
+│       ├── Tema1_CampoRadiacion_Transferencia.pdf
+│       ├── Tema2_AtmosferaGris_Limbo.pdf
+│       ├── Tema3_Opacidad.pdf
+│       ├── Tema4_Atomo_Transiciones_Saha.pdf
+│       ├── Tema5_Lineas_Clasificacion.pdf
+│       └── src/                  Fuentes LaTeX + script de figuras
 ├── Prueba 2/                     R&L Caps. 2–4: campos, cargas en movimiento, relatividad
 │   ├── conts2.txt
 │   └── Resumenes/
@@ -51,6 +58,17 @@ Material:
 - Cuatro guías de problemas y cuatro tareas, con soluciones.
 - Examen de práctica resuelto, en inglés y en español.
 - Resumen, formulario y ejercicios resueltos.
+- Resúmenes por tema en `Resumenes/`. Siguen las clases, no los capítulos del libro, porque sólo las Clases 1–3 coinciden con el capítulo 1 de Rybicki & Lightman:
+
+| PDF | Clases | Temas |
+|---|---|---|
+| `Tema1_CampoRadiacion_Transferencia.pdf` | 1–3 | Planck, Stefan–Boltzmann, Wien, $T_{\rm ef}$; intensidad específica y momentos, presión de radiación, límite de Eddington; ecuación de transferencia, solución formal, ETL y Kirchhoff, líneas de absorción y emisión |
+| `Tema2_AtmosferaGris_Limbo.pdf` | 4–5 | Equilibrio radiativo, aproximación gris y de Eddington, $T(\tau)$, presión y $\log g$; Eddington–Barbier, oscurecimiento al limbo, tránsitos |
+| `Tema3_Opacidad.pdf` | 6 | Fuentes de opacidad, H⁻, Thomson, Kramers, media de Rosseland, mecanismo κ |
+| `Tema4_Atomo_Transiciones_Saha.pdf` | 7–9 | Átomo de hidrógeno, series, Inglis–Teller; coeficientes de Einstein, fuerza de oscilador, líneas prohibidas; Boltzmann, Saha, secuencia espectral |
+| `Tema5_Lineas_Clasificacion.pdf` | 10–11 | Anchura equivalente, perfiles natural, colisional, Doppler y Voigt, Zeeman, rotación; curva de crecimiento, $\log g$, $T_{\rm ef}$, [Fe/H] y $v\sin i$ |
+
+Cada tema incluye las preguntas de las Hojas de Problemas y del examen de práctica que le corresponden, resueltas. Usan unidades SI, como los apuntes; Saha, $f_{12}$ y las densidades de partículas van en cgs, como en las clases.
 
 ### Prueba 2: Rybicki & Lightman, capítulos 2–4
 
@@ -81,6 +99,8 @@ Cada PDF por capítulo sigue la misma estructura:
    - una lista de errores típicos.
 
 Los gráficos se generan con Python. Las secciones que no vienen de Rybicki & Lightman van marcadas como **complemento** (regiones HII, gas caliente del ISM, jets).
+
+Los resúmenes de la Prueba 1 tienen la misma estructura con dos diferencias: el resumen va por clase y no por sección del libro, y los ejercicios resueltos son las Hojas de Problemas, el examen de práctica y los problemas propuestos en las clases.
 
 ## Recompilar los resúmenes
 

@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Tema 1 --- Cuerpo negro, campo de radiación y transferencia (Clases 1--3)}
+\fancyhead[R]{\small\thepage}
+
+\begin{document}
+\portada{Tema 1}{Cuerpo negro, campo de radiación y ecuación de transferencia}{Clases 1, 2 y 3: función de Planck y sus límites, Stefan--Boltzmann, Wien, $T_{\rm ef}$; intensidad específica y sus momentos, presión de radiación, límite de Eddington, recorrido libre medio; coeficientes de absorción y emisión, ecuación de transferencia, profundidad óptica, función fuente, solución formal, ETL y ley de Kirchhoff, líneas de absorción y emisión (R\&L \S1.1--1.5; Böhm-Vitense caps.~4--5).}
+
+\tableofcontents
+
+%======================================================================
+\section{Síntesis: el tema en una página}
+%======================================================================
+\begin{idea}[La línea argumental]
+Casi todo lo que sabemos de una estrella llega como luz, y la luz se altera por tres procesos: \textbf{emisión} (crea fotones), \textbf{absorción} (los destruye) y \textbf{dispersión} (los redirige). Este tema da el lenguaje para describirlos.
+\begin{enumerate}
+  \item \textbf{Clase 1 --- radiación térmica.} Un cuerpo en equilibrio radia la función de Planck $B_\nu(T)$, que depende sólo de $T$. Sus límites (Rayleigh--Jeans en radio, Wien en el azul) y sus integrales dan $F=\sigma T^4$ y $\lambda_{\max}T=2.898\times10^{-3}$ m\,K. La \textbf{temperatura efectiva} se \emph{define} por $L=4\pi R^2\sigma T_{\rm ef}^4$.
+  \item \textbf{Clase 2 --- el campo de radiación.} La cantidad fundamental es la \textbf{intensidad específica} $I_\nu$: es el brillo superficial y es \emph{constante a lo largo de un rayo} en el vacío. Todo lo demás son promedios angulares (momentos): $J_\nu$ \emph{calienta}, $F_\nu=4\pi H_\nu$ \emph{transporta energía}, $P_\nu=4\pi K_\nu/c$ \emph{empuja}. Campo isótropo: $F=0$, $P=u/3$.
+  \item \textbf{Clase 3 --- transferencia.} En la materia, $\dd I_\nu/\dd s=-\kappa_\nu\rho I_\nu+j_\nu$. Contando distancia en recorridos libres medios ($\dd\tau_\nu=\kappa_\nu\rho\,\dd s$) queda
+  \[
+  \boxed{\frac{\dd I_\nu}{\dd\tau_\nu}=S_\nu-I_\nu},\qquad S_\nu=\frac{j_\nu}{\kappa_\nu\rho},\qquad I_\nu(\tau_\nu)=I_\nu(0)e^{-\tau_\nu}+\int_0^{\tau_\nu}S_\nu(t)e^{-(\tau_\nu-t)}\dd t .
+  \]
+  Toda la dificultad está en $S_\nu$. En ETL, $S_\nu=B_\nu(T)$ (Kirchhoff); con dispersión, $S_\nu=(1-\varepsilon)J_\nu+\varepsilon B_\nu$.
+\end{enumerate}
+\textbf{Aplicación central:} una sola ecuación (la capa $I=I_0e^{-\tau}+S(1-e^{-\tau})$) reproduce las tres leyes de Kirchhoff de la espectroscopía: un cuerpo grueso da continuo, un gas delgado sin fondo da emisión, y un gas frío sobre una fuente caliente da absorción. \textbf{Las estrellas muestran líneas de absorción porque su temperatura (y su $S_\nu$) decrece hacia afuera.}
+\end{idea}
+
+\begin{clave}
+\textbf{Para el examen:} Wien $\lambda_{\max}T=2.898\times10^{-3}$ m\,K; $F=\sigma T^4$; $L=4\pi R^2\sigma T_{\rm ef}^4$; $F=\pi I$ en una superficie; $\Omega\approx\pi R^2/d^2$, $F=I\Omega$; $P_{\rm rad}=\tfrac13aT^4$; $\ell=1/\kappa\rho$; $A_\nu=1.086\,\tau_\nu$; capa uniforme $I=S(1-e^{-\tau_0})$; $L_{\rm Edd}=4\pi GMc/\kappa$.
+\end{clave}
+
+%======================================================================
+\section{Resumen por clase}
+%======================================================================
+\subsection{Clase 1: procesos radiativos y la luz de las estrellas}
+\paragraph{Fotones y temperatura.} Un fotón lleva $E=h\nu=hc/\lambda$. Como la materia a temperatura $T$ tiene energías $\sim kT$, emite fotones con
+\[
+h\nu\sim kT\iff\lambda\sim\frac{hc}{kT}\approx\frac{1.4\times10^{-2}\ {\rm m\,K}}{T}.
+\]
+Así, una fotosfera de 6000 K radia en $\sim1\,\mu$m, el gas de cúmulos ($10^7$ K) en rayos X y el fondo cósmico (2.7 K) en milimétrico.
+
+\paragraph{La luz rara vez llega intacta.} En su camino atraviesa la \textbf{atmósfera estelar} (donde se forman las líneas), el \textbf{polvo interestelar} (que atenúa y \emph{enrojece}) y la \textbf{atmósfera terrestre}, que sólo deja dos ventanas anchas: la \emph{óptica} y la de \emph{radio} ($\sim1$ cm a $\sim20$ m); el IR cercano tiene ventanas parciales (sitios altos y secos) y todo lo que está bajo $\sim300$ nm exige ir al espacio. Capas: troposfera (H$_2$O, CO$_2$ absorben el IR), estratosfera (el ozono absorbe el UV), termosfera (absorbe rayos X y EUV).
+
+\paragraph{La atmósfera estelar.} Sólo vemos una piel delgada: la \textbf{fotosfera} (donde nace el continuo); encima, un mínimo de temperatura ($\sim4400$ K en el Sol), la cromosfera ($\sim2\times10^4$ K) y la corona ($\sim10^6$ K). \emph{El continuo lleva la temperatura; las líneas llevan composición, presión y velocidades.}
+
+\paragraph{Función de Planck.} Intensidad de un cuerpo negro, por unidad de frecuencia o de longitud de onda:
+\begin{equation}
+B_\nu(T)=\frac{2h\nu^3}{c^2}\frac{1}{e^{h\nu/kT}-1},\qquad B_\lambda(T)=\frac{2hc^2}{\lambda^5}\frac{1}{e^{hc/\lambda kT}-1}.
+\end{equation}
+\textbf{Rayleigh--Jeans} (clásico). Se cuentan los modos de una cavidad, $n(\nu)\dd\nu=\frac{8\pi\nu^2}{c^3}\dd\nu$ (octante de esfera $\times2$ polarizaciones), se da a cada uno la energía $kT$ (equipartición) y se pasa de densidad de energía a intensidad con $c/4\pi$:
+\[
+u_\nu=\frac{8\pi\nu^2}{c^3}kT\ \Rightarrow\ B_\nu=\frac{c}{4\pi}u_\nu=\frac{2\nu^2kT}{c^2}\qquad(h\nu\ll kT,\ \text{sin }h).
+\]
+Diverge como $\nu^2$: \textbf{catástrofe ultravioleta}. Planck: un modo sólo intercambia energía en paquetes $h\nu$, así que los modos con $h\nu\gg kT$ no se excitan y aparece la \textbf{cola de Wien} $B_\nu\to\frac{2h\nu^3}{c^2}e^{-h\nu/kT}$.
+\begin{itemize}
+  \item \textbf{RJ = radioastronomía.} A 1 GHz, $h\nu/k\approx0.05$ K. Como $B_\nu\propto T$, se usa la \textbf{temperatura de brillo} $T_b=c^2I_\nu/2\nu^2k$.
+  \item \textbf{Wien = sensibilidad exponencial a $T$.} El flujo cambia en un factor $\sim e^{(h\nu/kT)(\delta T/T)}$. Para el Sol a 300 nm ($h\nu/kT\approx8$), un 10\% más de $T$ más que duplica el flujo UV, mientras el flujo total sube sólo 50\%. Por eso los colores son buenos termómetros, y en un sistema compuesto la componente caliente domina el azul.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig1_planck.pdf}
+\caption{Izquierda: $B_\lambda$ a tres temperaturas; las curvas están anidadas y el máximo se desplaza como $1/T$ (su altura crece como $T^5$). Derecha: la función de Planck y sus dos límites.}
+\end{figure}
+
+\paragraph{Stefan--Boltzmann.} Integral angular sobre el hemisferio exterior (con $B_\nu$ isótropa):
+\[
+F_\nu=\int B_\nu\cos\theta\,\dd\Omega=2\pi B_\nu\int_0^{\pi/2}\cos\theta\sin\theta\,\dd\theta=\pi B_\nu .
+\]
+Integral en frecuencia con $x=h\nu/kT$ y $\int_0^\infty\frac{x^3}{e^x-1}\dd x=\frac{\pi^4}{15}$:
+\begin{equation}
+\boxed{F=\int\pi B_\nu\dd\nu=\sigma T^4,\qquad \sigma=\frac{2\pi^5k^4}{15c^2h^3}=5.67\times10^{-8}\ {\rm W\,m^{-2}K^{-4}}}
+\end{equation}
+La dependencia $T^4$ aparece \emph{antes} de evaluar la integral (sale de $(kT/h)^4$).
+
+\paragraph{Ley de Wien.} Con $x=hc/\lambda kT$ y $\dd x/\dd\lambda=-x/\lambda$, $\frac{\dd\ln B_\lambda}{\dd\lambda}=0$ da $5-x=5e^{-x}$; iterando desde $x_0=5$: $x=4.965$. Entonces
+\begin{equation}
+\boxed{\lambda_{\max}T=\frac{hc}{4.965\,k}=2.898\times10^{-3}\ {\rm m\,K}}
+\end{equation}
+Sol (5772 K): 502 nm (verde). Estrella O (30\,000 K): 97 nm. Estrella M (3000 K): 966 nm.
+\begin{nota}[Cuidado]
+El máximo de $B_\nu$ y el de $B_\lambda$ \textbf{no} caen en la misma longitud de onda ($\nu_{\max}$ cumple $h\nu_{\max}=2.82\,kT$). La ley de Wien del curso es la de $B_\lambda$.
+\end{nota}
+
+\paragraph{Temperatura efectiva.} Es una \emph{definición}: la $T$ del cuerpo negro que radia el mismo flujo total,
+\begin{equation}
+F_{\rm sup}\equiv\sigma T_{\rm ef}^4,\qquad L=4\pi R^2\sigma T_{\rm ef}^4 .
+\end{equation}
+Sol: $L_\odot=3.83\times10^{26}$ W, $R_\odot=6.96\times10^8$ m $\Rightarrow T_{\rm ef}=5772$ K. Su significado físico (la $T$ real en $\tau=2/3$) aparece en el Tema 2.
+
+\paragraph{Secuencia espectral (primera mirada).} OBAFGKM es una secuencia de \textbf{temperatura}: O $\gtrsim3\times10^4$ K, B $10^4$--$3\times10^4$, A 7500--$10^4$, F 6000--7500, G 5200--6000, K 3700--5200, M $\lesssim3700$ K (valores del \textbf{formulario oficial} de la evaluación; el del examen de práctica daba G 5300--6000, K 3900--5300, M $\lesssim3900$ K, así que en la prueba usa los oficiales). Enigma: las líneas de Balmer son máximas en las A aunque el H es igual de abundante en todas (lo resuelven Saha y Boltzmann, Tema 4).
+
+\paragraph{La atmósfera como emisora y el efecto invernadero.} La atmósfera ($\sim255$ K) tiene su máximo de Wien en $\approx11\,\mu$m, justo donde es opaca (H$_2$O, CO$_2$). Por Kirchhoff, un buen absorbente es un buen emisor: (i) el cielo infrarrojo es brillante (por eso los detectores IR se enfrían y se observa desde el espacio); (ii) el suelo reemite en el IR, la atmósfera lo devuelve, y la superficie queda en $\sim288$ K en vez de $\sim255$ K (efecto invernadero). En el óptico la atmósfera está demasiado fría para emitir: sólo quita luz (absorción y dispersión).
+
+\subsection{Clase 2: el campo de radiación}
+\paragraph{Flujo y ley del inverso del cuadrado.} Flujo $F$ [W\,m$^{-2}$]: energía por unidad de área y de tiempo; luminosidad $L=\oint F\dd A$ [W]. Para una fuente isótropa, la misma $L$ cruza cada esfera envolvente:
+\begin{equation}
+\boxed{F=\frac{L}{4\pi r^2}}
+\end{equation}
+El flujo cae porque la misma energía se reparte en más área, \emph{no} porque la luz se debilite. Magnitudes: $m-M=5\log_{10}(d/10\,{\rm pc})$ y $\Delta m=-2.5\log_{10}(F_2/F_1)$.
+
+\paragraph{Ángulo sólido.} $\dd\Omega=\dd A/r^2=\sin\theta\,\dd\theta\,\dd\phi$; con simetría azimutal $\dd\Omega=2\pi\,\dd\mu$, $\mu=\cos\theta$. Esfera completa: $4\pi$ sr. Cono de semiángulo $\alpha$: $\Omega=2\pi(1-\cos\alpha)\approx\pi\alpha^2$. Sol desde la Tierra: $\Omega\approx6.8\times10^{-5}$ sr (casi igual que la Luna: eclipses).
+
+\paragraph{Intensidad específica.} Energía por unidad de área, tiempo, frecuencia y ángulo sólido alrededor de una dirección:
+\begin{equation}
+\dd E=I_\nu\cos\theta\,\dd A\,\dd\Omega\,\dd\nu\,\dd t .
+\end{equation}
+Es la cantidad fundamental por dos razones: (1) es \textbf{constante a lo largo de un rayo} en el vacío; (2) todas las demás cantidades son promedios angulares de ella.
+
+\paragraph{Constancia de $I_\nu$.} Dos áreas $\dd A_1$, $\dd A_2$ separadas $r$: $\dd\Omega_1=\dd A_2/r^2$, $\dd\Omega_2=\dd A_1/r^2$. Conservación de la energía: $I_1\dd A_1\dd\Omega_1=I_2\dd A_2\dd\Omega_2\Rightarrow I_1=I_2$, es decir
+\begin{equation}
+\boxed{\frac{\dd I_\nu}{\dd s}=0\quad\text{(espacio libre)}}
+\end{equation}
+Consecuencias: el brillo superficial no depende de la distancia; \textbf{ningún sistema óptico pasivo aumenta el brillo} (no se enciende papel con luz de Luna: a lo más llega a $\sim400$ K); un objeto \emph{resuelto} (galaxia, planeta) mide un $I$ verdadero por píxel, una estrella \emph{no resuelta} sólo da flujo. En cosmología el brillo superficial cae como $(1+z)^4$.
+
+\paragraph{El inverso del cuadrado, otra vez.} Para una fuente pequeña, $F=\int I_\nu\cos\theta\dd\Omega\approx I_\nu\Delta\Omega$ con $\Delta\Omega\propto1/r^2$: \emph{el brillo de cada región no cambia; sólo se encoge el ángulo sólido}.
+
+\paragraph{Temperatura de brillo.} $I_\nu=B_\nu(T_b)$; en RJ, $T_b=\frac{c^2}{2\nu^2k}I_\nu$. Se conserva a lo largo de un rayo. Para un cuerpo negro es la $T$ física; si no, es sólo otra forma de escribir $I_\nu$ (ej.: el Sol a 1 m de longitud de onda tiene $T_b\sim10^6$ K porque se ve la corona).
+
+\paragraph{Momentos.} Con $\dd\Omega=2\pi\dd\mu$:
+\begin{equation}
+J_\nu=\frac12\int_{-1}^{1}I_\nu\dd\mu,\qquad H_\nu=\frac12\int_{-1}^{1}I_\nu\mu\,\dd\mu,\qquad K_\nu=\frac12\int_{-1}^{1}I_\nu\mu^2\dd\mu .
+\end{equation}
+\begin{itemize}
+  \item $J_\nu$ (\textbf{calienta}): brillo medio que incide desde todas las direcciones; controla fotoexcitación y fotoionización. Densidad de energía $u_\nu=\frac1c\int I_\nu\dd\Omega=\frac{4\pi}{c}J_\nu$; para un cuerpo negro $u=aT^4$.
+  \item $F_\nu=4\pi H_\nu=\int I_\nu\cos\theta\dd\Omega$ (\textbf{transporta}): flujo neto; $L=4\pi r^2F$. Si es constante con la profundidad: equilibrio radiativo (Tema 2).
+  \item $P_\nu=\frac1c\int I_\nu\cos^2\theta\dd\Omega=\frac{4\pi}{c}K_\nu$ (\textbf{empuja}): un $\cos\theta$ por el área proyectada y otro por el momento proyectado ($p=h\nu/c$).
+\end{itemize}
+Superficie de brillo uniforme: $F=2\pi I\int_0^1\mu\dd\mu=\pi I$ (de ahí $F_\nu=\pi B_\nu$).
+
+\paragraph{Campo isótropo.} $I_\nu$ sale de las integrales: $J_\nu=I_\nu$; $H_\nu=0$ (los hemisferios se cancelan); $K_\nu=\frac12I_\nu\cdot\frac23=\frac13J_\nu$. Por tanto
+\begin{equation}
+\boxed{F_\nu=0,\qquad P_\nu=\tfrac13u_\nu,\qquad P_{\rm rad}=\tfrac13aT^4\ \text{(cuerpo negro)}}
+\end{equation}
+El $\frac13$ es el promedio de $\cos^2\theta$, el mismo de $P=\frac13nm\avg{v^2}$ en teoría cinética. En el interior solar el campo es casi isótropo; la anisotropía residual ($\sim10^{-10}$) transporta toda la luminosidad. En el centro del Sol ($1.5\times10^7$ K): $P_{\rm rad}\approx1.3\times10^{13}$ Pa, $\sim10^{-3}$ de la presión del gas; $P_{\rm rad}/P_{\rm gas}\propto T^3/\rho$ crece en estrellas masivas.
+
+\paragraph{Límite de Eddington.} Un flujo $F$ deposita fuerza por unidad de masa $\kappa F/c$ ($\kappa$: sección eficaz por unidad de masa, m$^2$\,kg$^{-1}$). Con $F=L/4\pi r^2$, igualar $\kappa L/4\pi r^2c$ a $GM/r^2$ (el radio se cancela):
+\begin{equation}
+\boxed{L_{\rm Edd}=\frac{4\pi GMc}{\kappa}}\approx1.3\times10^{31}\Big(\frac{M}{M_\odot}\Big)\ {\rm W}\approx3\times10^4\Big(\frac{M}{M_\odot}\Big)L_\odot\quad(\kappa_{es}=\sigma_T/m_p\approx0.04\ {\rm m^2\,kg^{-1}}).
+\end{equation}
+
+\paragraph{Recorrido libre medio.} Probabilidad de interacción por unidad de longitud $\kappa_\nu\rho$, así que
+\begin{equation}
+\boxed{\ell_\nu=\frac{1}{\kappa_\nu\rho}}
+\end{equation}
+ISM (óptico): $\sim$kpc. Fotosfera solar ($\kappa\sim0.03$ m$^2$kg$^{-1}$, $\rho\sim3\times10^{-4}$ kg\,m$^{-3}$): $\ell\sim100$ km. Interior solar: $\sim1$ cm. Caminata aleatoria: tras $N$ pasos la distancia neta es $\sqrt N\ell$, así que salir de un tamaño $R$ toma $N\sim(R/\ell)^2$ pasos y un tiempo $\sim R^2/(\ell c)$: decenas de miles de años en el Sol, no 2.3 s.
+
+\subsection{Clase 3: la ecuación de transferencia radiativa}
+\paragraph{Geometría plano-paralela.} La atmósfera es delgada frente al radio (cientos de km frente a $10^6$ km), así que se trata como capas planas. Un rayo a ángulo $\theta$ de la vertical cruza una capa $\dd z$ recorriendo $\dd s=\dd z/\cos\theta=\dd z/\mu$. Falla en gigantes rojas y supergigantes.
+
+\paragraph{Historia.} Fraunhofer (1814) cataloga las líneas oscuras del Sol; Kirchhoff y Bunsen (1859) muestran que cada elemento emite y absorbe su propio conjunto de líneas, y una llama de sodio frente a una fuente continua \emph{invierte} sus líneas de emisión en absorción. \textbf{Leyes de Kirchhoff de la espectroscopía:} (1) cuerpo caliente y denso $\to$ continuo; (2) gas caliente y delgado $\to$ líneas de emisión; (3) continuo visto a través de gas delgado más frío $\to$ líneas de absorción. El helio (Janssen y Lockyer, 1868) se descubrió en el Sol antes que en la Tierra (Ramsay, 1895).
+
+\paragraph{Absorción y emisión.}
+\begin{equation}
+\dd I_\nu=-\kappa_\nu\rho I_\nu\dd s\ \ (\kappa_\nu\rho=n\sigma_\nu),\qquad \dd I_\nu=+j_\nu\dd s .
+\end{equation}
+$\kappa_\nu$ es la opacidad [m$^2$\,kg$^{-1}$]: continuo suave + picos en las líneas. Incluye absorción verdadera (la energía se termaliza) y dispersión (el fotón sólo cambia de dirección). Como $\sigma$ depende de $\lambda$, el polvo extingue más el azul: \textbf{extinción + enrojecimiento}.
+
+\paragraph{Derivación.} Balance de energía en un cilindro $\dd A\times\dd s$ a lo largo del rayo: sale $=$ entra $-$ absorbido $+$ emitido:
+\begin{equation}
+\boxed{\frac{\dd I_\nu}{\dd s}=-\kappa_\nu\rho I_\nu+j_\nu}
+\end{equation}
+
+\paragraph{Profundidad óptica.} $\dd\tau_\nu=\kappa_\nu\rho\,\dd s$, $\tau_\nu=\int_0^s\kappa_\nu\rho\,\dd s'$: cuenta recorridos libres medios. $\tau\ll1$: ópticamente \textbf{delgado} (se ve a través); $\tau\gg1$: \textbf{grueso} (sólo se ve la superficie). Transmisión $e^{-\tau}$: $\tau=1\to36.8\%$, $\tau=2/3\to51\%$, $\tau=5\to0.67\%$. La luz que vemos sale en promedio de $\tau\approx2/3$: la \textbf{fotosfera}. Como $\kappa_\nu$ es grande en las líneas, \emph{el mismo gas puede ser grueso en una línea y delgado en el continuo vecino}: ese es el origen de una línea.
+
+\paragraph{Función fuente y forma compacta.} Dividiendo por $\kappa_\nu\rho$:
+\begin{equation}
+\boxed{S_\nu=\frac{j_\nu}{\kappa_\nu\rho},\qquad\frac{\dd I_\nu}{\dd\tau_\nu}=S_\nu-I_\nu}
+\end{equation}
+Ley de relajación: la intensidad siempre es atraída hacia $S_\nu$ local.
+
+\paragraph{Solución formal.} Factor integrante $e^\tau$: $\frac{\dd}{\dd\tau}(Ie^\tau)=Se^\tau$, e integrando de $0$ a $\tau$:
+\begin{equation}
+\boxed{I_\nu(\tau_\nu)=\underbrace{I_\nu(0)e^{-\tau_\nu}}_{\text{fondo atenuado}}+\underbrace{\int_0^{\tau_\nu}S_\nu(t)e^{-(\tau_\nu-t)}\dd t}_{\text{emisión a lo largo del rayo}}}
+\end{equation}
+\textbf{Si se conoce $S_\nu$, el problema es una integral.} Toda la microfísica (estado de la materia, poblaciones, absorción frente a dispersión) está en $S_\nu$.
+
+\paragraph{Dos límites.} \textbf{Extinción pura} ($j_\nu\approx0$): $I_\nu=I_\nu(0)e^{-\tau_\nu}$; en magnitudes,
+\begin{equation}
+A_\nu=-2.5\log_{10}e^{-\tau_\nu}=1.086\,\tau_\nu\quad(\text{una profundidad óptica}\approx\text{una magnitud}).
+\end{equation}
+Nube difusa $A_V\approx1$ ($\tau_V\approx0.9$); nube molecular $A_V\approx20$ (opaca en el óptico, transparente en el IR). \textbf{Emisión delgada} ($\tau\ll1$): $I_\nu\approx I_\nu(0)+\int j_\nu\dd s$; el brillo mide la cantidad de gas en la línea de visión (nebulosas).
+
+\paragraph{ET, ETL y ley de Kirchhoff.} En equilibrio termodinámico el campo es $B_\nu(T)$ en todas partes, $\dd I/\dd\tau=0$, y la ecuación obliga a
+\begin{equation}
+\boxed{S_\nu=B_\nu(T)\iff j_\nu=\kappa_\nu\rho\,B_\nu(T)}\qquad\text{(ley de Kirchhoff)}
+\end{equation}
+Un buen absorbente es un buen emisor; la microfísica se cancela en el cociente. \textbf{ETL}: si las colisiones termalizan localmente el gas, se usa $S_\nu=B_\nu(T)$ con la $T$ de cada capa. Calidad: cambio de $T$ en un recorrido libre medio. Interior solar ($\ell\sim1$ cm): $\Delta T/T\sim10^{-10}$, exacto. Fotosfera ($\ell\sim100$ km): $\sim5\%$, bueno. Corona o nebulosa: falla (manda el campo de radiación).
+
+\paragraph{¿Qué fija $S_\nu$?} Absorción verdadera: $S_\nu=B_\nu(T)$ (local). Dispersión pura: $S_\nu=J_\nu$ (no local: depende del campo en todas partes). Mezcla con fracción $\varepsilon$ de absorciones verdaderas:
+\begin{equation}
+S_\nu=(1-\varepsilon)J_\nu+\varepsilon B_\nu(T),
+\end{equation}
+y el problema se vuelve una ecuación integral (la parte difícil de la transferencia).
+
+\paragraph{Líneas de absorción y de emisión.} Capa uniforme de $S_\nu$ constante y profundidad $\tau_\nu$ delante de un fondo $I_\nu(0)$:
+\begin{equation}
+\boxed{I_\nu=I_\nu(0)e^{-\tau_\nu}+S_\nu\big(1-e^{-\tau_\nu}\big)}
+\end{equation}
+\begin{itemize}
+  \item \textbf{Grueso} ($\tau\to\infty$): $I_\nu=S_\nu$, sin memoria del fondo. Con $S_\nu$ constante no hay líneas (continuo de cuerpo negro: ley 1). Hay líneas sólo si $S_\nu$ varía con la profundidad: en la línea se ve más arriba, en el continuo más abajo. $S_\nu$ \textbf{decrece hacia afuera} $\Rightarrow$ \textbf{absorción} (estrellas). $S_\nu$ \textbf{crece hacia afuera} $\Rightarrow$ \textbf{emisión} (cromosfera, UV lejano solar, núcleos de Ca\,II H y K).
+  \item \textbf{Delgado} ($e^{-\tau}\approx1-\tau$): $I_\nu=I_\nu(0)+\tau_\nu[S_\nu-I_\nu(0)]$.
+  \begin{itemize}
+    \item Sin fondo: $I_\nu=S_\nu\tau_\nu$ $\to$ emisión (ley 2; nebulosas, corona: línea verde de Fe\,XIV).
+    \item Fondo caliente ($I_0>S$): absorción de profundidad $\propto\tau$ (ley 3; ISM: Na\,I, Ca\,II interestelares).
+    \item Fondo frío ($S>I_0$): emisión sobre el continuo.
+  \end{itemize}
+\end{itemize}
+\textbf{Capa inversora}: $I_\nu(0)=B_\nu(T_{\rm prof})$ y $S_\nu=B_\nu(T_{\rm sup})$; ver absorción implica $T_{\rm prof}>T_{\rm sup}$: \emph{las líneas de absorción prueban que $T$ cae hacia afuera}. Regla general (vale fuera de ETL): lo que decide es cómo varía $S_\nu$, y sólo en ETL sigue a $T$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig1_capa.pdf}
+\caption{Izquierda: la capa uniforme tiende a $S$ para $\tau_0\gg1$ sea cual sea el fondo. Derecha: el mismo perfil de opacidad, en un gas delgado, da emisión sin fondo, absorción sobre un fondo caliente y emisión sobre un fondo frío.}
+\end{figure}
+
+%======================================================================
+\section{Formulario}
+%======================================================================
+\begin{formula}{Radiación térmica (Clase 1)}
+\begin{tabular}{@{}ll@{}}
+Fotón & $E=h\nu=hc/\lambda$;\quad $h\nu\sim kT\iff\lambda\approx1.4\times10^{-2}\,{\rm m\,K}/T$\\
+Planck & $B_\nu=\frac{2h\nu^3}{c^2}\frac{1}{e^{h\nu/kT}-1}$,\quad $B_\lambda=\frac{2hc^2}{\lambda^5}\frac{1}{e^{hc/\lambda kT}-1}$\\
+RJ / Wien & $B_\nu\to\frac{2\nu^2kT}{c^2}$ ($h\nu\ll kT$);\quad $B_\nu\to\frac{2h\nu^3}{c^2}e^{-h\nu/kT}$ ($h\nu\gg kT$)\\
+Temp. de brillo & $T_b=c^2I_\nu/2\nu^2k$ (RJ)\\
+Stefan--Boltzmann & $F=\sigma T^4$, $\sigma=5.670\times10^{-8}$ W\,m$^{-2}$K$^{-4}$;\quad $F_\nu=\pi B_\nu$\\
+Wien & $\lambda_{\max}T=2.898\times10^{-3}$ m\,K\\
+Temp. efectiva & $L=4\pi R^2\sigma T_{\rm ef}^4$\\
+Escalado & $L/L_\odot=(R/R_\odot)^2(T_{\rm ef}/T_\odot)^4$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Campo de radiación (Clase 2)}
+\begin{tabular}{@{}ll@{}}
+Inverso del cuadrado & $F=L/4\pi r^2$;\quad $m-M=5\log_{10}(d/10\,{\rm pc})$;\quad $\Delta m=-2.5\log_{10}(F_2/F_1)$\\
+Ángulo sólido & $\dd\Omega=\dd A/r^2=2\pi\dd\mu$;\quad fuente pequeña $\Omega\approx\pi R^2/d^2$;\quad $F\approx I\Omega$\\
+Intensidad & $\dd E=I_\nu\cos\theta\dd A\dd\Omega\dd\nu\dd t$;\quad $\dd I_\nu/\dd s=0$ en el vacío\\
+Momentos & $J=\frac12\int I\dd\mu$,\ $H=\frac12\int I\mu\dd\mu$,\ $K=\frac12\int I\mu^2\dd\mu$\\
+Significado & $u=4\pi J/c$,\quad $F=4\pi H$,\quad $P=4\pi K/c=\frac1c\int I\cos^2\theta\dd\Omega$\\
+Isótropo & $F=0$,\ $K=J/3$,\ $P=u/3$;\quad cuerpo negro $u=aT^4$, $P_{\rm rad}=\frac13aT^4$\\
+Superficie & $F=\pi I$ (brillo uniforme)\\
+Eddington & $L_{\rm Edd}=4\pi GMc/\kappa\approx3\times10^4(M/M_\odot)L_\odot$\\
+Recorrido libre & $\ell_\nu=1/\kappa_\nu\rho$;\quad caminata aleatoria: $N\sim(R/\ell)^2$, $t\sim R^2/\ell c$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Transferencia (Clase 3)}
+\begin{tabular}{@{}ll@{}}
+Ecuación & $\dd I_\nu/\dd s=-\kappa_\nu\rho I_\nu+j_\nu$;\quad $\dd I_\nu/\dd\tau_\nu=S_\nu-I_\nu$\\
+Profundidad óptica & $\dd\tau_\nu=\kappa_\nu\rho\dd s$;\quad plano-paralelo $\dd s=\dd z/\mu$\\
+Función fuente & $S_\nu=j_\nu/\kappa_\nu\rho$;\quad ETL: $S_\nu=B_\nu(T)$;\quad mezcla $(1-\varepsilon)J_\nu+\varepsilon B_\nu$\\
+Solución formal & $I_\nu(\tau)=I_\nu(0)e^{-\tau}+\int_0^\tau S_\nu(t)e^{-(\tau-t)}\dd t$\\
+Capa uniforme & $I=I_0e^{-\tau}+S(1-e^{-\tau})$;\quad sin fondo $I=S(1-e^{-\tau_0})$\\
+Límites & grueso $I=S$;\quad delgado $I=I_0+\tau(S-I_0)$\\
+Extinción & $A_\nu=1.086\,\tau_\nu$;\quad atenuación $=10^{0.4A}=e^{\tau}$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Ejercicios resueltos}
+%======================================================================
+Los ejercicios 1--4 son la Hoja de Problemas 1 (los dos primeros también salen en el examen de práctica); el 5 y el 6 son preguntas del examen de práctica; el resto son los problemas propuestos en las clases y ejercicios tipo examen.
+
+\begin{ejercicio}{(Hoja 1, P1 / Examen A1) Temperatura a partir del máximo}
+El espectro de una estrella tiene su máximo en 290 nm. Estime su temperatura y su clase espectral.
+\begin{solucion}
+Wien: $T=\dfrac{2.898\times10^{-3}\ {\rm m\,K}}{290\times10^{-9}\ {\rm m}}=\boxed{9993\ {\rm K}\approx1.0\times10^4\ {\rm K}}$. Está en el borde B/A: una estrella \textbf{A temprana (A0) o B tardía}. Es el tipo de estrella donde las líneas de Balmer son máximas.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 1, P2 / Examen A3) Extinción interestelar}
+Una línea de visión tiene $A_V=3$ mag. ¿Cuánto vale $\tau_V$ y en qué factor se atenúa la estrella? ¿Qué efecto observable produce que el polvo extinga más el azul?
+\begin{solucion}
+$\tau_V=A_V/1.086=\boxed{2.76}$. Factor de atenuación $10^{0.4A_V}=10^{1.2}=\boxed{15.8}$ (igual a $e^{2.76}$): llega el $6.3\%$ de la luz. Como el polvo extingue más el azul, la estrella aparece más roja: \textbf{enrojecimiento interestelar}.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 1, P3) Presión de radiación isótropa}
+Deduzca $P=u/3$ a partir de $P=\frac1c\int I\cos^2\theta\dd\Omega$, y de ahí $P_{\rm rad}=\frac13aT^4$.
+\begin{solucion}
+Con $I$ isótropa y $\dd\Omega=2\pi\dd\mu$: $P=\frac{2\pi I}{c}\int_{-1}^1\mu^2\dd\mu=\frac{2\pi I}{c}\cdot\frac23=\frac{4\pi I}{3c}$. La densidad de energía es $u=\frac1c\int I\dd\Omega=\frac{4\pi I}{c}$. Por tanto $\boxed{P=u/3}$. Para un cuerpo negro $u=aT^4$ (integrando $\frac{4\pi}{c}B_\nu$; $a=4\sigma/c$), así que $\boxed{P_{\rm rad}=\frac13aT^4}$. El $\frac13$ es el promedio de $\cos^2\theta$ sobre todas las direcciones.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Hoja 1, P4) Capa uniforme sin fondo}
+Una capa tiene $S$ constante, profundidad óptica $\tau_0$ y nada detrás. Muestre que $I=S(1-e^{-\tau_0})$ y dé los límites.
+\begin{solucion}
+Solución formal con $I(0)=0$: $I=\int_0^{\tau_0}Se^{-(\tau_0-t)}\dd t=Se^{-\tau_0}\big[e^t\big]_0^{\tau_0}=\boxed{S(1-e^{-\tau_0})}$.
+\textbf{Delgado} ($\tau_0\ll1$): $1-e^{-\tau_0}\approx\tau_0$, $I\approx S\tau_0$: la intensidad crece con la cantidad de gas (cada emisor cuenta, nada se reabsorbe); líneas de emisión. \textbf{Grueso} ($\tau_0\gg1$): $I\to S$ ($=B_\nu(T)$ en ETL): un cuerpo negro, independiente de la opacidad.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen A2) Presión de radiación en una cavidad}
+Calcule la presión de radiación de un cuerpo negro a $T=5\times10^5$ K.
+\begin{solucion}
+$P_{\rm rad}=\frac13aT^4=\frac13(7.566\times10^{-16})(5\times10^5)^4=\boxed{1.58\times10^7\ {\rm Pa}}$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Examen B1) El Sol visto desde la Tierra}
+El Sol ($R_\odot=6.96\times10^8$ m, $d=1.496\times10^{11}$ m) tiene $I=2.0\times10^7$ W\,m$^{-2}$sr$^{-1}$. (a) Ángulo sólido que subtiende. (b) Flujo en la Tierra. (c) Flujo al doble de distancia; ¿qué pasa con $I$?
+\begin{solucion}
+\textbf{(a)} Se usa el disco proyectado $\pi R^2$ (no $4\pi R^2$): $\Omega=\dfrac{\pi(6.96\times10^8)^2}{(1.496\times10^{11})^2}=\boxed{6.80\times10^{-5}\ {\rm sr}}$.
+\textbf{(b)} $F=I\Omega=2.0\times10^7\times6.80\times10^{-5}=\boxed{1360\ {\rm W\,m^{-2}}}$, la constante solar (buena comprobación).
+\textbf{(c)} $\Omega$ cae a $1/4$, así que $F'=\boxed{340\ {\rm W\,m^{-2}}}$. La intensidad \textbf{no cambia}: es constante a lo largo del rayo; sólo se encoge el ángulo sólido.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 1) Luminosidad de Betelgeuse}
+Betelgeuse tiene $T_{\rm ef}\approx3500$ K y $R\approx750R_\odot$. Estime $L/L_\odot$.
+\begin{solucion}
+$\dfrac{L}{L_\odot}=\Big(\dfrac{R}{R_\odot}\Big)^2\Big(\dfrac{T_{\rm ef}}{T_\odot}\Big)^4=750^2\Big(\dfrac{3500}{5772}\Big)^4=5.63\times10^5\times0.135=\boxed{7.6\times10^4}$. A pesar de ser fría, su enorme radio la hace muy luminosa.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 1) Rayleigh--Jeans en longitud de onda}
+Muestre que a longitudes de onda largas $B_\lambda\to2ckT/\lambda^4$.
+\begin{solucion}
+Para $hc/\lambda kT\ll1$: $e^{hc/\lambda kT}-1\approx hc/\lambda kT$. Entonces $B_\lambda\approx\frac{2hc^2}{\lambda^5}\cdot\frac{\lambda kT}{hc}=\boxed{\frac{2ckT}{\lambda^4}}$. La $h$ se cancela, como corresponde a un resultado clásico. (Comprobación: $B_\lambda=B_\nu|\dd\nu/\dd\lambda|=\frac{2\nu^2kT}{c^2}\frac{c}{\lambda^2}=\frac{2ckT}{\lambda^4}$.)
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 2) Dos estrellas idénticas a distinta distancia}
+Dos estrellas idénticas difieren sólo en que una está al doble de distancia. Compare brillo superficial, flujo y magnitud aparente. ¿Y un planeta resuelto frente a una estrella no resuelta?
+\begin{solucion}
+Brillo superficial: \textbf{igual} ($I$ constante a lo largo del rayo). Flujo: $F\propto1/d^2$, la lejana recibe $\boxed{1/4}$. Magnitud: $\Delta m=-2.5\log_{10}(1/4)=\boxed{+1.51}$ mag (más débil). Un planeta \emph{resuelto} mantiene el mismo brillo por píxel al alejarse (ocupa menos píxeles); una estrella \emph{no resuelta} cae en una imagen fijada por la difracción y el seeing, así que su brillo por píxel baja como $1/d^2$.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{(Clase 3) Profundidad de una línea saturada}
+Una capa a 5000 K está sobre un continuo a 6000 K. Estime el fondo de una línea fuerte ($\tau\gg1$) a 500 nm.
+\begin{solucion}
+El núcleo grueso muestra la función fuente de la capa: $I_{\rm línea}/I_{\rm cont}=B_\lambda(5000)/B_\lambda(6000)$. Con $x=hc/\lambda kT$: $x(6000)=4.80$, $x(5000)=5.76$, así que el cociente es $\dfrac{e^{4.80}-1}{e^{5.76}-1}=\boxed{0.38}$. Las líneas débiles ($\tau$ menor) no llegan a $B_\nu(T_s)$ y son menos profundas: origen de la curva de crecimiento (Tema 5).
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Recorrido libre medio en la fotosfera y en el interior}
+(a) Calcule $\ell$ en la fotosfera solar con $\kappa=0.03$ m$^2$kg$^{-1}$, $\rho=3\times10^{-4}$ kg\,m$^{-3}$. (b) Con $\ell\sim1$ cm, ¿cuánto tarda la energía en salir del Sol por caminata aleatoria?
+\begin{solucion}
+\textbf{(a)} $\ell=1/(0.03\times3\times10^{-4})=1.1\times10^5$ m $\approx\boxed{100\ {\rm km}}$.
+\textbf{(b)} $t\sim\dfrac{R^2}{\ell c}=\dfrac{(7\times10^8)^2}{(10^{-2})(3\times10^8)}\approx1.6\times10^{11}$ s $\approx\boxed{5\times10^3\ \text{años}}$ (con $\ell$ uniforme; $\ell$ es aún menor en el núcleo, lo que da las ``decenas de miles de años'' de los apuntes). En línea recta tardaría $R/c=2.3$ s.
+\end{solucion}
+\end{ejercicio}
+
+\begin{ejercicio}{Luminosidad de Eddington}
+Calcule $L_{\rm Edd}$ para $1\,M_\odot$ con $\kappa_{es}=0.04$ m$^2$kg$^{-1}$. ¿Puede una estrella de $50\,M_\odot$ con $L=10^6L_\odot$ retener sus capas externas?
+\begin{solucion}
+$L_{\rm Edd}=\dfrac{4\pi(6.674\times10^{-11})(1.989\times10^{30})(2.998\times10^8)}{0.04}=\boxed{1.25\times10^{31}\ {\rm W}}\approx3.3\times10^4L_\odot$. Para $50M_\odot$: $L_{\rm Edd}\approx1.6\times10^6L_\odot$. Con $L=10^6L_\odot$ está a $\sim60\%$ del límite: ligada, pero con la radiación impulsando vientos intensos.
+\end{solucion}
+\end{ejercicio}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Usar $4\pi R^2$ en vez del disco proyectado $\pi R^2$ al calcular el ángulo sólido de una estrella.
+\item Decir que la intensidad cae con la distancia: cae el \emph{flujo}; $I$ es constante a lo largo del rayo.
+\item Confundir $F=\pi I$ (flujo saliente de una superficie) con $F=I\Omega$ (flujo recibido de una fuente pequeña).
+\item Aplicar Wien a $B_\nu$: $\lambda_{\max}T=2.898\times10^{-3}$ m\,K es el máximo de $B_\lambda$.
+\item Pensar que $T_{\rm ef}$ es una aproximación: es una \emph{definición} a partir del flujo.
+\item Olvidar el signo: $A_V=1.086\tau_V$ (no $\tau_V=1.086A_V$).
+\item Decir que un gas grueso e isotermo muestra líneas: con $S_\nu$ constante sólo da un continuo de cuerpo negro.
+\item Decir que las estrellas muestran absorción ``porque son frías por fuera'' sin conectarlo con $S_\nu$: lo que importa es que $S_\nu$ decrezca hacia afuera.
+\end{itemize}
+\end{nota}
+
+\end{document}
