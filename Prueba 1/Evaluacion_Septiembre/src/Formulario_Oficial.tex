@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.8cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Physical Processes in Astrophysics}}
+\fancyhead[R]{Part I: Stellar Atmospheres\ \ $\bullet$\ \ Formula sheet / Formulario}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{1.2cm}
+
+\newcommand{\Teff}{T_{\rm eff}}
+\newcommand{\Ang}{\text{\AA}}
+\newcommand{\bloque}[1]{\par\medskip{\bfseries #1}\par\vspace{-3pt}\rule{\linewidth}{0.6pt}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+You may use this sheet in the examination.\quad Puedes usar esta hoja en el examen.
+\end{center}
+
+\begin{multicols}{2}
+
+\bloque{Constants / Constantes}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{$}l<{$}l@{}}
+c & $2.998\times10^{8}\ {\rm m\,s^{-1}}$\\
+h & $6.626\times10^{-34}\ {\rm J\,s}$\\
+k & $1.381\times10^{-23}\ {\rm J\,K^{-1}}$\\
+\sigma & $5.670\times10^{-8}\ {\rm W\,m^{-2}\,K^{-4}}$\\
+a & $7.566\times10^{-16}\ {\rm J\,m^{-3}\,K^{-4}}$\\
+m_e & $9.109\times10^{-31}\ {\rm kg}$\\
+m_u & $1.661\times10^{-27}\ {\rm kg}$\\
+e & $1.602\times10^{-19}\ {\rm C}$\\
+R_{\rm H} & $1.097\times10^{7}\ {\rm m^{-1}}=1.097\times10^{-3}\ \Ang^{-1}$\\
+hc/k & $1.4388\times10^{-2}\ {\rm m\,K}=1.4388\times10^{4}\ \mu{\rm m\,K}$\\
+R_\odot & $6.96\times10^{8}\ {\rm m}$\qquad $R_{\rm J}=7.15\times10^{7}\ {\rm m}$
+\end{tabular}\\
+{\small conversion: $1\ {\rm eV}=1.602\times10^{-19}$\,J, so $k=8.617\times10^{-5}\ {\rm eV\,K^{-1}}$}
+
+\bloque{Blackbody / Cuerpo negro}
+\begin{gather*}
+B_\nu(T)=\frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/kT}-1}\\
+B_\lambda(T)=\frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT}-1}\\
+h\nu\ll kT:\ B_\nu\to\frac{2\nu^2kT}{c^2}\quad\text{(Rayleigh--Jeans)}\\
+h\nu\gg kT:\ B_\nu\to\frac{2h\nu^3}{c^2}e^{-h\nu/kT}\quad\text{(Wien)}\\
+\lambda_{\text{máx}}T=2.898\times10^{-3}\ {\rm m\,K}\\
+F=\sigma T^4,\qquad L=4\pi R^2\sigma\Teff^4\\
+u=aT^4,\qquad P_{\rm rad}=\tfrac13aT^4
+\end{gather*}
+
+\bloque{Radiation field / Campo de radiación}
+\begin{gather*}
+J=\frac{1}{4\pi}\oint I\,{\rm d}\Omega,\qquad P=\frac1c\oint I\cos^2\theta\,{\rm d}\Omega\\
+\Omega=\frac{A}{d^2}\ \text{(small source)},\qquad F=I\,\Omega\\
+m-M=5\log_{10}(d/10\,{\rm pc})\\
+\Delta m=-2.5\log_{10}(F_2/F_1)\\
+F=\pi I\ \text{(isotropic, at a surface)}
+\end{gather*}
+
+\bloque{Transfer / Transporte}
+\begin{gather*}
+{\rm d}\tau_\nu=\kappa_\nu\rho\,{\rm d}s,\qquad S_\nu=j_\nu/\alpha_\nu\\
+\ell_\nu=1/\kappa_\nu\rho\quad\text{(mean free path)}\\
+I_\nu(\tau)=I_\nu(0)e^{-\tau}+\int_0^\tau S_\nu e^{-(\tau-t)}{\rm d}t\\
+\text{uniform slab: }I=S\left(1-e^{-\tau_0}\right)\\
+A_\nu=1.086\,\tau_\nu
+\end{gather*}
+
+\bloque{Grey atmosphere / Atmósfera gris}
+\[
+T^4=\tfrac34\Teff^4\left(\tau+\tfrac23\right),\qquad T(0)=2^{-1/4}\Teff
+\]
+
+\bloque{Eddington--Barbier}
+\begin{gather*}
+F=\pi S\big(\tau=\tfrac23\big),\qquad I(0,\mu)=S(\tau=\mu)\\
+\frac{I(\mu)}{I(1)}=1-u(1-\mu),\qquad\mu=\sqrt{1-(r/R)^2}\\
+\text{transit depth }\delta=(R_p/R_\star)^2
+\end{gather*}
+
+\bloque{Opacity / Opacidad}
+\begin{gather*}
+\frac{1}{\kappa_{\rm R}}=\Big\langle\frac{1}{\kappa_\nu}\Big\rangle\quad\text{(weighted harmonic mean)}\\
+\kappa_{\rm es}=0.02(1+X)\ {\rm m^2\,kg^{-1}}\\
+\kappa_{\rm Kramers}\propto\rho\,T^{-7/2}
+\end{gather*}
+
+\bloque{Spectral sequence / Secuencia espectral}
+\begin{tabular}{@{}ll@{}}
+O & $\gtrsim30\,000$\,K\\
+B & $10\,000$--$30\,000$\,K\\
+A & $7500$--$10\,000$\,K\\
+F & $6000$--$7500$\,K\\
+G & $5200$--$6000$\,K\\
+K & $3700$--$5200$\,K\\
+M & $\lesssim3700$\,K
+\end{tabular}
+
+\bloque{Hydrogen atom / Átomo de hidrógeno \normalfont\itshape(wavelengths in \AA)}
+\begin{gather*}
+E_n=-\frac{13.6\,Z^2}{n^2}\ {\rm eV},\qquad g_n=2n^2\\
+\frac1\lambda=R_{\rm H}\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),\\
+R_{\rm H}=1.097\times10^{-3}\ \Ang^{-1}\ \text{for }\lambda\text{ in \AA}\\
+n_1=1\ \text{Lyman},\quad2\ \text{Balmer},\quad3\ \text{Paschen}\\
+r_n=a_0n^2,\qquad a_0=0.529\ \Ang\\
+\log_{10}N_e=23.26-7.5\log_{10}n_{\text{máx}}\quad(N_e\text{ in cm}^{-3})
+\end{gather*}
+
+\bloque{Radiative transitions / Transiciones radiativas}
+\begin{gather*}
+\alpha_\nu=\frac{h\nu_0}{4\pi}\left(n_1B_{12}-n_2B_{21}\right)\phi_\nu\\
+g_1B_{12}=g_2B_{21},\qquad\frac{A_{21}}{B_{21}}=\frac{2h\nu_0^3}{c^2}\\
+A_{21}=\frac{6.670\times10^{15}}{\lambda_{\Ang}^2}\,\frac{g_1}{g_2}\,f_{12}\quad(\lambda\text{ in \AA},\ A_{21}\text{ in s}^{-1})\\
+\tau_{\rm level}=1\Big/\sum_jA_j\\
+\text{stimulated factor}=1-e^{-h\nu_0/kT}
+\end{gather*}
+
+\bloque{Excitation and ionisation / Excitación e ionización}
+\begin{gather*}
+\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-\Delta E/kT},\qquad\frac{n_i}{N}=\frac{g_ie^{-E_i/kT}}{U(T)}\\
+U(T)=\sum_ig_ie^{-E_i/kT}\\
+\frac{N_{r+1}N_e}{N_r}=4.83\times10^{15}\,\frac{U_{r+1}}{U_r}\,T^{3/2}e^{-E_{\rm ion}/kT}\\
+N_e\text{ in cm}^{-3},\ T\text{ in K},\ E_{\rm ion}\text{ in eV}\\
+\log_{10}\frac{N_{r+1}}{N_r}=-\frac{5040\,E_{\rm ion}}{T}+\tfrac52\log_{10}T\\
+\qquad-\log_{10}P_e-0.176+\log_{10}\frac{U_{r+1}}{U_r}\\
+P_e\text{ in dyn\,cm}^{-2},\ T\text{ in K},\ E_{\rm ion}\text{ in eV}\\
+\text{hydrogen: }E_{\rm ion}=13.6\ {\rm eV},\ E_2=10.2\ {\rm eV}
+\end{gather*}
+
+\bloque{Line profiles / Perfiles de línea}
+\begin{gather*}
+\Delta\nu_{\rm nat}=\frac{\gamma}{2\pi}\\
+\Delta\lambda_{\rm D}=\frac{\lambda_0}{c}\sqrt{\frac{2kT}{m}+\xi_t^2}\\
+m\text{ is the mass of the absorbing atom}\\
+a=\frac{\gamma\lambda_0^2}{4\pi c\,\Delta\lambda_{\rm D}}=\frac{\gamma}{4\pi\,\Delta\nu_{\rm D}}\\
+\Delta\lambda_{\rm L}=\frac{\lambda_0\,v\sin i}{c}\quad\text{(rotation)}\\
+W_\lambda=\int\frac{F_c-F_\lambda}{F_c}\,{\rm d}\lambda
+\end{gather*}
+
+\bloque{Doppler shift / Desplazamiento Doppler}
+\[
+\frac{\Delta\lambda}{\lambda_0}=\frac{v_r}{c}
+\]
+
+\end{multicols}
+\end{document}

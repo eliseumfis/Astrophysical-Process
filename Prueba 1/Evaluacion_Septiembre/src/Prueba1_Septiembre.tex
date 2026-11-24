@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Physical Processes I: Stellar Atmospheres}
+\fancyhead[R]{Examination / Examen}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\Teff}{T_{\rm eff}}
+\newcommand{\Ang}{\text{\AA}}
+\newcommand{\pts}[1]{\hfill\textbf{[#1]}}
+\newcommand{\es}[1]{\par\smallskip{\itshape #1}\par}
+
+% pregunta de la Sección A
+\newenvironment{qA}[1]{\par\medskip\begin{list}{}{\leftmargin=2.2em\labelwidth=2em\labelsep=0.2em}\item[\textbf{#1.}]}{\end{list}}
+% inciso de la Sección B
+\newenvironment{inciso}[1]{\begin{list}{}{\leftmargin=3.0em\labelwidth=2em\labelsep=0.4em}\item[(#1)]}{\end{list}}
+
+\newcommand{\seccion}[3]{%
+  \par\bigskip
+  {\Large\bfseries #1}\hfill{\small #2}\quad\textbf{[#3]}\par
+  \vspace{-4pt}\rule{\textwidth}{0.8pt}\par\smallskip}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.8pt,arc=1pt,halign=center,shadow={1.2mm}{-1.2mm}{0mm}{black!25}]
+{\large\bfseries Physical Processes in Astrophysics}\\
+{\bfseries Part I: Stellar Atmospheres}\\[4pt]
+{\Large\bfseries EXAMINATION\ \ $\bullet$\ \ EXAMEN}\\[4pt]
+Time allowed: \textbf{90 minutes}\ \ $\bullet$\ \ Total: \textbf{50 marks}\\
+\textit{Duración: \textbf{90 minutos}\ \ $\bullet$\ \ Total: \textbf{50 puntos}}
+\end{tcolorbox}
+
+\medskip
+\begin{tcolorbox}[colback=black!4,colframe=black!4,boxrule=0pt,arc=0pt]
+\textbf{Instructions.} Answer \textbf{all eight} questions in Section A (20 marks) and \textbf{any three} of the five questions in Section B (30 marks). A formula sheet and a list of constants are provided; nothing has to be remembered from them. You may answer in English or in Spanish. \textbf{Show your working}: marks are given for each stage of a method, and a correct method with an arithmetic slip keeps them. Give a \textbf{unit} with every number.
+
+\textit{\textbf{Instrucciones.} Responde a \textbf{las ocho} preguntas de la Sección A (20 puntos) y a \textbf{tres cualesquiera} de las cinco preguntas de la Sección B (30 puntos). Se proporciona un formulario y una lista de constantes; no hace falta memorizar nada de ellos. Puedes responder en inglés o en español. \textbf{Muestra tu desarrollo}: se otorgan puntos por cada etapa del método, y un método correcto con un error aritmético los conserva. Indica la \textbf{unidad} en cada número.}
+\end{tcolorbox}
+
+%======================================================================
+\seccion{Section A\ \ $\bullet$\ \ Sección A}{Answer \textbf{all eight}\ \ $\bullet$\ \ Responde a \textbf{las ocho}}{20}
+
+\begin{qA}{A1}
+The continuum of a star peaks at 500\,nm. Calculate its effective temperature.\pts{2}
+\es{El continuo de una estrella tiene su máximo a 500\,nm. Calcula su temperatura efectiva.}
+\end{qA}
+
+\begin{qA}{A2}
+A star lies at a distance of 250\,pc. Calculate its distance modulus $m-M$.\pts{2}
+\es{Una estrella se encuentra a una distancia de 250\,pc. Calcula su módulo de distancia $m-M$.}
+\end{qA}
+
+\begin{qA}{A3}
+A star is dimmed by interstellar dust by $A_V=1.5$\,mag. Calculate the optical depth $\tau_V$, and name the observable effect of dust extinguishing blue light more strongly than red.\pts{3}
+\es{Una estrella es atenuada por el polvo interestelar en $A_V=1.5$\,mag. Calcula la profundidad óptica $\tau_V$, y nombra el efecto observable de que el polvo extinga la luz azul más que la roja.}
+\end{qA}
+
+\begin{qA}{A4}
+In a grey atmosphere in radiative equilibrium, at what optical depth is $T=1.1\,\Teff$?\pts{2}
+\es{En una atmósfera gris en equilibrio radiativo, ¿a qué profundidad óptica se cumple $T=1.1\,\Teff$?}
+\end{qA}
+
+\begin{qA}{A5}
+A hydrogen atom makes a transition from $n=2$ to $n=1$. Calculate the wavelength of the photon emitted, in Ångströms.\pts{2}
+\es{Un átomo de hidrógeno realiza una transición de $n=2$ a $n=1$. Calcula la longitud de onda del fotón emitido, en ångstroms.}
+\end{qA}
+
+\begin{qA}{A6}
+The Mg\,\textsc{ii} line at $\lambda_0=2796\,\Ang$ has $f_{12}=0.61$, $g_1=2$ and $g_2=4$. Calculate $A_{21}$, and name the process whose rate is proportional to the radiation field and which removes an atom from the upper level.\pts{3}
+\es{La línea de Mg\,\textsc{ii} a $\lambda_0=2796\,\Ang$ tiene $f_{12}=0.61$, $g_1=2$ y $g_2=4$. Calcula $A_{21}$, y nombra el proceso cuya tasa es proporcional al campo de radiación y que retira un átomo del nivel superior.}
+\end{qA}
+
+\begin{qA}{A7}
+Hydrogen gas is at $T=10\,000$\,K. Calculate the ratio $n_2/n_1$ of the populations of the $n=2$ and $n=1$ levels, and name the equation that fixes what fraction of the hydrogen is ionised.\pts{3}
+\es{Un gas de hidrógeno está a $T=10\,000$\,K. Calcula la razón $n_2/n_1$ de las poblaciones de los niveles $n=2$ y $n=1$, y nombra la ecuación que fija qué fracción del hidrógeno está ionizada.}
+\end{qA}
+
+\begin{qA}{A8}
+A line has damping constant $\gamma=2\times10^{8}\,{\rm s^{-1}}$ and Doppler width $\Delta\nu_{\rm D}=3.94\times10^{9}$\,Hz. Calculate its Voigt parameter $a$, and name the mechanism that produces the damping wings of a strong line.\pts{3}
+\es{Una línea tiene constante de amortiguamiento $\gamma=2\times10^{8}\,{\rm s^{-1}}$ y anchura Doppler $\Delta\nu_{\rm D}=3.94\times10^{9}$\,Hz. Calcula su parámetro de Voigt $a$, y nombra el mecanismo que produce las alas de amortiguamiento de una línea intensa.}
+\end{qA}
+
+\newpage
+%======================================================================
+\seccion{Section B\ \ $\bullet$\ \ Sección B}{Answer \textbf{any three}\ \ $\bullet$\ \ Responde a \textbf{tres}}{30}
+
+\textbf{B1. Eddington--Barbier and limb darkening.}\\
+\textbf{\textit{Eddington--Barbier y el oscurecimiento del limbo.}}
+
+An atmosphere has $S(\tau)=a+b\tau$, with $a=2.0$ and $b=1.5$.
+\es{Una atmósfera tiene $S(\tau)=a+b\tau$, con $a=2.0$ y $b=1.5$.}
+\begin{inciso}{a}
+Write down $I(0,\mu)$ and calculate $I(0,\mu{=}1)/I(0,\mu{=}0.5)$.\pts{4}
+\es{Escribe $I(0,\mu)$ y calcula $I(0,\mu{=}1)/I(0,\mu{=}0.5)$.}
+\end{inciso}
+\begin{inciso}{b}
+Find the limb-darkening coefficient $u$.\pts{3}
+\es{Halla el coeficiente de oscurecimiento del limbo $u$.}
+\end{inciso}
+\begin{inciso}{c}
+A planet transiting a star of radius $0.9\,R_\odot$ gives a transit depth of 0.0064. Calculate its radius in Jupiter radii.\pts{3}
+\es{Un planeta que transita una estrella de radio $0.9\,R_\odot$ da una profundidad de tránsito de 0.0064. Calcula su radio en radios de Júpiter.}
+\end{inciso}
+
+\bigskip
+\textbf{B2. Opacity and the hydrogen atom.}\\
+\textbf{\textit{Opacidad y el átomo de hidrógeno.}}
+\begin{inciso}{a}
+Over one quarter of the spectrum the opacity is $5\,{\rm m^2\,kg^{-1}}$ and over the rest it is $0.2\,{\rm m^2\,kg^{-1}}$. Calculate the Rosseland mean opacity.\pts{4}
+\es{En un cuarto del espectro la opacidad es $5\,{\rm m^2\,kg^{-1}}$ y en el resto es $0.2\,{\rm m^2\,kg^{-1}}$. Calcula la opacidad media de Rosseland.}
+\end{inciso}
+\begin{inciso}{b}
+The highest Balmer line resolved is $n=20$. Estimate the electron density.\pts{3}
+\es{La línea de Balmer más alta resuelta es $n=20$. Estima la densidad electrónica.}
+\end{inciso}
+\begin{inciso}{c}
+Using your answer to (a), calculate the optical depth of a layer of thickness $10^{7}$\,m and density $10^{-4}\,{\rm kg\,m^{-3}}$.\pts{3}
+\es{Usando tu respuesta de (a), calcula la profundidad óptica de una capa de espesor $10^{7}$\,m y densidad $10^{-4}\,{\rm kg\,m^{-3}}$.}
+\end{inciso}
+
+\bigskip
+\textbf{B3. Excitation and ionisation.}\\
+\textbf{\textit{Excitación e ionización.}}
+
+Neutral calcium has an ionisation energy of 6.11\,eV. A photosphere has $T=5800$\,K and $P_e=10\,{\rm dyn\,cm^{-2}}$; take $U_{\rm II}/U_{\rm I}=1.0$.
+\es{El calcio neutro tiene una energía de ionización de 6.11\,eV. Una fotosfera tiene $T=5800$\,K y $P_e=10\,{\rm dyn\,cm^{-2}}$; toma $U_{\rm II}/U_{\rm I}=1.0$.}
+\begin{inciso}{a}
+Calculate $N_{\rm II}/N_{\rm I}$.\pts{4}
+\es{Calcula $N_{\rm II}/N_{\rm I}$.}
+\end{inciso}
+\begin{inciso}{b}
+The upper level of the Ca\,\textsc{ii} K line lies 3.15\,eV above the ground state, with $g_1=2$ and $g_2=4$. Calculate $n_2/n_1$.\pts{3}
+\es{El nivel superior de la línea K de Ca\,\textsc{ii} está 3.15\,eV por encima del fundamental, con $g_1=2$ y $g_2=4$. Calcula $n_2/n_1$.}
+\end{inciso}
+\begin{inciso}{c}
+Name the two equations you have just used, and state which ionisation stage of calcium dominates here.\pts{3}
+\es{Nombra las dos ecuaciones que acabas de usar, e indica qué etapa de ionización del calcio domina aquí.}
+\end{inciso}
+
+\bigskip
+\textbf{B4. The shape of a spectral line.}\\
+\textbf{\textit{La forma de una línea espectral.}}
+
+An iron line lies at $\lambda_0=5250\,\Ang$ in gas at $T=5500$\,K. An iron atom has mass $m=9.30\times10^{-26}$\,kg.
+\es{Una línea de hierro está a $\lambda_0=5250\,\Ang$ en un gas a $T=5500$\,K. Un átomo de hierro tiene masa $m=9.30\times10^{-26}$\,kg.}
+\begin{inciso}{a}
+Calculate the Doppler width with no microturbulence.\pts{4}
+\es{Calcula la anchura Doppler sin microturbulencia.}
+\end{inciso}
+\begin{inciso}{b}
+Repeat with $\xi_t=1.5\,{\rm km\,s^{-1}}$, and state which contribution is larger.\pts{3}
+\es{Repite con $\xi_t=1.5\,{\rm km\,s^{-1}}$, e indica cuál contribución es mayor.}
+\end{inciso}
+\begin{inciso}{c}
+The line has $\gamma=6.25\times10^{7}\,{\rm s^{-1}}$. Calculate its natural width in frequency, and name the mechanism that produces its damping wings.\pts{3}
+\es{La línea tiene $\gamma=6.25\times10^{7}\,{\rm s^{-1}}$. Calcula su anchura natural en frecuencia, y nombra el mecanismo que produce sus alas de amortiguamiento.}
+\end{inciso}
+
+\bigskip
+\textbf{B5. Radiative transfer and the grey atmosphere.}\\
+\textbf{\textit{Transporte radiativo y la atmósfera gris.}}
+\begin{inciso}{a}
+A uniform slab of source function $S$ and optical depth $\tau_0=0.5$ is seen with nothing behind it. Calculate the emergent intensity in units of $S$.\pts{4}
+\es{Una capa uniforme de función fuente $S$ y profundidad óptica $\tau_0=0.5$ se observa sin nada detrás. Calcula la intensidad emergente en unidades de $S$.}
+\end{inciso}
+\begin{inciso}{b}
+A grey atmosphere has $\Teff=6000$\,K. Calculate the temperature at $\tau=1$.\pts{3}
+\es{Una atmósfera gris tiene $\Teff=6000$\,K. Calcula la temperatura a $\tau=1$.}
+\end{inciso}
+\begin{inciso}{c}
+Calculate its emergent flux, and state at what optical depth $T=\Teff$.\pts{3}
+\es{Calcula su flujo emergente, e indica a qué profundidad óptica se cumple $T=\Teff$.}
+\end{inciso}
+
+\vspace{2cm}
+\begin{center}
+\rule{0.4\textwidth}{0.5pt}\\[4pt]
+END OF PAPER\ \ $\bullet$\ \ FIN DEL EXAMEN
+\end{center}
+
+\end{document}
