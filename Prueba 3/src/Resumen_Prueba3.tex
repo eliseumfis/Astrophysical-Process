@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{estilo}
+\fancyhead[L]{\small Prueba 3 --- Bremsstrahlung, sincrotrón y Compton (resumen unificado)}
+\fancyhead[R]{\small\thepage}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\portada{Prueba 3}{Bremsstrahlung, sincrotrón y Compton:\\ resumen unificado y formulario}{%
+\textbf{Temario de la evaluación (R\&L):} \S5.1 emisión de electrones de una sola velocidad \,·\, \S5.2 bremsstrahlung térmico \,·\, \S5.3 absorción libre–libre \,·\, \S5.4 bremsstrahlung relativista \,·\, \S6.1 potencia total sincrotrón \,·\, \S6.2 espectro (discusión cualitativa) \,·\, \S6.3 índice espectral para una ley de potencias \,·\, \S7.1 dispersión por electrones en reposo (y transferencia de energía) \,·\, \S7.2 potencia de Compton inverso para una dispersión.\\[3pt]
+\textbf{Cómo leer este documento:} la Sección~1 es el mapa que conecta los tres capítulos; la 2 repasa las herramientas de los Caps.~3--4 que se usan siempre; las 3--5 resumen cada capítulo (sólo lo que entra), con recuadros verdes \emph{Conexión} que enlazan con los otros; la 6 compara los tres procesos y da recetas de examen; la 7 es el \textbf{formulario}. Unidades gaussianas (cgs), como en el libro.}
+
+\tableofcontents
+
+%======================================================================
+\section{Mapa: un solo principio, tres aceleraciones}
+%======================================================================
+\begin{idea}[La idea que une los tres capítulos]
+Toda la radiación de estos capítulos es \textbf{radiación de una carga acelerada} (fórmula de Larmor, Cap.~3, y su versión relativista, Cap.~4). Lo único que cambia es \emph{quién acelera al electrón}:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Proceso & Fuerza que acelera & ``Objeto'' que dispersa el electrón\\\midrule
+Bremsstrahlung (Cap.~5) & campo de Coulomb de un ion, $Ze^2/r^2$ & pulso del campo del ion (cuantos virtuales)\\
+Sincrotrón (Cap.~6) & fuerza de Lorentz magnética, $\frac ec\vect v\times\B$ & campo magnético estático $\B$\\
+Compton inverso (Cap.~7) & campo $\E$ de una onda (un fotón real) & fotones reales del entorno\\\bottomrule
+\end{tabularx}
+\end{center}
+Como la potencia de Larmor es $\propto q^2a^2$ y $a\propto q/m$, se tiene $P\propto q^4/m^2$: \textbf{en los tres casos radían los electrones}, no los iones ni los protones (factor $(m_e/m_p)^2\approx3\times10^{-7}$).
+\end{idea}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw,rounded corners=3pt,align=center,font=\small,inner sep=5pt,text width=4.0cm},
+  centro/.style={draw=azul,very thick,rounded corners=3pt,fill=azul!6,align=center,font=\small,inner sep=6pt,text width=7.2cm},
+  flecha/.style={-{Stealth[length=2.5mm]},thick},
+  enlace/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},thick,dashed,verde!60!black}]
+\node[centro] (L) {\textbf{Carga acelerada}\\[2pt]
+NR: $P=\dfrac{2q^2a^2}{3c^3}$, \ espectro $\dfrac{\dd W}{\dd\omega}=\dfrac{8\pi}{3c^3}|\hat{\ddot d}(\omega)|^2$\\[2pt]
+Rel.: $P=\dfrac{2q^2}{3c^3}\gamma^4\big(a_\perp^2+\gamma^2a_\parallel^2\big)$};
+\node[caja,draw=rojo] (B) at (-5.4,-4.0) {\textbf{Bremsstrahlung} (\S5.1--5.4)\\ pulso de duración $b/v$\\ espectro plano hasta $\omega\sim v/b$\\ térmico: plano hasta $h\nu\sim kT$\\ $\epsilon\propto n_en_iT^{1/2}$};
+\node[caja,draw=azul] (S) at (0,-4.0) {\textbf{Sincrotrón} (\S6.1--6.3)\\ $P=\frac43\sigma_Tc\gamma^2\beta^2U_B$\\ pulso $\Delta t\sim1/\gamma^3\omega_B$\\ $\nu_c\propto\gamma^2B$\\ $\gamma^{-p}\Rightarrow\nu^{-(p-1)/2}$};
+\node[caja,draw=verde!60!black] (C) at (5.4,-4.0) {\textbf{Compton inverso} (\S7.1--7.2)\\ $P=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$\\ $\epsilon_1\sim\gamma^2\epsilon$ ($\max4\gamma^2\epsilon$)\\ Thomson si $\gamma\epsilon\ll mc^2$\\ $\gamma^{-p}\Rightarrow\epsilon_1^{-(p-1)/2}$};
+\draw[flecha] (L) -- node[left,font=\scriptsize,pos=0.45]{Coulomb} (B.north);
+\draw[flecha] (L) -- node[right,font=\scriptsize]{$\frac ec\vect v\times\B$} (S.north);
+\draw[flecha] (L) -- node[right,font=\scriptsize,pos=0.45]{onda EM} (C.north);
+\draw[enlace] (S.east) -- node[above,font=\scriptsize,text=verde!50!black]{$U_B\!\leftrightarrow\!U_{\rm ph}$} (C.west);
+\draw[enlace] (B.south) to[bend right=18] node[below,font=\scriptsize,text=verde!50!black,align=center]{\S5.4: brems. relativista = Compton de los\\ cuantos virtuales del campo del ion} (C.south);
+\end{tikzpicture}
+\caption{Mapa conceptual. Las flechas discontinuas son las dos conexiones más preguntadas entre capítulos.}
+\end{figure}
+
+\begin{clave}
+\textbf{Seis conexiones para tener en la cabeza durante la prueba}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Misma fórmula de potencia.} Sincrotrón y Compton inverso: $P=\frac43\sigma_Tc\gamma^2\beta^2U$ con $U=U_B=B^2/8\pi$ o $U=U_{\rm ph}$. Por eso $P_{\rm sinc}/P_{\rm IC}=U_B/U_{\rm ph}$. En ambos el electrón ``dispersa'' una densidad de energía electromagnética con sección eficaz $\sigma_T$, y los dos factores $\gamma$ vienen de transformar al sistema del electrón y volver.
+\item \textbf{El factor $\gamma^2$ en las energías.} Sincrotrón: $\omega_c\sim\gamma^3\omega_B=\gamma^2(eB/mc)$. Compton inverso: $\epsilon_1\sim\gamma^2\epsilon$. Bremsstrahlung relativista: $\omega\approx\gamma\omega'$ y el pulso del ion ya llega comprimido por $\gamma$. Siempre es Doppler/aberración (Cap.~4): un factor $\gamma$ ``de ida'' y otro ``de vuelta''.
+\item \textbf{Mismo índice espectral.} Para electrones $N(\gamma)\propto\gamma^{-p}$, sincrotrón y Compton inverso dan $\propto\nu^{-(p-1)/2}$, porque en ambos la frecuencia emitida es $\propto\gamma^2$. El bremsstrahlung térmico, en cambio, da un espectro plano con corte en $kT$.
+\item \textbf{Térmico vs.\ no térmico.} El bremsstrahlung del temario es térmico (maxwelliano): su absorción sale de \textbf{Kirchhoff}, $\alpha_\nu=j_\nu/B_\nu$. El sincrotrón y el Compton inverso astrofísicos suelen venir de electrones en ley de potencias (no térmicos).
+\item \textbf{Bremsstrahlung relativista = Compton.} En el sistema del electrón el campo del ion es un pulso de radiación ($|\E|\approx|\B|$) que el electrón dispersa por Thomson. Es el mismo mecanismo que el Compton inverso, con cuantos virtuales en vez de fotones reales.
+\item \textbf{Dependencia en la densidad.} Bremsstrahlung: proceso de dos cuerpos, $\epsilon\propto n_en_i$ (cuadrático). Sincrotrón: $\propto n_eU_B$. Compton inverso: $\propto n_eU_{\rm ph}$. Por eso el bremsstrahlung domina en gas denso y caliente, y los otros dos donde hay electrones relativistas y campos o fotones intensos.
+\end{enumerate}
+\end{clave}
+
+%======================================================================
+\section{Herramientas previas que se usan en los tres capítulos}
+%======================================================================
+\begin{formula}{Del Cap.~3 (radiación de cargas no relativistas)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+Larmor: $P=\dfrac{2q^2a^2}{3c^3}$, \ $\dfrac{\dd P}{\dd\Omega}=\dfrac{q^2a^2}{4\pi c^3}\sin^2\Theta$ & Dipolo: $P=\dfrac{2\ddot d^2}{3c^3}$, \ $\dfrac{\dd W}{\dd\omega}=\dfrac{8\pi}{3c^3}|\hat{\ddot d}(\omega)|^2$\\
+Thomson: $\sigma_T=\dfrac{8\pi}{3}r_0^2=6.65\times10^{-25}$ cm$^2$ & $\dfrac{\dd\sigma}{\dd\Omega}=\dfrac{r_0^2}{2}(1+\cos^2\theta)$, \ $r_0=\dfrac{e^2}{mc^2}$\\
+Pulso de duración $\tau$: espectro plano hasta $\omega\sim1/\tau$ & Pulsos aleatorios: espectros se suman (incoherente)
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Del Cap.~4 (relatividad)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$P=\dfrac{2q^2}{3c^3}\gamma^4\big(a_\perp^2+\gamma^2a_\parallel^2\big)$ (invariante) & En fuerzas: $P=\dfrac{2q^2}{3m^2c^3}\big(F_\parallel^2+\gamma^2F_\perp^2\big)$\\
+Beaming: cono de semiángulo $\sim1/\gamma$ & $1-\beta\approx\dfrac{1}{2\gamma^2}$ \ ($\gamma\gg1$)\\
+Doppler: $\epsilon'=\gamma\epsilon(1-\beta\cos\theta)$ & Aberración: $\cos\theta'=\dfrac{\cos\theta-\beta}{1-\beta\cos\theta}$\\
+Campo de una carga rápida: pulso transversal $|\E|\approx|\B|$, duración $\sim b/\gamma v$ & Invariantes: $I_\nu/\nu^3$, \ $\dd^3p/\epsilon$, \ $\dd^3x\,\dd^3p$
+\end{tabular}
+\end{formula}
+
+\begin{nota}[Por qué la fuerza perpendicular es la que radia (Prob.~4.14)]
+Con $\vect F=\dd(\gamma m\vect v)/\dd t$: $F_\parallel=\gamma^3ma_\parallel$ y $F_\perp=\gamma ma_\perp$. Sustituyendo en Larmor relativista, $P\propto F_\parallel^2+\gamma^2F_\perp^2$. Para la misma fuerza, la componente perpendicular radia $\gamma^2$ veces más. En el sincrotrón la fuerza magnética es puramente perpendicular, y de ahí sale el $\gamma^2$ de $P_{\rm sinc}$.
+\end{nota}
+
+\begin{formula}{Transporte y ley de Kirchhoff (Cap.~1)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\dfrac{\dd I_\nu}{\dd s}=-\alpha_\nu I_\nu+j_\nu$, \ $\tau_\nu=\int\alpha_\nu\,\dd s$ & Medio uniforme: $I_\nu=S_\nu(1-e^{-\tau_\nu})$\\
+Kirchhoff (equilibrio térmico): $S_\nu=j_\nu/\alpha_\nu=B_\nu(T)$ & Emisividad: $\epsilon_\nu=4\pi j_\nu$ (emisión isótropa)\\
+RJ ($h\nu\ll kT$): $B_\nu\approx2\nu^2kT/c^2$ & Grueso: $I_\nu\to B_\nu$; \ delgado: $I_\nu\approx j_\nu L$
+\end{tabular}
+\end{formula}
+
+%======================================================================
+\section{Bremsstrahlung (Cap.~5, \S5.1--5.4)}
+%======================================================================
+\textbf{Qué es.} \emph{Bremsstrahlung} (``radiación de frenado'', o emisión \emph{libre–libre}) es la radiación de un electrón acelerado por el campo de Coulomb de un ion. En un plasma ionizado los electrones pasan cerca de los iones, se desvían, y cada desvío emite un pulso.
+
+\subsection{Emisión de electrones de una sola velocidad (\S5.1)}
+\paragraph{Hipótesis.}
+\begin{itemize}
+\item \textbf{Sólo el electrón radia.} El ion casi no se acelera, porque $a\propto1/m$.
+\item \textbf{Las colisiones electrón–electrón no dan radiación dipolar}: $\ddot{\vect d}\propto\sum q\dot{\vect v}\propto\sum m\dot{\vect v}=0$ para partículas idénticas, porque se conserva el momento.
+\item \textbf{Electrón no relativista} ($v\ll c$): vale la aproximación dipolar.
+\item \textbf{Colisiones de pequeño ángulo}: la trayectoria es casi recta.
+\end{itemize}
+
+\paragraph{Una colisión.} Sea un ion $Ze$ en reposo y un electrón con velocidad $v$ y parámetro de impacto $b$. El momento dipolar es $\vect d=-e\vect R$, así que $\ddot{\vect d}=-e\dot{\vect v}$. La aceleración es un pulso de duración $\tau=b/v$ (\emph{tiempo de colisión}). Su transformada es
+\[
+\hat{\ddot d}(\omega)\approx\begin{cases}-\dfrac{e}{2\pi}\Delta v, & \omega\tau\ll1\\[3pt] 0, & \omega\tau\gg1\end{cases}\qquad
+\Delta v=\frac{2Ze^2}{mbv}\ \ \text{(integral de la fuerza perpendicular)}.
+\]
+Con el espectro dipolar:
+\begin{equation}
+\boxed{\frac{\dd W(b)}{\dd\omega}=\begin{cases}\dfrac{8Z^2e^6}{3\pi c^3m^2v^2b^2}, & b\ll v/\omega\\[4pt] 0, & b\gg v/\omega\end{cases}}
+\end{equation}
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig5_colision.pdf}
+\caption{Una colisión produce un pulso de aceleración de duración $b/v$, cuyo espectro es plano hasta $\omega\sim v/b$.}
+\end{figure}
+
+\paragraph{Muchas colisiones.} Los pulsos llegan en tiempos aleatorios, así que los espectros se suman \textbf{incoherentemente} (Prob.~3.6). El flujo de electrones sobre cada ion es $n_ev$, y el área de un anillo de parámetro de impacto $b$ es $2\pi b\,\dd b$:
+\begin{equation}
+\frac{\dd W}{\dd\omega\,\dd V\,\dd t}=n_en_i\,2\pi v\int_{b_{\min}}^{b_{\max}}\frac{\dd W(b)}{\dd\omega}\,b\,\dd b=\frac{16e^6}{3c^3m^2v}\,n_en_iZ^2\ln\frac{b_{\max}}{b_{\min}}.
+\end{equation}
+\begin{itemize}
+\item $b_{\max}\approx v/\omega$: para $b$ mayores el pulso es demasiado lento y no aporta a la frecuencia $\omega$.
+\item $b_{\min}=\max\big(b^{(1)}_{\min},b^{(2)}_{\min}\big)$. El límite clásico $b^{(1)}_{\min}=\frac{4Ze^2}{\pi mv^2}$ es donde $\Delta v\sim v$ y deja de valer el pequeño ángulo. El límite cuántico $b^{(2)}_{\min}=\frac{h}{mv}$ viene del principio de incertidumbre. Se usa el clásico si $\frac12mv^2\ll Z^2\times13.6$ eV y el cuántico si $\frac12mv^2\gg Z^2\times13.6$ eV.
+\end{itemize}
+El resultado exacto (cuántico) se escribe con el \textbf{factor de Gaunt} $g_{ff}(v,\omega)\sim1$:
+\begin{equation}
+\boxed{\frac{\dd W}{\dd\omega\,\dd V\,\dd t}=\frac{16\pi e^6}{3\sqrt3\,c^3m^2v}\,n_en_iZ^2\,g_{ff}(v,\omega)},\qquad g_{ff}=\frac{\sqrt3}{\pi}\ln\frac{b_{\max}}{b_{\min}} .
+\end{equation}
+Este espectro es casi plano en $\omega$: sólo depende de $\omega$ a través del logaritmo.
+
+\subsection{Bremsstrahlung térmico: emisión (\S5.2)}
+Se promedia sobre una maxwelliana, $\dd P\propto v^2e^{-mv^2/2kT}\dd v$. El límite inferior de la integral en velocidades es $v_{\min}=\sqrt{2h\nu/m}$: el electrón debe tener al menos la energía del fotón que emite. Esta \emph{discretitud del fotón} produce el factor $e^{-h\nu/kT}$:
+\begin{align}
+\frac{\dd W}{\dd V\,\dd t\,\dd\nu}&=\frac{2^5\pi e^6}{3mc^3}\Big(\frac{2\pi}{3km}\Big)^{1/2}T^{-1/2}Z^2n_en_i\,e^{-h\nu/kT}\,\bar g_{ff},\\
+\Aboxed{\epsilon_\nu^{ff}&=6.8\times10^{-38}\,Z^2n_en_iT^{-1/2}e^{-h\nu/kT}\,\bar g_{ff}\quad[{\rm erg\,s^{-1}\,cm^{-3}\,Hz^{-1}}]}
+\end{align}
+\begin{itemize}
+\item El factor $T^{-1/2}$ viene de $\dd W/\dd\omega\propto1/v$ y de que $\avg{1/v}\propto T^{-1/2}$.
+\item El espectro es \textbf{plano hasta $h\nu\sim kT$} y luego cae exponencialmente. Medir dónde está el corte da la temperatura.
+\item $\bar g_{ff}(T,\nu)$ es el Gaunt promediado en velocidades: vale $\sim1$ en rayos X y $\sim5$ en radio para $T\sim10^4$ K.
+\end{itemize}
+Integrando sobre $\nu$ ($\int e^{-h\nu/kT}\dd\nu=kT/h$, lo que multiplica $T^{-1/2}$ por $T$):
+\begin{equation}
+\boxed{\epsilon^{ff}=\frac{\dd W}{\dd t\,\dd V}=1.4\times10^{-27}\,T^{1/2}n_en_iZ^2\,\bar g_B\quad[{\rm erg\,s^{-1}\,cm^{-3}}]},\qquad \bar g_B\approx1.1\text{--}1.5\ (\text{tomar }1.2).
+\end{equation}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{fig5_espectro_brems.pdf}
+\caption{Izquierda: emisividad térmica para tres temperaturas; las líneas punteadas marcan $h\nu=kT$. Derecha: con autoabsorción, a baja frecuencia la intensidad sigue a $B_\nu\propto\nu^2$.}
+\end{figure}
+
+\paragraph{Consecuencias directas.}
+\begin{itemize}
+\item Fuente ópticamente delgada: $L=\epsilon^{ff}V\propto n^2T^{1/2}V$ (cuadrática en la densidad).
+\item Tiempo de enfriamiento: $t_{\rm cool}=\dfrac{3nkT}{\epsilon^{ff}}\approx\dfrac{3kT^{1/2}}{1.4\times10^{-27}\bar g_B\,n}\propto\dfrac{T^{1/2}}{n}$, con $n_e=n_i=n$ y energía térmica $\frac32(n_e+n_i)kT$.
+\end{itemize}
+
+\subsection{Absorción libre–libre (\S5.3)}
+La emisión es térmica, así que por \textbf{Kirchhoff} $\alpha_\nu^{ff}=j_\nu^{ff}/B_\nu(T)$ con $j_\nu=\epsilon_\nu/4\pi$. Dividir por $B_\nu$ cancela la exponencial y deja el factor $1-e^{-h\nu/kT}$:
+\begin{align}
+\alpha_\nu^{ff}&=\frac{4e^6}{3mhc}\Big(\frac{2\pi}{3km}\Big)^{1/2}T^{-1/2}Z^2n_en_i\nu^{-3}\big(1-e^{-h\nu/kT}\big)\bar g_{ff},\\
+\Aboxed{\alpha_\nu^{ff}&=3.7\times10^{8}\,T^{-1/2}Z^2n_en_i\,\nu^{-3}\big(1-e^{-h\nu/kT}\big)\bar g_{ff}\quad[{\rm cm^{-1}}]}
+\end{align}
+\begin{itemize}
+\item Si $h\nu\gg kT$: $\alpha_\nu\propto\nu^{-3}$, y la absorción es despreciable.
+\item Si $h\nu\ll kT$ (Rayleigh–Jeans, el caso de radio), $1-e^{-x}\approx x$ y
+\begin{equation}
+\boxed{\alpha_\nu^{ff}=0.018\,T^{-3/2}Z^2n_en_i\,\nu^{-2}\,\bar g_{ff}}
+\end{equation}
+\textbf{Todo plasma se vuelve ópticamente grueso a frecuencias suficientemente bajas}. Ahí $I_\nu\to B_\nu\approx2\nu^2kT/c^2$. Ejemplo: las regiones HII son gruesas en radio bajo $\sim0.1$--$1$ GHz, con $S_\nu\propto\nu^2$, y delgadas arriba, con $S_\nu\approx$ plano.
+\item \textbf{Media de Rosseland}: $\alpha_R^{ff}=1.7\times10^{-25}\,T^{-7/2}Z^2n_en_i\,\bar g_R$. Por masa, $\kappa_R\propto\rho T^{-7/2}$: es la \textbf{ley de Kramers} de los interiores estelares. El exponente sale de reemplazar $\nu^{-3}\to(kT/h)^{-3}$ en $T^{-1/2}\nu^{-3}$.
+\end{itemize}
+
+\begin{conexion}[Conexión: criterio de grueso/delgado]
+Una nube de radio $R$ es delgada a la frecuencia $\nu$ si $\tau_\nu=\alpha_\nu^{ff}R\ll1$. Cuando se vuelve gruesa, no puede emitir más que un cuerpo negro: $L\le4\pi R^2\sigma T^4$ para la emisión total, o $I_\nu\le B_\nu$ por frecuencia. Este es el argumento del Prob.~5.1. Si además hay dispersión por electrones ($\tau_{es}=n_e\sigma_TR$), el camino del fotón se alarga y la profundidad efectiva de absorción es $\tau_*\approx\sqrt{\tau_{\rm abs}(\tau_{\rm abs}+\tau_{es})}$ (Cap.~1). Si los electrones están calientes, la dispersión también cambia la energía de los fotones (Compton, Cap.~7): ver los Probs.~5.2 y 7.2.
+\end{conexion}
+
+\subsection{Bremsstrahlung relativista (\S5.4)}
+Si el electrón es relativista, conviene mirar el choque desde el \textbf{sistema de reposo del electrón} (método de los \emph{cuantos virtuales} de Weizsäcker–Williams):
+\begin{enumerate}
+\item En ese sistema el ion se acerca a velocidad $\approx c$. Su campo electrostático se transforma en un \textbf{pulso transversal} con $|\E|\approx|\B|$ (Cap.~4), que el electrón ve como un pulso de radiación con espectro
+\[
+\frac{\dd W'}{\dd A'\,\dd\omega'}=\frac{Z^2e^2}{\pi^2b'^2c}\Big(\frac{b'\omega'}{\gamma c}\Big)^2K_1^2\Big(\frac{b'\omega'}{\gamma c}\Big),
+\]
+plano hasta $\omega'\sim\gamma c/b'$.
+\item El electrón \textbf{dispersa} esos cuantos virtuales con Thomson si $\hbar\omega'\ll mc^2$, o con Klein–Nishina si no: $\dfrac{\dd W'}{\dd\omega'}=\sigma_T\dfrac{\dd W'}{\dd A'\dd\omega'}$.
+\item Se vuelve al sistema del ion. La energía y la frecuencia se transforman igual, así que $\dd W/\dd\omega=\dd W'/\dd\omega'$. Además $b=b'$ (dimensión transversal) y, en promedio, $\omega\approx\gamma\omega'$ (dispersión simétrica adelante–atrás).
+\end{enumerate}
+Para un plasma se repite el argumento de \S5.1 con $v\to c$ y $b_{\min}\sim\hbar/mc$. Para $\hbar\omega\ll\gamma mc^2$:
+\[
+\frac{\dd W}{\dd\omega\,\dd V\,\dd t}\approx\frac{16Z^2e^6}{3m^2c^4}\,n_en_i\,\ln\!\Big(\frac{\text{cte}\cdot\gamma^2mc^2}{\hbar\omega}\Big)
+\]
+(misma estructura que el no relativista, con $v\to c$ y un logaritmo que crece con $\gamma$). Para un gas térmico, la potencia total con su corrección relativista es
+\begin{equation}
+\boxed{\frac{\dd W}{\dd V\,\dd t}\approx1.4\times10^{-27}\,T^{1/2}Z^2n_en_i\,\bar g_B\,\big(1+4.4\times10^{-10}\,T\big)}
+\end{equation}
+La corrección es del 44\% a $T=10^9$ K y despreciable a $T\lesssim10^8$ K.
+
+\begin{conexion}[Conexión con el Cap.~7]
+El bremsstrahlung relativista \emph{es} una dispersión Compton: la de los fotones virtuales del campo del ion. Por eso aparecen $\sigma_T$, la condición de Thomson ($\hbar\omega'\ll mc^2$) y las correcciones de Klein–Nishina. La única diferencia con el Compton inverso (\S7.2) es que los ``fotones'' no son reales.
+\end{conexion}
+
+%======================================================================
+\section{Radiación sincrotrón (Cap.~6, \S6.1--6.3)}
+%======================================================================
+\subsection{Potencia total emitida (\S6.1)}
+Ecuaciones de movimiento en un campo puramente magnético:
+\[
+\frac{\dd}{\dd t}(\gamma m\vect v)=\frac qc\vect v\times\B,\qquad\frac{\dd}{\dd t}(\gamma mc^2)=q\vect v\cdot\E=0 .
+\]
+De aquí, $\gamma$ y $|\vect v|$ son constantes y $v_\parallel$ también lo es. La proyección perpendicular es un círculo, así que el movimiento es una \textbf{hélice} con ángulo de paso (\emph{pitch angle}) $\alpha$ entre $\vect v$ y $\B$. La frecuencia de giro es
+\begin{equation}
+\boxed{\omega_B=\frac{qB}{\gamma mc}}\qquad(\text{R\&L incluye }\gamma;\ \text{la frecuencia de Larmor/ciclotrón es }\omega_L=qB/mc).
+\end{equation}
+La aceleración es perpendicular a la velocidad, $a_\perp=\omega_Bv_\perp$, con $a_\parallel=0$. Con Larmor relativista, $P=\frac{2q^2}{3c^3}\gamma^4a_\perp^2$:
+\begin{equation}
+P=\frac{2q^4B^2\gamma^2\beta^2\sin^2\alpha}{3m^2c^3}=\frac23r_0^2c\,\beta_\perp^2\gamma^2B^2 .
+\end{equation}
+Para una distribución isótropa de ángulos de paso, $\avg{\sin^2\alpha}=\frac23$:
+\begin{equation}
+\boxed{P=\frac43\sigma_Tc\beta^2\gamma^2U_B},\qquad U_B=\frac{B^2}{8\pi},\qquad P\approx1.06\times10^{-15}\gamma^2B^2\ {\rm erg\,s^{-1}}\ (\beta\approx1).
+\end{equation}
+\begin{itemize}
+\item Límite no relativista: \textbf{radiación ciclotrón} (Prob.~3.2d). Vale $P=\frac{2e^4B^2v_\perp^2}{3m^2c^5}$ y se emite sólo a $\omega_L=eB/mc$: una línea, $\nu_L=2.8\times10^6B$ Hz.
+\item $P\propto m^{-2}$: un protón con el mismo $\gamma$ radia $(m_e/m_p)^2$ veces menos.
+\item \textbf{Enfriamiento} (Prob.~6.1). De $\dd(\gamma mc^2)/\dd t=-P$ se obtiene $\dot\gamma=-A\gamma^2$, con $A=\frac{2e^4B_\perp^2}{3m^3c^5}=1.94\times10^{-9}B_\perp^2$ s$^{-1}$. La solución es $\gamma=\gamma_0/(1+A\gamma_0t)$, con vida media $t_{1/2}=1/(A\gamma_0)\approx5.1\times10^8/(\gamma_0B_\perp^2)$ s. Esto no contradice $\gamma=$ cte, porque (6.1) desprecia la reacción de radiación, que es pequeña en cada vuelta. \textbf{Los electrones más energéticos se enfrían primero}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.3\textwidth]{fig6_helice.pdf}\hfill
+\includegraphics[width=0.55\textwidth]{fig6_enfriamiento.pdf}
+\caption{Izquierda: movimiento helicoidal. Derecha: enfriamiento sincrotrón de un electrón con $\gamma_0=10^6$ en distintos campos.}
+\end{figure}
+
+\subsection{Espectro: discusión cualitativa (\S6.2)}
+\paragraph{Un pulso por vuelta.} Por el beaming, el observador sólo ve radiación mientras el cono de emisión (semiángulo $\sim1/\gamma$) contiene la línea de visión. La dirección de la velocidad debe girar $\Delta\theta\approx2/\gamma$. El radio de curvatura es $a=v/(\omega_B\sin\alpha)$, así que
+\[
+\Delta s=a\,\Delta\theta=\frac{2v}{\gamma\omega_B\sin\alpha},\qquad t_2-t_1=\frac{\Delta s}{v}=\frac{2}{\gamma\omega_B\sin\alpha}.
+\]
+\paragraph{Compresión temporal.} El electrón viaja casi hacia el observador, justo detrás de su propia radiación. La diferencia de tiempos de llegada es
+\begin{equation}
+\Delta t^A=(t_2-t_1)\Big(1-\frac vc\Big)\approx\frac{2}{\gamma\omega_B\sin\alpha}\cdot\frac{1}{2\gamma^2}=\frac{1}{\gamma^3\omega_B\sin\alpha}.
+\end{equation}
+El pulso observado es $\sim\gamma^3$ veces más corto que el período de giro: un factor $\gamma$ por el ancho del cono y $\gamma^2$ por la compresión. El espectro llega entonces hasta $\omega\sim1/\Delta t^A$. Se define la \textbf{frecuencia crítica}
+\begin{equation}
+\boxed{\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\frac{3\gamma^2qB\sin\alpha}{2mc},\qquad \nu_c=\frac{3\gamma^2qB\sin\alpha}{4\pi mc}\approx4.2\times10^6\,\gamma^2B\sin\alpha\ {\rm Hz}}
+\end{equation}
+
+\paragraph{Forma universal.} El campo depende del ángulo sólo a través de $\gamma\theta$, y $\gamma\theta\propto\omega_ct$. Entonces $E(t)=g(\omega_ct)$, y su transformada depende de $\omega$ sólo vía $\omega/\omega_c$. Normalizando con la potencia total:
+\begin{equation}
+\boxed{P(\omega)=\frac{\sqrt3}{2\pi}\frac{q^3B\sin\alpha}{mc^2}\,F\!\Big(\frac{\omega}{\omega_c}\Big)},\qquad \int_0^\infty P(\omega)\,\dd\omega=P .
+\end{equation}
+\begin{itemize}
+\item $F(x)$ es una función adimensional. Su forma explícita está en \S6.4, pero basta saber cómo se comporta: $F\propto x^{1/3}$ si $x\ll1$, $F\propto x^{1/2}e^{-x}$ si $x\gg1$, con máximo en $x\approx0.29$.
+\item \textbf{El espectro de un electrón es ancho} (no es una línea en $\nu_c$), pero para estimaciones vale $\nu\approx\nu_c$.
+\item $P(\omega)$ no depende de $\gamma$ salvo a través de $\omega_c$. Este es el hecho clave para \S6.3.
+\item No relativista: una línea en $\omega_B$. Al crecer $\gamma$ aparecen armónicos, que se juntan en un continuo con envolvente $F(x)$ (\S6.6).
+\end{itemize}
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\textwidth]{fig6_Fx.pdf}
+\caption{La función $F(x)$ que da la forma del espectro de un electrón, y sus asíntotas.}
+\end{figure}
+
+\subsection{Índice espectral para electrones en ley de potencias (\S6.3)}
+Muchas fuentes tienen espectros en ley de potencias, $F_\nu\propto\nu^{-s}$, con $s$ el \emph{índice espectral}. Supongamos
+\begin{equation}
+N(\gamma)\,\dd\gamma=C\gamma^{-p}\,\dd\gamma,\qquad\gamma_1<\gamma<\gamma_2 .
+\end{equation}
+La potencia total por unidad de volumen y frecuencia es
+\[
+P_{\rm tot}(\omega)=C\int_{\gamma_1}^{\gamma_2}P(\omega)\gamma^{-p}\dd\gamma\ \propto\ \int F\Big(\frac{\omega}{\omega_c}\Big)\gamma^{-p}\dd\gamma .
+\]
+Hacemos el cambio $x=\omega/\omega_c$, con $\omega_c\propto\gamma^2$, de modo que $\gamma\propto(\omega/x)^{1/2}$ y $\dd\gamma\propto\omega^{1/2}x^{-3/2}\dd x$:
+\begin{equation}
+P_{\rm tot}(\omega)\propto\omega^{-(p-1)/2}\int_{x_1}^{x_2}F(x)\,x^{(p-3)/2}\,\dd x\ \Longrightarrow\ \boxed{s=\frac{p-1}{2}}
+\end{equation}
+Esto vale si los límites $x_{1,2}=\omega/\omega_c(\gamma_{1,2})$ se pueden llevar a $0$ y $\infty$, es decir, para $\nu_c(\gamma_1)\ll\nu\ll\nu_c(\gamma_2)$. Fuera de ese rango, el espectro sigue la forma de un solo electrón ($\nu^{1/3}$ abajo, corte exponencial arriba).
+
+\paragraph{Lectura física (estimación rápida).} Cada electrón emite casi todo cerca de $\nu\approx\nu_c\propto\gamma^2$, así que $\gamma\propto\nu^{1/2}$ y $\dd\gamma\propto\nu^{-1/2}\dd\nu$. Entonces
+\[
+P_\nu\,\dd\nu\approx P(\gamma)\,N(\gamma)\,\dd\gamma\propto\gamma^2\gamma^{-p}\,\dd\gamma\ \Rightarrow\ P_\nu\propto\nu^{(2-p)/2}\nu^{-1/2}=\nu^{-(p-1)/2}.
+\]
+Ejemplos: $p=2.4\Rightarrow s=0.7$, típico de radiofuentes; $p=2\Rightarrow s=0.5$. Si el espectro está \emph{enfriado} (inyección continua, $N\propto\gamma^{-(p+1)}$), $s=p/2$: el índice se quiebra en $\Delta s=1/2$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\textwidth]{fig6_suma_electrones.pdf}
+\caption{Cada electrón emite un espectro ancho centrado cerca de $\nu_c\propto\gamma^2$ (gris). La suma con pesos $\gamma^{-p}$ es una ley de potencias.}
+\end{figure}
+
+\begin{conexion}[Conexión con el Cap.~7]
+La deducción de $s=(p-1)/2$ sólo usa dos hechos: la frecuencia emitida es $\propto\gamma^2$ y la potencia es $\propto\gamma^2$. En el Compton inverso pasa exactamente lo mismo ($\epsilon_1\sim\gamma^2\epsilon$, $P\propto\gamma^2U_{\rm ph}$), así que \textbf{el espectro IC de la misma población tiene el mismo índice $s=(p-1)/2$}. Por eso, en la SED de un blazar, la joroba sincrotrón y la Compton son paralelas.
+\end{conexion}
+
+%======================================================================
+\section{Dispersión Compton (Cap.~7, \S7.1--7.2)}
+%======================================================================
+\subsection{Dispersión por electrones en reposo (\S7.1)}
+\paragraph{Límite clásico.} Para $h\nu\ll mc^2$ vale Thomson (Cap.~3): $\epsilon_1=\epsilon$, $\frac{\dd\sigma_T}{\dd\Omega}=\frac12r_0^2(1+\cos^2\theta)$ y $\sigma_T=\frac{8\pi}{3}r_0^2$. La dispersión es \emph{elástica} y simétrica adelante–atrás.
+
+\paragraph{Cinemática (efecto Compton).} El fotón lleva momento $\epsilon/c$. Se conserva el cuadrimomento: $P_{\gamma i}+P_{ei}=P_{\gamma f}+P_{ef}$. Despejando $P_{ef}$, elevando al cuadrado y usando $P_\gamma^2=0$ y $P_e^2=-m^2c^2$:
+\begin{equation}
+\boxed{\epsilon_1=\frac{\epsilon}{1+\dfrac{\epsilon}{mc^2}(1-\cos\theta)}}\qquad\Longleftrightarrow\qquad
+\boxed{\lambda_1-\lambda=\lambda_c(1-\cos\theta)},\quad \lambda_c=\frac{h}{mc}=0.02426\ \text{Å}.
+\end{equation}
+\begin{itemize}
+\item El fotón \textbf{pierde} energía (retroceso del electrón). El efecto es despreciable si $\lambda\gg\lambda_c$, es decir, si $\epsilon\ll mc^2=511$ keV.
+\item La pérdida máxima ocurre en la retrodispersión ($\theta=\pi$): $\epsilon_1=\epsilon/(1+2\epsilon/mc^2)\to mc^2/2$ si $\epsilon\gg mc^2$.
+\item Para $\epsilon\ll mc^2$: $\dfrac{\Delta\epsilon}{\epsilon}\approx-\dfrac{\epsilon}{mc^2}(1-\cos\theta)$, y en promedio $-\epsilon/mc^2$.
+\end{itemize}
+
+\paragraph{Sección eficaz de Klein–Nishina} (QED, radiación no polarizada), con $x\equiv h\nu/mc^2$:
+\begin{equation}
+\frac{\dd\sigma}{\dd\Omega}=\frac{r_0^2}{2}\frac{\epsilon_1^2}{\epsilon^2}\Big(\frac{\epsilon}{\epsilon_1}+\frac{\epsilon_1}{\epsilon}-\sin^2\theta\Big),\qquad
+\sigma\approx\begin{cases}\sigma_T\big(1-2x+\frac{26}{5}x^2\big), & x\ll1\\[3pt] \frac38\sigma_T\,x^{-1}\big(\ln2x+\frac12\big), & x\gg1\end{cases}
+\end{equation}
+\textbf{Efecto}: la sección eficaz se reduce a altas energías y la dispersión se concentra hacia adelante. Para $\epsilon_1=\epsilon$ se recupera Thomson.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.48\textwidth]{fig7_desplazamiento.pdf}\hfill
+\includegraphics[width=0.5\textwidth]{fig7_klein_nishina.pdf}
+\caption{Izquierda: energía del fotón dispersado por un electrón en reposo. Derecha: Klein–Nishina; para $x\to0$ se recupera Thomson.}
+\end{figure}
+
+\paragraph{Electrones en movimiento: transferencia de energía.} Sea $K$ el laboratorio y $K'$ el sistema de reposo del electrón. Se hace en tres pasos, todos con Doppler del Cap.~4:
+\begin{equation}
+\underbrace{\epsilon'=\epsilon\gamma(1-\beta\cos\theta)}_{K\to K'},\qquad
+\underbrace{\epsilon'_1\approx\epsilon'\Big[1-\frac{\epsilon'}{mc^2}(1-\cos\Theta)\Big]}_{\text{Compton en }K'},\qquad
+\underbrace{\epsilon_1=\epsilon'_1\gamma(1+\beta\cos\theta'_1)}_{K'\to K}.
+\end{equation}
+\begin{itemize}
+\item Si $\gamma\epsilon\ll mc^2$ (\textbf{límite de Thomson} en $K'$), la dispersión en $K'$ es casi elástica, $\epsilon'_1\approx\epsilon'$. Con ángulos típicos $\sim\pi/2$:
+\[
+\boxed{\epsilon:\epsilon':\epsilon_1\approx1:\gamma:\gamma^2}
+\]
+Esto es el \textbf{Compton inverso}: el fotón \emph{gana} energía a costa del electrón. El máximo, $\epsilon_1=4\gamma^2\epsilon$, se da en un choque frontal con retrodispersión. El promedio es $\frac43\gamma^2\epsilon$.
+\item Si $\gamma\epsilon\gtrsim mc^2$, entran el retroceso y Klein–Nishina. La conservación de la energía impone $\epsilon_1\lesssim\gamma mc^2+\epsilon$: el fotón puede llevarse casi toda la energía del electrón, pero no más.
+\end{itemize}
+
+\subsection{Potencia de Compton inverso para una dispersión (\S7.2)}
+Sea un campo de fotones \textbf{isótropo} con densidad $n(\epsilon)$. Sea $v(\epsilon)\dd\epsilon$ la densidad de fotones con energía en $[\epsilon,\epsilon+\dd\epsilon]$, y $U_{\rm ph}=\int\epsilon v\,\dd\epsilon$. Los pasos son:
+\begin{enumerate}
+\item En $K'$ la potencia dispersada es $\frac{\dd E'_1}{\dd t'}=c\sigma_T\int\epsilon'v'\dd\epsilon'$ (Thomson). La potencia emitida es invariante ($\dd E_1/\dd t=\dd E'_1/\dd t'$), porque la emisión es simétrica adelante–atrás en $K'$.
+\item Se usa que $v\,\dd\epsilon/\epsilon$ es invariante y que $\epsilon'=\epsilon\gamma(1-\beta\cos\theta)$:
+\[
+\frac{\dd E_1}{\dd t}=c\sigma_T\gamma^2\int(1-\beta\cos\theta)^2\epsilon v\,\dd\epsilon,\qquad\avg{(1-\beta\cos\theta)^2}_{\rm iso}=1+\frac13\beta^2,
+\]
+\[
+\Rightarrow\ \frac{\dd E_1}{\dd t}=c\sigma_T\gamma^2\Big(1+\frac{\beta^2}{3}\Big)U_{\rm ph}.
+\]
+\item La tasa a la que se \emph{eliminan} fotones del campo incidente es $\frac{\dd E}{\dd t}=-c\sigma_T\int\epsilon v\,\dd\epsilon=-c\sigma_TU_{\rm ph}$. La potencia neta ganada por la radiación es la diferencia. Usando $\gamma^2-1=\gamma^2\beta^2$:
+\end{enumerate}
+\begin{equation}
+\boxed{P_{\rm compt}=\frac43\sigma_Tc\,\gamma^2\beta^2\,U_{\rm ph}}
+\end{equation}
+\begin{itemize}
+\item \textbf{Energía media por dispersión}: el número de dispersiones por segundo es $c\sigma_TN_{\rm ph}$, con $N_{\rm ph}=\int v\,\dd\epsilon$. Entonces $\avg{\epsilon_1}-\avg\epsilon=\frac{P_{\rm compt}}{c\sigma_TN_{\rm ph}}=\frac43\gamma^2\beta^2\avg\epsilon$, y para $\gamma\gg1$, $\avg{\epsilon_1}\approx\frac43\gamma^2\avg\epsilon$.
+\item \textbf{Comparación con sincrotrón}, válida para cualquier velocidad siempre que haya Thomson en $K'$:
+\begin{equation}
+\boxed{\frac{P_{\rm sinc}}{P_{\rm compt}}=\frac{U_B}{U_{\rm ph}}}
+\end{equation}
+\item \textbf{Ley de potencias} $N(\gamma)=C\gamma^{-p}$, $\gamma_{\min}<\gamma<\gamma_{\max}$: $P_{\rm tot}=\frac43\sigma_TcU_{\rm ph}\,C\,\dfrac{\gamma_{\max}^{3-p}-\gamma_{\min}^{3-p}}{3-p}$.
+\item \textbf{Electrones térmicos no relativistas} ($\avg{\beta^2}=3kT/mc^2$): $P_{\rm tot}=\Big(\dfrac{4kT}{mc^2}\Big)c\sigma_Tn_eU_{\rm ph}$. De aquí viene la ganancia fraccional $\frac{4kT}{mc^2}$ por dispersión que aparece en el parámetro $y$ de \S7.4.
+\item Corrección por retroceso en $K'$: el resultado se multiplica por $\Big[1-\frac{63}{10}\frac{\gamma\avg{\epsilon^2}}{mc^2\avg\epsilon}\Big]$.
+\end{itemize}
+
+\begin{conexion}[Conexión: por qué sincrotrón y Compton inverso son ``el mismo proceso'']
+En el sistema del electrón, un campo magnético estático $\B$ en movimiento aparece como un campo electromagnético cruzado ($\E'\approx\vect\beta\times\B$, $|\E'|\approx|\B'|$), es decir, como \emph{fotones virtuales} con densidad de energía $\sim\gamma^2U_B$. El electrón los dispersa por Thomson, igual que dispersa la radiación real $\gamma^2U_{\rm ph}$. Por eso las dos potencias tienen idéntica forma, \textbf{la misma población de electrones produce ambos espectros} y $U_B/U_{\rm ph}$ decide cuál domina las pérdidas. Las mismas ideas explican el bremsstrahlung relativista (\S5.4).
+\end{conexion}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.6\textwidth]{fig7_sed.pdf}
+\caption{SED de dos jorobas de un blazar: los mismos electrones producen sincrotrón y, por Compton inverso, fotones $\sim\gamma^2$ veces más energéticos.}
+\end{figure}
+
+\paragraph{Números de referencia.} CMB: $U_{\rm CMB}=4.2\times10^{-13}(1+z)^4$ erg\,cm$^{-3}$, con $\avg\epsilon=2.7kT_{\rm CMB}=6.3\times10^{-4}$ eV. Esto equivale a un campo $B_{\rm CMB}=3.25(1+z)^2\,\mu$G (el valor con $U_B=U_{\rm CMB}$). Un electrón con $\gamma=10^4$ lleva fotones del CMB a $\sim85$ keV (rayos X). En una fuente sincrotrón compacta, los propios fotones sincrotrón son el blanco del IC (autocompton); exigir $U_{\rm ph}<U_B$ da el límite $T_b\lesssim10^{12}$ K.
+
+%======================================================================
+\section{Síntesis comparativa y recetas de examen}
+%======================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.4cm}XXX@{}}
+\toprule
+ & Bremsstrahlung térmico & Sincrotrón & Compton inverso\\\midrule
+Potencia & $\epsilon^{ff}=1.4\times10^{-27}T^{1/2}n_en_iZ^2\bar g_B$ (por cm$^3$) & $\frac43\sigma_Tc\gamma^2\beta^2U_B$ (por electrón) & $\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$ (por electrón)\\
+Escala espectral & corte en $h\nu\sim kT$ & $\nu_c=4.2\times10^6\gamma^2B$ Hz & $\epsilon_1\approx\frac43\gamma^2\epsilon$ (máx. $4\gamma^2\epsilon$)\\
+Forma (un electrón / un $T$) & plano (log Gaunt) + $e^{-h\nu/kT}$ & $F(x)$: $x^{1/3}$ y $x^{1/2}e^{-x}$ & ancho, hasta $4\gamma^2\epsilon$\\
+Ley de potencias $\gamma^{-p}$ & --- & $\nu^{-(p-1)/2}$ & $\epsilon_1^{-(p-1)/2}$\\
+Absorción & Kirchhoff: $\alpha_\nu\propto T^{-3/2}n^2\nu^{-2}$ (RJ) & autoabsorción (fuera del temario) & ---\\
+Enfriamiento & $t\propto T^{1/2}/n$ & $t_{1/2}=5.1\times10^8/(\gamma B^2)$ s & $t\propto1/(\gamma U_{\rm ph})$\\
+Dónde & regiones HII, gas a $10^6$--$10^8$ K, cúmulos & radio no térmico, SNR, jets & rayos X/$\gamma$ de jets, coronas, CMB\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{idea}[Receta: identificar y estimar]
+\begin{enumerate}
+\item \textbf{¿Plano con corte exponencial?} Es bremsstrahlung térmico: $kT\approx h\nu_{\rm corte}$. Si hay flujo, $L=4\pi d^2F=\epsilon^{ff}V$ da $n$ (o $n^2V$, la \emph{medida de emisión}). Verificar luego que la fuente es delgada: $\tau_{ff}=\alpha_\nu R\ll1$ a la menor frecuencia donde el espectro sigue plano.
+\item \textbf{¿Ley de potencias con $s\sim0.5$--$1$?} Sincrotrón o IC no térmico: $p=2s+1$. Para la frecuencia observada, $\gamma\approx\sqrt{\nu/(4.2\times10^6B)}$.
+\item \textbf{¿Qué pierde más energía, sincrotrón o IC?} Comparar $U_B=B^2/8\pi$ con $U_{\rm ph}$.
+\item \textbf{¿Vale Thomson?} Comprobar $\gamma\epsilon\ll mc^2=511$ keV. Si no, Klein–Nishina: $\epsilon_1\lesssim\gamma mc^2$ y $\sigma<\sigma_T$.
+\item \textbf{Tiempos de vida.} $t_{\rm cool}=E/P$: si es menor que la edad de la fuente, hace falta reaceleración o inyección continua.
+\item \textbf{Escalamientos} (útiles en preguntas cualitativas): $\epsilon^{ff}\propto n^2T^{1/2}$, $\epsilon_\nu^{ff}\propto n^2T^{-1/2}$, $\alpha^{ff}_\nu\propto n^2T^{-3/2}\nu^{-2}$, $P_{\rm sinc}\propto\gamma^2B^2$, $\nu_c\propto\gamma^2B$, $t_{1/2}\propto\gamma^{-1}B^{-2}$.
+\end{enumerate}
+\end{idea}
+
+\begin{nota}[Errores típicos]
+\begin{itemize}
+\item Confundir $\epsilon_\nu^{ff}$ (por Hz, $\propto T^{-1/2}$) con $\epsilon^{ff}$ (total, $\propto T^{+1/2}$).
+\item Usar $\alpha_\nu\propto\nu^{-3}$ en radio. Allí vale Rayleigh–Jeans: $\alpha_\nu\propto\nu^{-2}T^{-3/2}$.
+\item Olvidar que el bremsstrahlung electrón–electrón no radia como dipolo.
+\item Convención de $\omega_B$: en R\&L, $\omega_B=qB/\gamma mc$, así que $\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\frac32\gamma^2(qB/mc)\sin\alpha$. No poner $\gamma$ dos veces.
+\item $s=(p-1)/2$, no $p/2$ (este último es el régimen enfriado).
+\item Compton (electrón en reposo): el fotón \emph{pierde} energía. Compton inverso (electrón rápido): el fotón \emph{gana}. $\epsilon_1\sim\gamma^2\epsilon$ sólo si $\gamma\epsilon\ll mc^2$.
+\item $P_{\rm compt}$ es la potencia \emph{neta}: hay que restar la energía de los fotones incidentes. De ahí sale $\gamma^2\beta^2$ y no $\gamma^2(1+\beta^2/3)$.
+\end{itemize}
+\end{nota}
+
+%======================================================================
+\newpage
+\section{Formulario}
+%======================================================================
+\begin{formula}{Bremsstrahlung: una velocidad (\S5.1)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\Delta v=\dfrac{2Ze^2}{mbv}$, \ $\tau\sim b/v$ & $\dfrac{\dd W(b)}{\dd\omega}=\dfrac{8Z^2e^6}{3\pi c^3m^2v^2b^2}$ \ ($b\ll v/\omega$)\\
+$\dfrac{\dd W}{\dd\omega\,\dd V\,\dd t}=\dfrac{16\pi e^6}{3\sqrt3\,c^3m^2v}n_en_iZ^2g_{ff}$ & $g_{ff}=\dfrac{\sqrt3}{\pi}\ln\dfrac{b_{\max}}{b_{\min}}$, \ $b_{\max}=\dfrac v\omega$\\
+$b_{\min}^{\rm clás}=\dfrac{4Ze^2}{\pi mv^2}$, \ $b_{\min}^{\rm cuánt}=\dfrac{h}{mv}$ & cuántico si $\frac12mv^2\gg Z^2\times13.6$ eV
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Bremsstrahlung térmico, absorción y relativista (\S5.2--5.4) --- cgs}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\epsilon_\nu^{ff}=6.8\times10^{-38}Z^2n_en_iT^{-1/2}e^{-h\nu/kT}\bar g_{ff}$ & $\epsilon^{ff}=1.4\times10^{-27}T^{1/2}Z^2n_en_i\bar g_B$\\
+\multicolumn{2}{@{}l@{}}{$\alpha_\nu^{ff}=3.7\times10^8\,T^{-1/2}Z^2n_en_i\,\nu^{-3}\big(1-e^{-h\nu/kT}\big)\bar g_{ff}$ \ $\xrightarrow{h\nu\ll kT}$ \ $\alpha_\nu^{ff}=0.018\,T^{-3/2}Z^2n_en_i\,\nu^{-2}\bar g_{ff}$}\\
+Kirchhoff: $\alpha_\nu=j_\nu/B_\nu$, \ $\epsilon_\nu=4\pi j_\nu$ & Rosseland: $\alpha_R=1.7\times10^{-25}T^{-7/2}Z^2n_en_i\bar g_R$\\
+$\bar g_B\approx1.2$; \ $\bar g_{ff}\sim1$ (X), $\sim5$ (radio, $10^4$ K) & Relativista: $\epsilon^{ff}\times(1+4.4\times10^{-10}T)$\\
+$t_{\rm cool}=\dfrac{3nkT}{\epsilon^{ff}}\approx\dfrac{3kT^{1/2}}{1.4\times10^{-27}\bar g_Bn}$ & $L_{\rm thin}=\epsilon^{ff}V\le L_{\rm BB}=4\pi R^2\sigma T^4$\\
+Cuantos virtuales: $\dfrac{\dd W'}{\dd A'\dd\omega'}=\dfrac{Z^2e^2}{\pi^2b^2c}\,y^2K_1^2(y)$, $y=\dfrac{b\omega'}{\gamma c}$ & $\dfrac{\dd W'}{\dd\omega'}=\sigma_T\dfrac{\dd W'}{\dd A'\dd\omega'}$, \ $\omega\approx\gamma\omega'$, \ $b=b'$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Sincrotrón (\S6.1--6.3)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\omega_B=\dfrac{qB}{\gamma mc}$; \ $\nu_L=\dfrac{eB}{2\pi m_ec}=2.8\times10^6B$ Hz & $a_\perp=\omega_Bv_\perp$; \ curvatura $a=\dfrac{v}{\omega_B\sin\alpha}$\\
+$P=\dfrac{2q^4B^2\gamma^2\beta^2\sin^2\alpha}{3m^2c^3}=\frac23r_0^2c\beta_\perp^2\gamma^2B^2$ & $P=\frac43\sigma_Tc\beta^2\gamma^2U_B=1.06\times10^{-15}\gamma^2B^2$ erg/s\\
+$U_B=B^2/8\pi$, \ $\avg{\sin^2\alpha}=2/3$ & Ciclotrón: $P=\dfrac{2e^4B^2v_\perp^2}{3m^2c^5}$ (sólo a $\omega_L$)\\
+$\dot\gamma=-A\gamma^2$, \ $A=\dfrac{2e^4B_\perp^2}{3m^3c^5}=1.94\times10^{-9}B_\perp^2$ & $\gamma=\dfrac{\gamma_0}{1+A\gamma_0t}$, \ $t_{1/2}=\dfrac{5.1\times10^8}{\gamma_0B_\perp^2}$ s\\
+$\Delta t^A\approx\dfrac{1}{\gamma^3\omega_B\sin\alpha}$, \ $1-\beta\approx\dfrac{1}{2\gamma^2}$ & $\omega_c=\frac32\gamma^3\omega_B\sin\alpha=\dfrac{3\gamma^2qB\sin\alpha}{2mc}$\\
+$\nu_c=4.2\times10^6\gamma^2B\sin\alpha$ Hz & $P(\omega)=\dfrac{\sqrt3q^3B\sin\alpha}{2\pi mc^2}F\Big(\dfrac{\omega}{\omega_c}\Big)$\\
+$F\approx2.15\,x^{1/3}$ ($x\ll1$), máx. en $x=0.29$ & $F\approx1.25\,x^{1/2}e^{-x}$ ($x\gg1$)\\
+$N(\gamma)=C\gamma^{-p}\Rightarrow P_\nu\propto\nu^{-(p-1)/2}$ & $s=\dfrac{p-1}{2}$; \ enfriado: $s=\dfrac p2$\\
+$\gamma\approx\big(\nu/4.2\times10^6B\big)^{1/2}$ & Relativista: $P\propto F_\parallel^2+\gamma^2F_\perp^2$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Compton (\S7.1--7.2)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$\epsilon_1=\dfrac{\epsilon}{1+\frac{\epsilon}{mc^2}(1-\cos\theta)}$ & $\lambda_1-\lambda=\lambda_c(1-\cos\theta)$, \ $\lambda_c=\dfrac{h}{mc}=0.0243$ Å\\
+$\dfrac{\dd\sigma}{\dd\Omega}=\dfrac{r_0^2}{2}\dfrac{\epsilon_1^2}{\epsilon^2}\Big(\dfrac{\epsilon}{\epsilon_1}+\dfrac{\epsilon_1}{\epsilon}-\sin^2\theta\Big)$ & $\sigma\approx\sigma_T(1-2x)$ ($x\ll1$); \ $\sigma\approx\frac38\sigma_T\dfrac{\ln2x+\frac12}{x}$ ($x\gg1$)\\
+$\epsilon'=\gamma\epsilon(1-\beta\cos\theta)$, \ $\epsilon_1=\gamma\epsilon'_1(1+\beta\cos\theta'_1)$ & Thomson en $K'$ si $\gamma\epsilon\ll mc^2$\\
+$\epsilon:\epsilon':\epsilon_1\approx1:\gamma:\gamma^2$ & $\epsilon_{1,\max}=4\gamma^2\epsilon$, \ $\avg{\epsilon_1}=\frac43\gamma^2\avg\epsilon$; \ KN: $\epsilon_1\lesssim\gamma mc^2$\\
+$P_{\rm compt}=\frac43\sigma_Tc\gamma^2\beta^2U_{\rm ph}$ & $\dfrac{P_{\rm sinc}}{P_{\rm compt}}=\dfrac{U_B}{U_{\rm ph}}$\\
+$\dfrac{\dd E_1}{\dd t}=c\sigma_T\gamma^2(1+\frac{\beta^2}{3})U_{\rm ph}$ & $\avg{(1-\beta\cos\theta)^2}=1+\frac{\beta^2}{3}$\\
+Térmico NR: $P=\dfrac{4kT}{mc^2}c\sigma_Tn_eU_{\rm ph}$ & Ley de pot.: $P=\frac43\sigma_TcU_{\rm ph}C\dfrac{\gamma_{\max}^{3-p}-\gamma_{\min}^{3-p}}{3-p}$\\
+$N\propto\gamma^{-p}\Rightarrow j(\epsilon_1)\propto\epsilon_1^{-(p-1)/2}$ & $U_{\rm CMB}=4.2\times10^{-13}(1+z)^4$, \ $\avg{\epsilon_{\rm CMB}}=6.3\times10^{-4}$ eV
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Herramientas de los Caps.~1, 3 y 4}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$P=\dfrac{2q^2a^2}{3c^3}$; \ $P=\dfrac{2q^2}{3c^3}\gamma^4(a_\perp^2+\gamma^2a_\parallel^2)$ & $\dfrac{\dd W}{\dd\omega}=\dfrac{8\pi}{3c^3}|\hat{\ddot d}(\omega)|^2$\\
+$\sigma_T=\frac{8\pi}{3}r_0^2$, \ $\frac{\dd\sigma_T}{\dd\Omega}=\frac{r_0^2}{2}(1+\cos^2\theta)$ & $I_\nu=S_\nu(1-e^{-\tau_\nu})$; \ $B_\nu^{RJ}=2\nu^2kT/c^2$\\
+$B_\nu=\dfrac{2h\nu^3}{c^2}\dfrac{1}{e^{h\nu/kT}-1}$ & $\tau_{es}=n_e\sigma_TR$, \ $\tau_*\approx\sqrt{\tau_a(\tau_a+\tau_{es})}$
+\end{tabular}
+\end{formula}
+
+\begin{formula}{Constantes (cgs)}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+$e=4.803\times10^{-10}$ esu, \ $m_e=9.109\times10^{-28}$ g & $m_p=1.673\times10^{-24}$ g, \ $c=2.998\times10^{10}$ cm/s\\
+$h=6.626\times10^{-27}$ erg\,s, \ $k=1.381\times10^{-16}$ erg/K & $G=6.674\times10^{-8}$, \ $\sigma=5.67\times10^{-5}$ cgs\\
+$r_0=2.82\times10^{-13}$ cm, \ $\sigma_T=6.652\times10^{-25}$ cm$^2$ & $m_ec^2=511$ keV $=8.19\times10^{-7}$ erg; \ $m_ec^2/k=5.93\times10^9$ K\\
+1 eV $=1.602\times10^{-12}$ erg $\leftrightarrow1.16\times10^4$ K $\leftrightarrow2.42\times10^{14}$ Hz & $kT[{\rm keV}]=8.62\times10^{-8}\,T[{\rm K}]$\\
+1 pc $=3.086\times10^{18}$ cm; \ 1 kpc $=3.086\times10^{21}$ cm & $M_\odot=1.989\times10^{33}$ g; \ 1 año $=3.156\times10^7$ s\\
+$\kappa_{es}=\sigma_T/m_p=0.40$ cm$^2$/g & 1 Å $=10^{-8}$ cm; \ $hc=12.4$ keV\,Å
+\end{tabular}
+\end{formula}
+
+\end{document}

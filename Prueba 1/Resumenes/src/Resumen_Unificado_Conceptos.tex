@@ -1,0 +1,199 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{estilo}
+\usepackage{multicol}
+\geometry{margin=1.8cm}
+\fancyhead[L]{\small Resumen unificado de conceptos --- Prueba 1 (Clases 1--11)}
+\fancyhead[R]{\small\thepage}
+\setlength{\columnsep}{18pt}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=azul,colframe=azul,coltext=white,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=10pt,bottom=10pt]
+{\small Procesos Físicos en Astrofísica --- Prueba 1}\\[3pt]
+{\LARGE\bfseries Resumen unificado de conceptos}\\[4pt]
+{\normalsize Todo lo que hay que \emph{saber} (no sólo calcular) para la prueba: la cadena lógica del curso, los conceptos por tema, las respuestas a los ``nombra\ldots'', lo que el formulario no da, las recetas de cada tipo de problema y los errores típicos.}
+\end{tcolorbox}
+
+\begin{clave}
+\textbf{Formato de la prueba:} 90 min, 50 puntos. Sección A: 8 preguntas cortas (20 pts, todas). Sección B: 3 de 5 problemas (30 pts). \textbf{Te dan formulario y constantes} (Wien, $m-M$, $A=1.086\tau$, $T^4(\tau)$, Rydberg, $A_{21}(f)$, Boltzmann, Saha, Rosseland, Inglis--Teller, Doppler, $a$, $\gamma/2\pi$\ldots). Lo que \textbf{no} te dan: los nombres de los procesos, las ideas físicas y algunos pasos intermedios (secciones 3 y 4). Se puntúa el método: \textbf{escribe la fórmula, sustituye con unidades, da el resultado con unidad}.
+\end{clave}
+
+%======================================================================
+\section{La cadena lógica del curso (la idea en un párrafo)}
+%======================================================================
+Una estrella radia aproximadamente como un \textbf{cuerpo negro} ($B_\nu(T)$, Wien, Stefan--Boltzmann, $T_{\rm ef}$). La luz se describe con la \textbf{intensidad específica} $I_\nu$, que se conserva a lo largo de un rayo en el vacío; el flujo, en cambio, cae como $1/d^2$. Al atravesar materia, $I_\nu$ cambia según la \textbf{ecuación de transferencia} $\dd I/\dd\tau=-I+S$: la materia absorbe (opacidad $\kappa_\nu$, profundidad óptica $\tau$) y emite (función fuente $S$; en ETL $S=B_\nu(T)$). Una \textbf{atmósfera gris} en equilibrio radiativo con la aproximación de Eddington da $T(\tau)$, y \textbf{Eddington--Barbier} dice que vemos $S$ a $\tau\approx\mu$: de ahí el \textbf{oscurecimiento al limbo}. La \textbf{opacidad} real (H$^-$, ligado-libre, libre-libre, electrones) se resume en la media de \textbf{Rosseland}. Las \textbf{líneas} vienen de transiciones atómicas (Bohr/Rydberg, coeficientes de Einstein, $f$); su intensidad depende de cuántos átomos están en el nivel correcto (\textbf{Boltzmann}) y en la etapa de ionización correcta (\textbf{Saha}) $\Rightarrow$ \textbf{secuencia espectral} = secuencia de temperatura. Finalmente, la \textbf{forma} de la línea (natural, colisional, Doppler, microturbulencia $\to$ Voigt; rotación, instrumento) y su anchura equivalente dan $T$, $\log g$, $v\sin i$ y abundancias.
+
+\begin{multicols}{2}
+%======================================================================
+\section{Conceptos por tema}
+%======================================================================
+
+\subsection*{Tema 1 --- Cuerpo negro, campo de radiación, transferencia (Clases 1--3)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Cuerpo negro:} radiación en equilibrio térmico; $B_\nu$ depende sólo de $T$. Rayleigh--Jeans ($h\nu\ll kT$, clásico, lleva a la \emph{catástrofe ultravioleta}); Wien ($h\nu\gg kT$, cola exponencial).
+\item \textbf{Wien:} más caliente $\Rightarrow$ pico más azul. \textbf{Stefan--Boltzmann:} $F=\sigma T^4$.
+\item \textbf{$T_{\rm ef}$:} la $T$ del cuerpo negro que emite el mismo flujo total: $L=4\pi R^2\sigma T_{\rm ef}^4$. No es ``la temperatura de la superficie''.
+\item \textbf{Intensidad específica $I_\nu$:} energía por tiempo, área, frecuencia y \emph{ángulo sólido}. \textbf{Se conserva a lo largo de un rayo en el vacío}: el brillo superficial del Sol es el mismo a 1 UA que a 2 UA. Lo que cae como $1/d^2$ es el \textbf{flujo} ($F=I\Omega$, $\Omega=A/d^2$).
+\item \textbf{Momentos:} $J$ (intensidad media), $F$ (flujo), $P$ (presión). Campo isótropo: $F=0$, $P=u/3$. Cuerpo negro: $u=aT^4$, $P_{\rm rad}=\tfrac13aT^4$. En una superficie que radia isótropamente hacia afuera: $F=\pi I$.
+\item \textbf{Temperatura de brillo:} la $T$ del cuerpo negro con la misma $I_\nu$ a esa frecuencia.
+\item \textbf{Luminosidad de Eddington:} $L_{\rm Edd}=4\pi GMc/\kappa$, donde la fuerza de radiación iguala la gravedad.
+\item \textbf{Profundidad óptica:} $\dd\tau=\kappa\rho\,\dd s$; recorrido libre medio $\ell=1/\kappa\rho$ (la distancia típica a $\tau=1$). $\tau\gg1$: ópticamente grueso; $\tau\ll1$: delgado.
+\item \textbf{Extinción:} $A=1.086\,\tau$ (una magnitud $\approx$ una profundidad óptica). El polvo extingue más el azul $\Rightarrow$ \textbf{enrojecimiento interestelar}.
+\item \textbf{Función fuente} $S=j/\alpha$. \textbf{ETL} (equilibrio termodinámico local): $S_\nu=B_\nu(T_{\rm local})$ aunque $I\ne B$. \textbf{Kirchhoff:} $j_\nu=\alpha_\nu B_\nu$.
+\item \textbf{Solución formal:} $I(\tau)=I_0e^{-\tau}+S(1-e^{-\tau})$ para $S$ uniforme. Límites: $\tau\gg1\Rightarrow I\to S$ (cuerpo negro); $\tau\ll1$, sin fondo, $I\approx S\tau$ (líneas de \textbf{emisión}). Fondo más caliente que la capa ($I_0>S$) $\Rightarrow$ líneas de \textbf{absorción}; fondo más frío $\Rightarrow$ emisión. Esto es la explicación física de las leyes de Kirchhoff del espectro.
+\end{itemize}
+
+\subsection*{Tema 2 --- Atmósfera gris y limbo (Clases 4--5)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Equilibrio radiativo:} la energía se transporta sólo por radiación $\Rightarrow$ $F$ constante con la profundidad y $J=S$.
+\item \textbf{Aproximación gris:} $\kappa$ independiente de $\nu$. \textbf{Aproximación de Eddington:} $K=J/3$ (campo casi isótropo) en todas partes; cierra las ecuaciones de momentos. Es exacta en lo profundo y buena a $\sim$1--4\% en la superficie.
+\item \textbf{Resultado:} $T^4=\tfrac34T_{\rm ef}^4(\tau+\tfrac23)$. $T=T_{\rm ef}$ \textbf{a $\tau=2/3$} (``la fotosfera''). En la superficie $T(0)=2^{-1/4}T_{\rm ef}\approx0.84\,T_{\rm ef}$: \textbf{más fría} que $T_{\rm ef}$. $S$ es lineal en $\tau$: $S=a+b\tau$, $b/a=3/2$.
+\item \textbf{Equilibrio hidrostático:} $\dd P/\dd\tau=g/\kappa$ $\Rightarrow$ $P\approx g\tau/\kappa$; la gravedad superficial fija la presión de la fotosfera.
+\item \textbf{Eddington--Barbier:} $I(0,\mu)=S(\tau=\mu)$ y $F=\pi S(\tau=2/3)$. \emph{Vemos hasta $\tau\approx1$ medido a lo largo de la visual}, es decir, $\tau_{\rm vertical}\approx\mu$.
+\item \textbf{Oscurecimiento al limbo:} en el limbo ($\mu\to0$) la visual es rasante, llega a $\tau=1$ en capas altas y \emph{frías} $\Rightarrow$ más oscuro. En el centro ($\mu=1$) vemos más hondo y más caliente. Prueba de que $T$ crece hacia adentro. $\mu=\cos\theta=\sqrt{1-(r/R)^2}$.
+\item \textbf{Tránsitos:} profundidad $\delta=(R_p/R_\star)^2$; el limbo oscurecido redondea el fondo de la curva. \textbf{Interferometría:} mide diámetros; el oscurecimiento hace que el disco ``parezca'' algo menor.
+\end{itemize}
+
+\subsection*{Tema 3 --- Opacidad (Clase 6)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Procesos:} \emph{ligado-ligado} (líneas), \emph{ligado-libre} (fotoionización; borde de absorción y $\propto\nu^{-3}$ encima; bordes de Lyman 912 \AA, Balmer 3646 \AA), \emph{libre-libre} (bremsstrahlung inverso, necesita un ion cerca), \emph{dispersión} (Thomson por electrones: gris; Rayleigh $\propto\lambda^{-4}$), \emph{moléculas} y \emph{polvo} en estrellas frías.
+\item \textbf{Thomson:} $\sigma_T=6.65\times10^{-29}$ m$^2$, independiente de $\nu$; $\kappa_{es}=0.02(1+X)$ m$^2$kg$^{-1}$ ($=0.034$ con $X=0.7$). Es el ``suelo'' de la opacidad.
+\item \textbf{Kramers:} $\kappa\propto\rho\,T^{-7/2}$ (ligado-libre + libre-libre promediados).
+\item \textbf{Rosseland:} media \textbf{armónica} pesada por $\partial B_\nu/\partial T$. La dominan las \textbf{ventanas transparentes}: la radiación sale por donde $\kappa_\nu$ es pequeña. (La media de Planck, aritmética, la dominan las frecuencias opacas.)
+\item \textbf{Quién domina:} \textbf{H$^-$} en el Sol y estrellas frías (F, G, K) --- el ion H$^-$ (energía de enlace 0.75 eV, absorbe hasta 1.64\,$\mu$m) se forma con electrones de metales fácilmente ionizables; \textbf{ligado-libre/libre-libre del H} (Kramers) en estrellas A--B; \textbf{dispersión por electrones} en las más calientes (O) e interiores calientes totalmente ionizados; moléculas y polvo en las M.
+\item \textbf{Mecanismo $\kappa$:} en zonas de ionización parcial (He\,\textsc{ii}) la opacidad sube al comprimir y atrapa calor $\Rightarrow$ estrellas pulsantes (cefeidas).
+\end{itemize}
+
+\subsection*{Tema 4 --- Átomo, transiciones, Saha/Boltzmann (Clases 7--9)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Bohr:} $E_n=-13.6Z^2/n^2$ eV, $r_n=a_0n^2$, $g_n=2n^2$. Series: \textbf{Lyman} ($n_1=1$, UV; Ly$\alpha$ = 1216 \AA), \textbf{Balmer} ($n_1=2$, visible; H$\alpha$ = 6563 \AA, H$\beta$ = 4861 \AA, límite 3646 \AA), \textbf{Paschen} ($n_1=3$, IR). Iones hidrogenoides: escala con $Z^2$ (He\,\textsc{ii}: 54.4 eV).
+\item \textbf{Para ver Balmer en absorción} se necesitan átomos de H \emph{neutros} y \emph{en $n=2$} (10.2 eV arriba del fundamental).
+\item \textbf{Salto de Balmer:} caída del continuo a $\lambda<3646$ \AA\ por fotoionización desde $n=2$.
+\item \textbf{Inglis--Teller:} las colisiones (Stark) ensanchan las líneas altas de Balmer hasta que se funden; la última resuelta $n_{\max}$ mide $N_e$. Más denso $\Rightarrow$ menos líneas resueltas.
+\item \textbf{21 cm:} transición hiperfina (giro del espín) del H neutro; mapea el H\,\textsc{i} galáctico.
+\item \textbf{Coeficientes de Einstein:} $A_{21}$ emisión \textbf{espontánea}; $B_{12}$ \textbf{absorción}; $B_{21}$ emisión \textbf{estimulada} --- las dos últimas $\propto$ campo de radiación $J_\nu$. Se deducen por \textbf{balance detallado} en equilibrio; son propiedades atómicas, valen fuera de ETL. Cualquiera de $A_{21},B_{12},B_{21},f_{12}$ fija los otros.
+\item \textbf{Emisión estimulada} actúa como opacidad negativa: factor $1-e^{-h\nu/kT}$; importa más en el \textbf{infrarrojo/radio} ($h\nu\lesssim kT$). Si $n_2/g_2>n_1/g_1$ (inversión) $\Rightarrow$ máser/láser.
+\item \textbf{Fuerza de oscilador $f$:} intensidad ``efectiva'' de la transición (clásica $=1$). \textbf{Vida media} del nivel: $\tau=1/\sum A$.
+\item \textbf{Reglas de selección / líneas prohibidas:} transiciones con $A$ muy pequeño; sólo se ven en gas muy poco denso (nebulosas), donde las colisiones no desexcitan antes.
+\item \textbf{Boltzmann} (excitación, dentro de una etapa) y \textbf{Saha} (ionización, entre etapas): $N_{\rm II}/N_{\rm I}$ crece con $T$ y \emph{decrece} con $N_e$ o $P_e$ (más electrones $\Rightarrow$ más recombinación). $U(T)$: función de partición.
+\item \textbf{Por qué Balmer es máximo en las A ($\sim$9500 K):} a menor $T$ pocos átomos en $n=2$ (Boltzmann); a mayor $T$ casi todo el H está ionizado (Saha). El producto tiene un máximo.
+\item \textbf{Secuencia espectral O B A F G K M} es una secuencia de \textbf{temperatura}, no de composición (Cecilia Payne, 1925: las estrellas son casi todo H y He). O: He\,\textsc{ii}; B: He\,\textsc{i}; A: Balmer máximo; F--G: metales, Ca\,\textsc{ii} H y K; K: metales neutros; M: bandas de \textbf{TiO}.
+\end{itemize}
+
+\subsection*{Tema 5 --- Perfiles de línea y clasificación (Clases 10--11)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Anchura equivalente $W_\lambda$:} anchura del rectángulo negro con la misma área que la línea. Mide la intensidad; \textbf{no cambia con la resolución instrumental}.
+\item \textbf{Perfiles lorentzianos} (alas extensas): \textbf{natural} ($\gamma=\sum A$, principio de incertidumbre, FWHM $\gamma/2\pi$) y \textbf{colisional/presión/Stark} (colisiones interrumpen la emisión). Las $\gamma$ se suman. Producen las \textbf{alas de amortiguamiento}.
+\item \textbf{Perfiles gaussianos} (núcleo): \textbf{Doppler térmico} ($\propto\sqrt{T/m}$: átomos pesados $\Rightarrow$ líneas más estrechas) y \textbf{microturbulencia} $\xi_t$ (movimientos menores que el camino libre del fotón; se suma en cuadratura). \emph{El núcleo gaussiano de una línea fotosférica lo fija el ensanchamiento Doppler térmico}.
+\item \textbf{Voigt} = convolución Lorentz $\otimes$ Gauss. Núcleo gaussiano, alas lorentzianas. Parámetro $a=\gamma/4\pi\Delta\nu_D$ ($a\ll1$ normalmente, p.ej. 0.004).
+\item \textbf{Locales vs. globales:} natural, colisional, Doppler, microturbulencia, Zeeman cambian $\tau_\nu$ y por tanto $W$ (sólo si la línea satura). \textbf{Macroturbulencia, rotación e instrumento} sólo redistribuyen la luz: \textbf{conservan $W$}.
+\item \textbf{Curva de crecimiento} ($W$ vs. número de absorbentes $N f$): \emph{lineal} ($W\propto N$, línea débil), \emph{plana/saturada} ($W\propto\sqrt{\ln N}$, sensible a $\xi_t$), \emph{de amortiguamiento} ($W\propto\sqrt N$, alas).
+\item \textbf{Rotación:} $\Delta\lambda=\lambda v\sin i/c$; perfil ``plato''. \textbf{Zeeman:} campo magnético separa la línea ($\propto g\lambda^2B$).
+\item \textbf{Poder resolvente} $R=\lambda/\Delta\lambda$; \textbf{Doppler:} $\Delta\lambda/\lambda=v_r/c$.
+\item \textbf{Clase de luminosidad / $\log g$:} gigantes tienen baja $g$ $\Rightarrow$ baja $P$ $\Rightarrow$ líneas más estrechas (menos presión) y más ionización (Saha). Alas anchas de H $\Rightarrow$ fotosfera densa (enana).
+\item \textbf{Abundancias:} $[{\rm Fe/H}]=\log(N_{\rm Fe}/N_{\rm H})_\star-\log(\ldots)_\odot$; mejor con líneas débiles (parte lineal).
+\end{itemize}
+\end{multicols}
+
+%======================================================================
+\section{Respuestas a los ``nombra\ldots'' (puntos que el formulario no da)}
+%======================================================================
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Respuesta}\\
+\midrule
+Efecto de que el polvo extinga más el azul que el rojo & \textbf{Enrojecimiento interestelar} (reddening)\\
+Proceso $\propto$ campo de radiación que retira un átomo del nivel superior & \textbf{Emisión estimulada} ($B_{21}$)\\
+Proceso $\propto$ campo que lo sube & Absorción ($B_{12}$). El espontáneo, sin campo: $A_{21}$\\
+Ecuación que fija la fracción ionizada / la excitación & \textbf{Saha} / \textbf{Boltzmann}\\
+Mecanismo de las alas de amortiguamiento & \textbf{Ensanchamiento natural y colisional (de presión)}: perfil lorentziano\\
+Mecanismo del núcleo gaussiano & \textbf{Ensanchamiento Doppler térmico} (+ microturbulencia)\\
+Opacidad continua de la fotosfera solar & \textbf{Ion H$^-$}\\
+Opacidad en un interior caliente totalmente ionizado & \textbf{Dispersión por electrones (Thomson)}\\
+Aproximación detrás de $T^4=\frac34T_{\rm ef}^4(\tau+\frac23)$ & \textbf{Aproximación de Eddington} ($K=J/3$) + gris + equilibrio radiativo\\
+¿Superficie más caliente o más fría que $T_{\rm ef}$? & \textbf{Más fría}: $T(0)=0.84\,T_{\rm ef}$\\
+¿A qué $\tau$ se cumple $T=T_{\rm ef}$? & $\tau=2/3$\\
+¿Qué pasa con $I$ al alejarse? & \textbf{No cambia} (se conserva); el flujo cae como $1/d^2$\\
+Emisión estimulada: ¿IR o UV? & Importa más en el \textbf{IR} (factor $1-e^{-h\nu/kT}$ lejos de 1)\\
+¿Qué etapa de Ca domina en el Sol? & \textbf{Ca\,\textsc{ii}} ($N_{\rm II}/N_{\rm I}\sim10^3$)\\
+¿Gas más o menos que medio ionizado? & Compara $N_{\rm II}/N_{\rm I}$ con 1: $>1\Rightarrow$ más de la mitad\\
+¿Qué contribución a $\Delta\lambda_D$ es mayor? & Compara $v_{\rm th}=\sqrt{2kT/m}$ con $\xi_t$\\
+Por qué las líneas de Balmer son máximas en las A & Compromiso Boltzmann ($n=2$ poblado) vs. Saha (H aún neutro)\\
+Qué mide la secuencia espectral & \textbf{Temperatura}, no composición\\
+\bottomrule
+\end{tabularx}
+
+%======================================================================
+\section{Lo que el formulario no da (pasos a saber hacer)}
+%======================================================================
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Coeficiente de limbo:} $\dfrac{I(\mu)}{I(1)}=\dfrac{a+b\mu}{a+b}=1-\dfrac{b}{a+b}(1-\mu)\ \Rightarrow\ \boxed{u=\dfrac{b}{a+b}}$. No uses $u=0.6$ si te dan $a$ y $b$.
+\item \textbf{$\tau$ donde $T=xT_{\rm ef}$:} despeja $\tau=\frac43x^4-\frac23$. Con $x=1$: $\tau=2/3$; con $x=1.1$: $\tau=1.29$.
+\item \textbf{$\Delta\nu_D$ desde $\Delta\lambda_D$:} $\Delta\nu_D=\dfrac{c\,\Delta\lambda_D}{\lambda_0^2}=\dfrac{v}{\lambda_0}$.
+\item \textbf{Masa del átomo:} $m=A\,m_u$ ($m_u=1.661\times10^{-27}$ kg).
+\item \textbf{Rosseland con bandas:} $\dfrac1{\kappa_R}=\sum_i\dfrac{w_i}{\kappa_i}$ con $w_i$ la fracción del espectro (pesos que suman 1).
+\item \textbf{Profundidad óptica de una capa:} $\tau=\kappa\rho L$; recorrido libre $\ell=1/\kappa\rho$.
+\item \textbf{Vida media con varias vías:} $\tau=1/(A_1+A_2+\ldots)$.
+\item \textbf{Flujo emergente de la atmósfera gris:} $F=\sigma T_{\rm ef}^4$ (por definición de $T_{\rm ef}$).
+\item \textbf{Saha con $P_e$:} usar la forma logarítmica del formulario con $P_e$ en dyn cm$^{-2}$ (1 Pa = 10 dyn cm$^{-2}$). Con $N_e$: cm$^{-3}$.
+\item \textbf{Boltzmann para H:} $g_1=2$, $g_2=8$ ($g_n=2n^2$), $\Delta E=10.2$ eV; usar $k=8.617\times10^{-5}$ eV/K.
+\end{enumerate}
+
+%======================================================================
+\section{Banco de problemas: receta + resultado de control}
+%======================================================================
+Los dos exámenes conocidos (práctica y septiembre) repiten los mismos tipos con otros números. Resultados para verificar tu procedimiento:
+
+\renewcommand{\arraystretch}{1.2}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Tipo} & \textbf{Receta} & \textbf{Control}\\
+\midrule
+$T_{\rm ef}$ por Wien & $T=2.898\times10^{-3}/\lambda_{\max}$ & 500 nm $\to$ 5796 K; 290 nm $\to$ 9993 K\\
+Módulo de distancia & $5\log_{10}(d/10)$, $d$ en pc & 250 pc $\to$ 6.99 mag\\
+Extinción & $\tau=A/1.086$ & $A_V=1.5\to\tau=1.38$; $3.0\to2.76$\\
+Presión de radiación & $P=aT^4/3$ & $5\times10^5$ K $\to1.58\times10^7$ Pa\\
+Rydberg & $1/\lambda=R_H(1/n_1^2-1/n_2^2)$, $R_H$ en \AA$^{-1}$ & 2$\to$1: 1215 \AA; 4$\to$2: 4862 \AA\\
+$A_{21}$ desde $f$ & $6.670\times10^{15}f g_1/(g_2\lambda_{\text{\AA}}^2)$ & Mg\,\textsc{ii}: $2.60\times10^8$ s$^{-1}$; Na D2: $6.16\times10^7$ s$^{-1}$\\
+Boltzmann H & $\frac{n_2}{n_1}=4e^{-10.2/kT}$ & 10\,000 K $\to2.9\times10^{-5}$\\
+Saha (log con $P_e$) & $-5040\chi/T+2.5\log T-\log P_e-0.176+\log(U_{\rm II}/U_{\rm I})$ & Ca, 5800 K, $P_e=10$: $\log=2.92\to N_{\rm II}/N_{\rm I}=840$; H, $10^4$ K, $P_e=100$, $U$ 1/2: 4.7\\
+Boltzmann Ca\,\textsc{ii} K & $2e^{-3.15/kT}$ & 5800 K $\to3.7\times10^{-3}$\\
+Voigt $a$ & $\gamma/4\pi\Delta\nu_D$ & $2\times10^8$, $3.94\times10^9$ Hz $\to a=0.0040$\\
+Eddington--Barbier & $I(0,\mu)=a+b\mu$ & $a=2,b=1.5$: $I(0.5)=2.75$; $I(1)/I(0.5)=1.27$; $u=0.43$\\
+Tránsito & $R_p=\sqrt\delta R_\star$, dividir por $R_J$ & $\delta=0.0064$, $0.9R_\odot\to0.70\,R_J$\\
+Rosseland & $1/\kappa_R=\sum w_i/\kappa_i$ & $\frac14$:5, $\frac34$:0.2 $\to0.263$; $\frac13$:10, $\frac23$:0.1 $\to0.149$ m$^2$/kg\\
+Inglis--Teller & $\log N_e=23.26-7.5\log n_{\max}$ & $n=20\to3.2\times10^{13}$; $n=14\to4.6\times10^{14}$ cm$^{-3}$\\
+$\tau$ / recorrido libre & $\tau=\kappa\rho L$; $\ell=1/\kappa\rho$ & 0.263, $10^{-4}$, $10^7$ m $\to\tau=263$; 0.149, $10^{-3}\to\ell=6700$ m\\
+$\kappa_{es}$ & $0.02(1+X)$ & $X=0.7\to0.034$ m$^2$/kg\\
+Doppler térmico & $\Delta\lambda_D=\frac{\lambda_0}{c}\sqrt{2kT/m}$ & Fe 5250 \AA, 5500 K: $v=1.28$ km/s, 0.0224 \AA; Mg 5175 \AA, 6000 K: $v=2.04$ km/s, 0.0352 \AA\\
++ microturbulencia & $\sqrt{v^2+\xi_t^2}$ & Fe, $\xi_t=1.5$: 0.0345 \AA\ (domina $\xi_t$); Mg, $\xi_t=1$: 0.0392 \AA\ (domina térmico)\\
+Anchura natural & $\gamma/2\pi$ & $6.25\times10^7\to9.9\times10^6$ Hz; $2\times10^8\to3.2\times10^7$ Hz\\
+Capa uniforme sin fondo & $I=S(1-e^{-\tau_0})$ & $\tau_0=0.5\to0.39\,S$\\
+Atmósfera gris & $T=T_{\rm ef}[\frac34(\tau+\frac23)]^{1/4}$ & 6000 K, $\tau=1$: 6344 K; 5772 K: 6103 K; $T(0)=4854$ K\\
+Flujo emergente & $\sigma T_{\rm ef}^4$ & 6000 K: $7.35\times10^7$; 5772 K: $6.29\times10^7$ W/m$^2$\\
+Emisión estimulada & $1-e^{-hc/\lambda kT}$ & 1\,$\mu$m, 5772 K $\to0.917$\\
+Ángulo sólido / flujo & $\Omega=\pi R^2/d^2$; $F=I\Omega$ & Sol: $\Omega=6.8\times10^{-5}$ sr; al doble de $d$: $F/4$, $I$ igual\\
+\bottomrule
+\end{tabularx}}
+
+%======================================================================
+\section{Errores típicos}
+%======================================================================
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Unidades mezcladas:} Saha con $P_e$ en dyn cm$^{-2}$ y $\chi$ en eV; Inglis--Teller da $N_e$ en cm$^{-3}$; $A_{21}$ con $\lambda$ en \AA; $\kappa$ en m$^2$/kg y $\rho$ en kg/m$^3$.
+\item \textbf{$kT$ en eV:} $k=8.617\times10^{-5}$ eV/K (a 5800 K, $kT=0.50$ eV; a $10^4$ K, 0.86 eV).
+\item \textbf{Rosseland no es el promedio aritmético:} el aritmético de $\frac14\cdot5+\frac34\cdot0.2=1.4$ está mal; el bueno es 0.263.
+\item \textbf{Natural:} FWHM $=\gamma/2\pi$, no $\gamma$ ni $\gamma/4\pi$; el parámetro $a$ sí usa $\gamma/4\pi$.
+\item \textbf{$g_1/g_2$ en $A_{21}$} (no $g_2/g_1$); en Boltzmann es $g_2/g_1$.
+\item \textbf{Microturbulencia en cuadratura}, no se suma linealmente.
+\item \textbf{Comparar $\Delta\lambda$ con $\Delta\nu$} sin convertir.
+\item \textbf{$u$ desde $a,b$:} $u=b/(a+b)$, no el 0.6 genérico.
+\item \textbf{Masa del Fe/Mg:} la del átomo ($A\,m_u$), no la del protón.
+\item \textbf{Dar unidad en cada número} y escribir la fórmula antes de sustituir: el método da puntos aunque falle la aritmética.
+\end{itemize}
+\end{multicols}
+
+\end{document}

@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,enumitem,microtype,xcolor,listings,caption,float}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks]{hyperref}
+\definecolor{azul}{HTML}{1F4E79}\definecolor{nar}{HTML}{C55A11}\definecolor{ver}{HTML}{2E7D5B}
+\hypersetup{linkcolor=azul,urlcolor=azul,citecolor=azul,pdftitle={Guía para la reunión con Eduardo Ibar}}
+\setlist{nosep,leftmargin=1.5em,topsep=3pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\captionsetup{font=small,labelfont=bf}
+\newtcolorbox{clave}[1]{breakable,colback=azul!5,colframe=azul,fonttitle=\bfseries,title={#1},boxrule=.5pt,arc=1.5pt,left=6pt,right=6pt}
+\newtcolorbox{repro}[1]{breakable,colback=ver!5,colframe=ver,fonttitle=\bfseries,title={#1},boxrule=.5pt,arc=1.5pt,left=6pt,right=6pt}
+\newtcolorbox{ojo}[1]{breakable,colback=nar!5,colframe=nar,fonttitle=\bfseries,title={#1},boxrule=.5pt,arc=1.5pt,left=6pt,right=6pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,framerule=.3pt,rulecolor=\color{gray},keepspaces=true,showstringspaces=false}
+\newcommand{\Lco}{L'_{\rm CO}}\newcommand{\aco}{\alpha_{\rm CO}}\newcommand{\Msun}{M_\odot}\newcommand{\Lsun}{L_\odot}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-1.5cm}\textbf{Guía para la reunión con Eduardo Ibar}\\[3pt]\large Cuatro artículos: teoría, matemáticas, datos, programas y cómo reproducirlos}
+\author{Preparada para Mauro}\date{Reunión: lunes 14 de diciembre de 2026, 11:30}
+\begin{document}\maketitle
+
+\section*{Lo esencial para mañana}
+\begin{clave}{Si solo tienes una hora, lee esta página y la sección 7 (<<La idea para llevar>>)}
+\textbf{La pregunta que une los cuatro artículos:} ¿cómo y con qué eficiencia convierten las galaxias su gas en estrellas?
+\begin{enumerate}
+\item \textbf{Ibar+2010} (radio). El radio de las galaxias submilimétricas a $z\sim2$ es sincrotrón normal de formación estelar, con $\alpha=-0{,}75\pm0{,}06$. Los AGN se apartan de ese valor.
+\item \textbf{VALES I, 2017} (gas). ALMA mide CO en galaxias con $z<0{,}35$. Aparecen eficiencias intermedias entre disco normal y brote estelar.
+\item \textbf{Orellana-González+2020} (radio y gas). La luminosidad en radio predice la de CO con 0,36 dex de dispersión. Agregando el infrarrojo, baja a 0,27 dex.
+\item \textbf{Cornil-Baïotto+2026} (alta resolución). Con una lente gravitacional se ve una galaxia a $z=2{,}78$ en escalas de $\sim$200 pc. La ley de formación estelar deja de cumplirse bajo $0{,}8\pm0{,}1$ kpc.
+\end{enumerate}
+\end{clave}
+
+\textbf{Tu presentación, en 30 segundos.} <<Vengo de relatividad general teórica, pero Procesos me gustó mucho y quiero pasarme a astronomía extragaláctica. Sé Python y cálculo numérico. Me falta experiencia con datos observacionales. ¿Qué proyecto acotado me serviría para empezar?>>
+
+\textbf{Tres comentarios con contenido} (elige uno o dos; el detalle está en cada sección):
+\begin{itemize}
+\item \emph{Sobre Orellana+2020:} <<Combiné su relación radio--CO con la función de luminosidad en radio y me dio el mismo crecimiento de 4,4 veces en la densidad de gas. ¿Qué tan seguro es usar un $\aco$ constante hasta $z=1{,}5$?>> Dilo así solo si antes corriste y entendiste el script.
+\item \emph{Sobre VALES I:} <<Vi que las galaxias de eficiencia intermedia son fusiones, donde se usó $\aco=0{,}8$, o detecciones de baja señal. ¿Se ha podido confirmar después que la transición no viene de esa elección?>>
+\item \emph{La idea:} <<¿Se podría usar a la vez el exceso de radio y el índice espectral para separar AGN de brotes jóvenes en galaxias con CO medido?>> (sección \ref{sec:idea})
+\end{itemize}
+
+\begin{ojo}{Cómo está hecha esta guía y qué no cubre}
+\begin{itemize}
+\item Leí el texto de las versiones de arXiv, sin las figuras. Míralas tú en los PDF.
+\item Los recuadros verdes dicen qué resultados reproduje con \texttt{codigo/reproducir.py} a partir de números publicados. \textbf{No} reduje datos crudos ni corrí CASA, AIPS, MAGPHYS, CIGALE o LENSTOOL. Para esa parte doy la ruta, no un resultado.
+\item Reproducir por completo cada artículo toma de semanas a meses. Por eso separo \textbf{nivel A} (datos publicados, días), \textbf{nivel B} (datos de archivo, semanas) y \textbf{nivel C} (trabajo completo).
+\item Cuando marco algo que no me calza, trátalo como pregunta: puede ser un detalle que no entendí.
+\end{itemize}
+\end{ojo}
+\newpage{\small\setlength{\parskip}{0pt}\tableofcontents}\newpage
+
+\section{Conceptos y matemáticas comunes}
+\subsection{Distancias, flujo y corrección K}
+Los tres artículos que calculan luminosidades usan $\Lambda$CDM plano con $H_0=70$ km\,s$^{-1}$\,Mpc$^{-1}$, $\Omega_m=0{,}3$, $\Omega_\Lambda=0{,}7$:
+\begin{equation}
+D_L(z)=(1+z)\,\frac{c}{H_0}\int_0^z\frac{dz'}{\sqrt{\Omega_m(1+z')^3+\Omega_\Lambda}},\qquad D_A=\frac{D_L}{(1+z)^2}.
+\end{equation}
+$D_L$ convierte flujo en luminosidad; $D_A$ convierte ángulo en tamaño. Como el fotón se emitió a $\nu_{\rm em}=(1+z)\nu_{\rm obs}$, para una ley de potencia $S_\nu\propto\nu^\alpha$ se corrige así:
+\begin{equation}
+L_{1.4}=\frac{4\pi D_L^2}{(1+z)^{1+\alpha}}\,S_{1.4}^{\rm obs}. \label{eq:k}
+\end{equation}
+Un error $\delta\alpha$ produce $|\delta\log L|=\log(1+z)\,|\delta\alpha|$. A $z=2$ son $0{,}48\,\delta\alpha$ dex, por eso importa medir $\alpha$.
+
+\emph{Unidades:} 1 Jy $=10^{-26}$ W\,m$^{-2}$\,Hz$^{-1}$; 1 dex es un factor 10; 0,3 dex es un factor 2. En esta guía $\log$ es en base 10.
+
+\subsection{Sincrotrón: de un electrón a una galaxia}
+Es la conexión directa con Procesos. Un electrón con factor de Lorentz $\gamma$ en un campo $B$ emite en torno a $\nu\sim\gamma^2\nu_B$, con $\nu_B=eB/2\pi m_ec$ y potencia $P\propto\gamma^2B^2$. Para una población $N(\gamma)\propto\gamma^{-p}$:
+\begin{equation}
+S_\nu\,d\nu\propto P(\gamma)N(\gamma)\,d\gamma\ \Rightarrow\ S_\nu\propto\gamma^{2-p}\frac{d\gamma}{d\nu}\propto\nu^{-(p-1)/2},\qquad \boxed{\alpha=-\frac{p-1}{2}}
+\end{equation}
+Así, $\alpha=-0{,}75$ da $p=2{,}5$.
+
+\textbf{Envejecimiento.} Las pérdidas cumplen $\dot\gamma\propto-\gamma^2(B^2+B_{\rm CMB}^2)$: los electrones más energéticos se enfrían primero. Con inyección continua, el espectro se empina en $\Delta\alpha=-0{,}5$ sobre una frecuencia de quiebre. El campo equivalente del fondo cósmico es
+\begin{equation}
+B_{\rm CMB}\simeq3{,}25\,(1+z)^2\ \mu{\rm G}\quad\Rightarrow\quad B_{\rm CMB}(z=2)\approx29\ \mu{\rm G}.
+\end{equation}
+Si el campo de la galaxia es mucho mayor que eso, las pérdidas por Compton inverso no dominan.
+
+\textbf{Componente térmica.} Las regiones H\,\textsc{ii} emiten radiación libre-libre con $\alpha\simeq-0{,}1$. Si $f_{\rm th}$ es la fracción térmica a la frecuencia observada, el índice local es
+\begin{equation}
+\alpha\simeq-0{,}1\,f_{\rm th}-0{,}8\,(1-f_{\rm th}).\label{eq:th}
+\end{equation}
+\begin{center}\small\begin{tabularx}{\textwidth}{lYY}\toprule
+$\alpha$ & Interpretación habitual & Cuidado\\\midrule
+$\approx-0{,}7$ a $-0{,}8$ & sincrotrón ópticamente delgado, formación estelar & un AGN también puede dar este valor\\
+$\gtrsim-0{,}4$ & núcleo compacto autoabsorbido, o mucha emisión térmica & a alta frecuencia, lo térmico pesa más\\
+$\lesssim-1$ & electrones envejecidos, lóbulos de AGN & también aparece si se pierde flujo extendido a alta frecuencia\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Infrarrojo, formación estelar y correlación con el radio}
+El polvo absorbe luz ultravioleta y la reemite como cuerpo negro modificado, $S_\nu\propto\nu^\beta B_\nu(T_d)$, con $\beta\sim1{,}5$--2. Al integrar entre 8 y 1000 $\mu$m se obtiene $L_{\rm IR}$, y de ahí la tasa de formación estelar (función inicial de masa de Chabrier):
+\begin{equation} {\rm SFR}\,[\Msun\,{\rm yr}^{-1}]=10^{-10}\,L_{\rm IR}/\Lsun. \end{equation}
+Las mismas estrellas masivas calientan el polvo y luego explotan como supernovas que aceleran electrones. Por eso infrarrojo y radio se correlacionan:
+\begin{equation} q_{\rm IR}=\log\frac{L_{\rm IR}}{3{,}75\times10^{12}\,{\rm W}}-\log\frac{L_{1.4}}{{\rm W\,Hz^{-1}}}. \end{equation}
+Un $q_{\rm IR}$ bajo indica \textbf{exceso de radio}, señal clásica de AGN.
+
+\subsection{CO como trazador del gas molecular}
+El H$_2$ frío casi no emite porque no tiene dipolo permanente, así que se observa CO. De la temperatura de brillo (Rayleigh--Jeans) integrada en área y velocidad resulta
+\begin{equation}
+\Lco=3{,}25\times10^7\,S_{\rm CO}\Delta v\;\nu_{\rm obs}^{-2}D_L^2(1+z)^{-3}\quad[{\rm K\,km\,s^{-1}\,pc^2}],\qquad M_{\rm mol}=\aco\,\Lco,\label{eq:lco}
+\end{equation}
+con $S_{\rm CO}\Delta v$ en Jy\,km\,s$^{-1}$, $\nu_{\rm obs}$ en GHz y $D_L$ en Mpc. La línea es ópticamente gruesa, pero funciona porque su ancho refleja la masa virial de las nubes; de ahí $\aco\propto\sqrt{n}/T_b$, con $n$ la densidad y $T_b$ la temperatura de brillo. VALES I usa 4,6 en discos y 0,8 en fusiones, en $\Msun$\,(K\,km\,s$^{-1}$\,pc$^2$)$^{-1}$. \textbf{Ese factor de casi 6 es su mayor fuente de incertidumbre.}
+
+\subsection{Secuencia principal, Kennicutt--Schmidt y eficiencia}
+\begin{itemize}
+\item \textbf{Secuencia principal:} relación entre masa estelar y SFR. Los brotes estelares están varias veces por encima.
+\item \textbf{Kennicutt--Schmidt (KS):} $\Sigma_{\rm SFR}=A\,\Sigma_{\rm gas}^N$, con $N\sim1$--1,5. Si $\rho_{\rm SFR}\propto\rho/t_{\rm ff}$ y $t_{\rm ff}\propto\rho^{-1/2}$, sale $N\simeq1{,}5$ para un disco de altura constante.
+\item \textbf{Eficiencia y tiempo de agotamiento:} ${\rm SFE}={\rm SFR}/M_{\rm mol}$ y $\tau_{\rm dep}=1/{\rm SFE}$. Discos: $\sim$1 Gyr. Brotes: $\sim$0,1--0,2 Gyr.
+\end{itemize}
+
+\subsection{Interferometría en cinco ideas}
+\begin{enumerate}
+\item Cada par de antenas mide una componente de Fourier del cielo:\\ $V(u,v)=\iint I(l,m)\,e^{-2\pi i(ul+vm)}\,dl\,dm$.
+\item La resolución es $\theta\sim\lambda/B_{\max}$. Lo mayor que $\sim0{,}6\,\lambda/B_{\min}$ \textbf{se pierde}.
+\item La imagen <<sucia>> está convolucionada con el haz; \texttt{CLEAN} la deconvoluciona.
+\item El ruido se da por haz (Jy\,beam$^{-1}$). Una fuente extendida necesita flujo \emph{integrado}.
+\item Para comparar frecuencias hay que \textbf{igualar haces} y escalas recuperables. Si no, $\alpha$ queda sesgado.
+\end{enumerate}
+
+\subsection{Estadística que necesitas}
+Regresión lineal en log--log con errores en ambos ejes y dispersión intrínseca; Monte Carlo para propagar errores; \emph{bootstrap}; límites superiores (análisis de supervivencia); apilamiento (\emph{stacking}); prueba de Kolmogórov--Smirnov y sesgo de Malmquist. En Python: \texttt{scipy.stats}, \texttt{scipy.odr}, \texttt{emcee} y \texttt{linmix}.
+
+\newpage
+\section{Ibar et al. 2010: índice espectral de galaxias submilimétricas}
+\emph{Deep multi-frequency radio imaging in the Lockman Hole -- II.} MNRAS 401, L53. \ax{0911.1954}. Cinco páginas.
+\subsection{Resumen}
+\begin{itemize}
+\item \textbf{Problema.} Se suponía $\alpha\simeq-0{,}7$ para las galaxias submilimétricas (SMG) sin haberlo medido bien. De ese valor dependen la corrección K, los redshifts fotométricos y la posible evolución de la correlación infrarrojo--radio.
+\item \textbf{Datos.} 111 SMG del Lockman Hole (SCUBA, AzTEC, MAMBO), con mapas de GMRT a 610 MHz (15 $\mu$Jy/haz) y VLA a 1400 MHz (6 $\mu$Jy/haz). Quedan 44 con contraparte única y confiable.
+\item \textbf{Resultado.} Con $S_{1400}>40\ \mu$Jy hay 28 detectadas en ambas bandas: media $-0{,}75\pm0{,}06$, mediana $-0{,}71\pm0{,}04$, dispersión 0,29.
+\item \textbf{AGN.} De cuatro SMG dominadas por AGN en infrarrojo medio, \textbf{tres son empinadas ($\alpha\lesssim-1$) y una es plana ($-0{,}05$)}.
+\item \textbf{Interpretación.} Sincrotrón extendido y ópticamente delgado, igual al de galaxias locales. No se nota enfriamiento por sincrotrón ni por Compton inverso.
+\end{itemize}
+\subsection{Matemáticas del método}
+Con dos frecuencias,
+\begin{equation}
+\alpha=\frac{\ln(S_{1400}/S_{610})}{\ln(1400/610)},\qquad
+\sigma_\alpha=\frac{1}{0{,}831}\sqrt{\left(\frac{\sigma_{1400}}{S_{1400}}\right)^2+\left(\frac{\sigma_{610}}{S_{610}}\right)^2}.
+\end{equation}
+\textbf{Sesgo de selección.} Exigir $S_{610}>45\ \mu$Jy ($3\sigma$) obliga a $\alpha<\ln(S_{1400}/45\,\mu{\rm Jy})/0{,}831$: las fuentes débiles y planas no se detectan a 610 MHz. Por eso cortan en 40 $\mu$Jy.
+
+\textbf{Identificación de contrapartes.} La probabilidad de una asociación casual dentro de un radio $r$ es, en su forma básica, $P=1-e^{-\pi r^2N(>S)}$, donde $N(>S)$ es la densidad de fuentes más brillantes que $S$. Exigen $P<0{,}05$ (Downes et al. 1986).
+
+\begin{figure}[H]\centering\includegraphics[width=.66\textwidth]{figuras/ibar2010.pdf}
+\caption{Error esperado en $\alpha$ solo por el ruido de los mapas (azul) frente a la dispersión publicada (gris). Justo en el corte, el ruido es tan grande como la dispersión observada. Es un cálculo mío; no muestra los datos del artículo.}\end{figure}
+\subsection{Cómo reproducirlo}
+\begin{itemize}
+\item \textbf{Nivel A.} El artículo no trae tabla de flujos, solo la figura 1. Puedes digitalizarla con WebPlotDigitizer o pedirle los flujos a Ibar. Con ellos: media, \emph{bootstrap}, límites y comparación de AGN.
+\item \textbf{Nivel B.} Fuentes de radio: Ibar et al. 2009 (\ax{0903.3600}), el artículo I. Catálogos submilimétricos: Coppin+2006, Austermann+2009, Greve+2004. Cruzar por posición con \texttt{astropy.coordinates} y calcular $P$.
+\item \textbf{Nivel C.} Visibilidades de los archivos de GMRT y VLA. Ellos usaron AIPS: \texttt{SAD} para ajustar gaussianas con tamaño fijo al haz, e \texttt{IMMOD} para inyectar fuentes falsas. Hoy puedes usar CASA y PyBDSF.
+\end{itemize}
+\begin{repro}{Lo que comprobé}
+\begin{itemize}
+\item $0{,}29/\sqrt{28}=0{,}055$, coherente con el error publicado de 0,06. Además, $\alpha=-0{,}75\Rightarrow p=2{,}50$.
+\item Con los ruidos publicados, una fuente de 40 $\mu$Jy tiene $\sigma_\alpha\approx0{,}30$; a 100 $\mu$Jy baja a 0,12.
+\item En una simulación con una distribución de flujos supuesta, el ruido solo produce una dispersión de 0,18. La intrínseca sería $\sqrt{0{,}29^2-0{,}18^2}\approx0{,}23$. Es una estimación mía y depende de ese supuesto.
+\end{itemize}
+\end{repro}
+\begin{clave}{Para comentarle}
+<<Me llamó la atención que los AGN se fueran a los dos extremos, empinados y planos. Entonces $\alpha$ solo no define un corte simple. ¿Se confirmó después con muestras mayores?>> También: <<¿Cuánto de la dispersión de 0,29 es real y cuánto es ruido?>>
+\end{clave}
+
+\newpage
+\section{VALES I (Villanueva et al. 2017): gas molecular con ALMA}
+\emph{The molecular gas content in star-forming dusty H-ATLAS galaxies up to $z=0.35$.} MNRAS 470, 3775. \ax{1705.09826}. Ibar es segundo autor e investigador principal de los proyectos de ALMA.
+\subsection{Resumen}
+\begin{itemize}
+\item \textbf{Problema.} Había CO medido en espirales cercanas y en galaxias muy luminosas, pero faltaban las <<normales>> a redshift intermedio.
+\item \textbf{Muestra.} 67 galaxias de H-ATLAS/GAMA con $0{,}02<z<0{,}35$ y $S_{160\,\mu{\rm m}}$ sobre 100 o 150 mJy, según el ciclo. Detectan 49 a más de $5\sigma$, 12 con baja señal y 6 quedan como límites. Resuelven espacialmente 21.
+\item \textbf{Relación principal} (bulbos y discos): $\log L_{\rm IR}=(0{,}95\pm0{,}04)\log\Lco+(2{,}0\pm0{,}4)$.
+\item \textbf{Tamaños.} Radio óptico sobre radio de CO $=1{,}6\pm0{,}5$: el gas está más concentrado.
+\item \textbf{KS.} Pendiente $1{,}27\pm0{,}05$ con solo H$_2$ y $1{,}16\pm0{,}05$ con gas total, según su ecuación (6).
+\item \textbf{Eficiencia.} Proponen una transición continua entre disco y brote en $L_{\rm IR}\sim10^{11-12}\Lsun$, con dispersión de 0,5 dex. Con $\ell=\log L_{\rm IR}/\Lsun$:
+\begin{equation}\log\frac{\rm SFR}{M_{\rm H_2}}\,[{\rm yr}^{-1}]=0{,}19\,(\ell-11{,}45)-8{,}26-0{,}41\arctan[-4{,}84\,(\ell-11{,}45)].\end{equation}
+\end{itemize}
+\subsection{El método, paso a paso}
+\begin{enumerate}
+\item \textbf{Cubos de ALMA} (banda 3, haz de 3--4$''$): calibrar en CASA 4.4, probar canales de 20 a 100 km/s y limpiar hasta $3\sigma$.
+\item \textbf{Espectro:} ajustar una gaussiana para obtener $\nu_{\rm obs}$ y el ancho FWHM; colapsar el cubo en $\pm1$ FWHM (momento 0).
+\item \textbf{Flujo:} gaussiana 2D con \texttt{gaussfit}; si falla, apertura irregular.
+\item \textbf{Luminosidad y masa:} ecuación \eqref{eq:lco}, con $\aco=4{,}6$ en bulbos y discos, y 0,8 en fusiones.
+\item \textbf{$L_{\rm IR}$:} cuerpo negro modificado con ley de potencia en el infrarrojo medio, sobre datos de IRAS, WISE y Herschel; errores con 100 realizaciones Monte Carlo.
+\item \textbf{Masa estelar:} MAGPHYS con 21 bandas de GAMA.
+\item \textbf{Densidades superficiales:} $\Sigma=X/(2\pi R^2)$ según el texto, con $R$ el tamaño desconvolucionado en CO.
+\end{enumerate}
+\begin{figure}[H]\centering\includegraphics[width=.95\textwidth]{figuras/vales.pdf}
+\caption{Reproducción con la Tabla 2 del artículo. Izquierda: la relación CO--infrarrojo. Derecha: eficiencias. Las que superan $10^{0,63}=4{,}3$ Gyr$^{-1}$ son fusiones o detecciones de baja señal.}\label{fig:vales}\end{figure}
+\subsection{Cómo reproducirlo}
+\begin{itemize}
+\item \textbf{Nivel A: listo para partir.} Extraje la Tabla 2 en \texttt{codigo/vales\_tabla2.csv}. Corre \texttt{python codigo/reproducir.py}. Como la saqué del texto del PDF, compara algunas filas con el original.
+\item \textbf{Nivel B.} Archivo de ALMA, proyectos \texttt{2012.1.01080.S} y \texttt{2013.1.00530.S}. Parte por \emph{una} galaxia brillante, como HATLASJ083601.5+002617. Los datos ópticos e infrarrojos están en GAMA y H-ATLAS.
+\item \textbf{Nivel C.} Los 67 cubos, los ajustes de SED y la clasificación morfológica a ojo.
+\end{itemize}
+Plantilla de imagen en CASA (\textbf{sin probar}; ajusta nombres, canales y umbral):
+\begin{lstlisting}
+tclean(vis='gal.ms', imagename='co10', specmode='cube', restfreq='115.271GHz',
+       width='50km/s', cell='0.6arcsec', imsize=256, weighting='natural',
+       niter=10000, threshold='4.8mJy', pbcor=True, interactive=True)
+immoments('co10.image', moments=[0], chans='20~32', outfile='co10.mom0')
+imfit('co10.mom0')            # flujo integrado y tamano desconvolucionado
+\end{lstlisting}
+\begin{repro}{Lo que reproduje}
+\begin{itemize}
+\item La ecuación \eqref{eq:lco} recupera las 49 $\Lco$ de la tabla: cociente mediano 1,000 y rango 0,98--1,02.
+\item Ajuste infrarrojo--CO por mínimos cuadrados (44 galaxias): $0{,}94\pm0{,}05$ y $2{,}1\pm0{,}5$, frente a $0{,}95\pm0{,}04$ y $2{,}0\pm0{,}4$ publicados.
+\item SFR--$M_{\rm H_2}$: $0{,}94\pm0{,}05$ y $-8{,}5\pm0{,}5$, frente a $0{,}95\pm0{,}04$ y $-8{,}6\pm0{,}5$.
+\item KS \textbf{no} la reproduje completa: usa 44 galaxias y la tabla solo da tamaños de CO para 21. Con esas 21 y las masas de H$_2$ obtengo $1{,}09\pm0{,}12$.
+\end{itemize}
+\end{repro}
+\begin{ojo}{Detalles que conviene revisar en el PDF}
+\begin{itemize}
+\item \textbf{La transición y $\aco$.} De 13 galaxias con SFE $>4{,}3$ Gyr$^{-1}$, 5 son las fusiones detectadas (con $\aco=0{,}8$) y 8 son detecciones de baja señal. Con $\aco=4{,}6$, esas 5 fusiones bajarían a 0,8--2,0 Gyr$^{-1}$. El artículo reconoce esta incertidumbre.
+\item \textbf{Pendientes de KS.} La ecuación (6) asigna 1,27 a H$_2$ y 1,16 al gas total; las conclusiones lo dicen al revés. El texto de su sección 3.3 respalda la ecuación.
+\item \textbf{Eficiencia mediana.} Las conclusiones dan 8,5 Gyr$^{-1}$ para la muestra, pero en su sección 3.4 ese número es del grupo intermedio. Para las 49 detectadas obtengo 0,85.
+\item \textbf{Tabla 2.} En varias filas $\Sigma_{\rm SFR}$ no calza con la SFR dividida por el área. Usa valores recalculados.
+\end{itemize}
+No abras la reunión con esto. El primer punto sí es una buena pregunta científica; los otros son detalles de edición.
+\end{ojo}
+
+\newpage
+\section{Orellana-González et al. 2020: del radio al gas molecular}
+\emph{Cosmic evolution of molecular gas mass density from an empirical relation between $L_{1.4\,\rm GHz}$ and $\Lco$.} MNRAS 495, 1760. \ax{2004.11442}. Ibar es segundo autor.
+\subsection{Resumen}
+\begin{itemize}
+\item \textbf{Problema.} Medir CO es caro y los campos profundos son pequeños. El radio cubre áreas enormes y no sufre extinción por polvo.
+\item \textbf{Muestra.} 278 galaxias con $z<0{,}27$ que tienen CO, infrarrojo y radio, sacadas de siete surveys. Incluye datos nuevos del VLA para 12 galaxias VALES.
+\item \textbf{Resultados.} Correlación radio--CO con 0,36 dex de dispersión; plano CO--radio--infrarrojo con 0,27 dex; la densidad cósmica de gas molecular crece 4,4 veces entre $z=0{,}05$ y 1,5.
+\end{itemize}
+\begin{center}\small\begin{tabular}{lccc}\toprule
+Relación (su Tabla 3) & pendiente & ordenada & dispersión [dex]\\\midrule
+$\log L_{1.4}$ en función de $\log L_{\rm IR}$ & $0{,}96\pm0{,}02$ & $11{,}98\pm0{,}23$ & 0,33\\
+$\log\Lco$ en función de $\log L_{\rm IR}$ & $0{,}94\pm0{,}02$ & $-0{,}98\pm0{,}21$ & 0,29\\
+$\log\Lco$ en función de $\log L_{1.4}$ & $1{,}04\pm0{,}02$ & $-14{,}09\pm0{,}21$ & 0,36\\\bottomrule
+\end{tabular}\end{center}
+\subsection{Matemáticas: del radio a la densidad cósmica de gas}
+\textbf{Paso 1.} Se combinan dos relaciones conocidas ($L_{\rm IR}$ en W, $L_{1.4}$ en W\,Hz$^{-1}$):
+\begin{align}
+\log L_{\rm IR}&=2{,}35\,(1+z)^{-0{,}12}+\log L_{1.4}+12{,}85 &&\text{(Magnelli+2015)}\\
+\log L_{\rm IR}&=0{,}95\log\Lco+28{,}6 &&\text{(VALES I)}
+\end{align}
+Al igualar y dividir por 0,95:
+\begin{equation}
+\log\Lco=2{,}47\,(1+z)^{-0{,}12}+1{,}05\log L_{1.4}-16{,}5.\label{eq:rcco}
+\end{equation}
+\textbf{Paso 2.} Función de luminosidad en radio, con evolución de luminosidad pura $L\to L/(1+z)^{2{,}1}$:
+\begin{equation}
+\phi_0(L)=\phi_*\left(\frac{L}{L_*}\right)^{1-a}\exp\left\{-\frac{1}{2\sigma^2}\left[\log\left(1+\frac{L}{L_*}\right)\right]^2\right\},
+\end{equation}
+con $a=0{,}84$, $\phi_*=0{,}0229$ Mpc$^{-3}$, $\sigma=0{,}94$, $L_*=1{,}95\times10^{19}$ W\,Hz$^{-1}$.
+
+\textbf{Paso 3.} Cambio de variable. El número de galaxias se conserva, así que aparece un jacobiano:
+\begin{equation}
+\frac{dN}{d\log M}=\frac{dN}{d\log L_{1.4}}\left|\frac{d\log L_{1.4}}{d\log M}\right|=\frac{\phi(L_{1.4},z)}{1{,}05},\qquad M=3{,}6\,\Lco .
+\end{equation}
+\textbf{Paso 4.} Integrar la masa: $\displaystyle\rho(M_{\rm mol})=\int_{9}^{11}M\,\frac{dN}{d\log M}\,d\log M$.
+
+\textbf{El plano:} $\log\Lco=0{,}61\log(L_{\rm IR}/\Lsun)+0{,}36\log L_{1.4}-5{,}4$, ajustado con MPFIT.
+\subsection{Cómo reproducirlo}
+\begin{itemize}
+\item \textbf{Nivel A.} La densidad cósmica sale entera de las fórmulas: está en \texttt{reproducir.py}, sección 3.
+\item \textbf{Nivel A+.} Rehacer la muestra: xCOLD GASS (Saintonge+2017), ALLSMOG, ATLAS$^{\rm 3D}$, Liu+2015, Leroy+2005, Papadopoulos+2012 y VALES. Cruzar con FIRST (radio de 4$''$) o NVSS (20$''$), y con IRAS o AllWISE. Pedir S/N $>5$ y marcar AGN con Véron-Cetty y colores WISE. Programas: TOPCAT y \texttt{astroquery}.
+\item \textbf{Nivel B.} Radio de VALES: proyecto \texttt{VLA/13B-376} del archivo NRAO. En CASA, \texttt{imsmooth} iguala los haces e \texttt{imfit} mide flujos.
+\end{itemize}
+\begin{repro}{Lo que reproduje}
+\begin{itemize}
+\item La ecuación \eqref{eq:rcco}: obtengo $2{,}47$, $1{,}05$ y $-16{,}58$.
+\item La densidad con $9<\log M<11$: de $6{,}5\times10^6$ a $2{,}9\times10^7\ \Msun\,{\rm Mpc}^{-3}$. \textbf{Crece 4,4 veces}, igual que el artículo.
+\item Las 12 galaxias VALES con radio nuevo quedan sobre \eqref{eq:rcco} con desvío medio 0,00 y dispersión 0,25 dex. No es una prueba independiente, porque la relación usa datos de VALES.
+\end{itemize}
+\end{repro}
+\begin{ojo}{Detalles y límites}
+\begin{itemize}
+\item La ecuación (1) aparece con exponente $+0{,}12$ en el texto que leí; debería ser $-0{,}12$, como en Magnelli+2015 y en su propia ecuación (3).
+\item $\aco$ se supone constante (3,6), y la evolución se apoya en relaciones calibradas a bajo $z$. Sobre $z=1{,}5$ el método sobreestima frente a los modelos.
+\item Para las galaxias con una sola banda se \textbf{supone} $\alpha=-0{,}7\pm0{,}3$. Solo 5 de VALES tienen $\alpha$ medido. Ahí entra tu idea.
+\end{itemize}
+\end{ojo}
+\begin{clave}{Para comentarle}
+<<Leí que cerca del 3\% de la muestra podría tener contaminación de AGN y que no afecta el ajuste. ¿Qué pasa con AGN débiles que no superan el corte de exceso de radio?>>
+\end{clave}
+
+\newpage
+\section{Cornil-Baïotto et al. 2026: Kennicutt--Schmidt con lente gravitacional}
+\emph{An ALMA sub-kiloparsec test of the Kennicutt--Schmidt relation in a strongly lensed dusty star-forming galaxy at $z\sim2.78$.} Aceptado en A\&A. \ax{2609.40233}. La primera autora y Juan Molina figuran en el mismo instituto que Ibar, así que quizá puedas conversar con ellos en persona.
+\subsection{Resumen}
+\begin{itemize}
+\item \textbf{Problema.} En galaxias cercanas, KS se cumple en promedio pero se rompe a escala de nubes. ¿Pasa lo mismo a $z>2$, cerca del máximo de formación estelar del universo?
+\item \textbf{Objeto.} SMM J0658, amplificada por el Cúmulo Bala ($z=0{,}296$) en tres imágenes. La imagen B tiene magnificación media $\approx19$.
+\item \textbf{Datos.} ALMA banda 3 a 0,6$''$ y 0,2$''$: CO(3--2) en 91,56 GHz y polvo a 803 $\mu$m en reposo. Más imágenes de JWST/NIRCam.
+\item \textbf{Global.} $M_*=4{,}0\times10^{10}\Msun$, SFR $=47\pm12\ \Msun$/año, $M_{\rm mol}\lesssim5\times10^{10}\Msun$, $\tau_{\rm dep}\lesssim1{,}06$ Gyr.
+\item \textbf{Resuelto.} 6 grumos de CO y 5 de polvo que \textbf{no coinciden} en posición. El cociente gas/polvo depende de la apertura bajo $0{,}8\pm0{,}1$ kpc.
+\item \textbf{Interpretación.} Cada región se ve en una etapa distinta del ciclo: primero nube, luego estrellas. Estiman vidas de nube de 20--60 Myr, con muchas reservas.
+\end{itemize}
+\subsection{Teoría 1: lentes gravitacionales (tu ventaja)}
+Partes de algo que ya conoces: la deflexión $\hat\alpha=4GM/(c^2b)$ en campo débil. Para una distribución de masa proyectada y distancias angulares $D_l$, $D_s$, $D_{ls}$:
+\begin{equation}
+\vec\beta=\vec\theta-\vec\alpha(\vec\theta),\quad \vec\alpha=\nabla\psi,\quad \nabla^2\psi=2\kappa,\quad \kappa=\frac{\Sigma}{\Sigma_{\rm cr}},\quad \Sigma_{\rm cr}=\frac{c^2}{4\pi G}\frac{D_s}{D_lD_{ls}}.
+\end{equation}
+$\vec\beta$ es la posición real en el plano de la fuente y $\vec\theta$ la observada. La distorsión local es la jacobiana
+\begin{equation}
+\mathcal A=\frac{\partial\vec\beta}{\partial\vec\theta}=\begin{pmatrix}1-\kappa-\gamma_1&-\gamma_2\\-\gamma_2&1-\kappa+\gamma_1\end{pmatrix},\qquad \mu=\frac{1}{\det\mathcal A}=\frac{1}{(1-\kappa)^2-|\gamma|^2}.
+\end{equation}
+Aquí $\gamma$ es la cizalla, no el parámetro de quintaesencia de tu tesina.
+\begin{itemize}
+\item Donde $\det\mathcal A=0$ están las \textbf{curvas críticas}; en el plano de la fuente son las \textbf{cáusticas}.
+\item \textbf{Se conserva el brillo superficial} (teorema de Liouville). La lente agranda el área y aumenta el flujo en $\mu$. Por eso $\Sigma_{\rm mol}$ y $\tau_{\rm dep}$ casi no dependen de $\mu$, pero las masas totales sí.
+\item \textbf{LENSTOOL} ajusta los parámetros de 5 halos grandes y 219 galácticos (perfiles PIEMD) con muestreo bayesiano, para que 135 imágenes múltiples con redshift vuelvan a su fuente común.
+\end{itemize}
+\subsection{Teoría 2: por qué se rompe Kennicutt--Schmidt}
+\begin{figure}[H]\centering\includegraphics[width=.92\textwidth]{figuras/diapason.pdf}
+\caption{Simulación mía del <<diagrama de diapasón>>: regiones al azar en distintas fases de un ciclo con 20 Myr de nube, 5 Myr de estrellas y 1,5 Myr de traslape. Con aperturas grandes se promedia todo el ciclo. Con aperturas chicas, el cociente depende de en qué se centre la apertura. No usa datos de la galaxia.}\end{figure}
+Si una apertura $\Delta x$ contiene pocas regiones independientes, separadas en promedio $\lambda_{\rm sep}$, no muestrea el ciclo completo. Kruijssen \& Longmore (2014) lo formalizan; el artículo usa
+\begin{equation}
+\tau_{\rm sf}=\Delta t_{\min}\left(\frac{\Delta x_b}{\lambda_{\rm sep}}\right)^2,\qquad \tau_{\rm sf}=t_{\rm CO}+t_{\rm star}-t_{\rm over}.
+\end{equation}
+\subsection{El método, paso a paso}
+\begin{enumerate}
+\item \textbf{Reducción} en CASA: restar el continuo (\texttt{uvcontsub}) e imagen con \texttt{tclean} (Briggs $R=1$ para CO).
+\item \textbf{Grumos} con \texttt{astrodendro}: umbral $3\sigma$, pico $5\sigma$, contraste $1\sigma$, área mínima de un haz.
+\item \textbf{Plano de la fuente} con rutinas \texttt{pylenstool}: trazado de rayos con sobremuestreo de 20 en la imagen y 10 en la fuente.
+\item \textbf{SFR} global con CIGALE, repartida según el mapa de polvo a 803 $\mu$m.
+\item \textbf{Masa:} ecuación \eqref{eq:lco} con $r_{31}=\Lco(3\text{--}2)/\Lco(1\text{--}0)=0{,}56$ y $\aco=3{,}0$ como límite superior dinámico. Las densidades se corrigen por inclinación, $\cos70^\circ$.
+\item \textbf{Diapasón:} cociente CO/polvo en aperturas de 200 pc a 3,2 kpc, centradas en cada tipo de grumo.
+\end{enumerate}
+\subsection{Cómo reproducirlo}
+\begin{itemize}
+\item \textbf{Nivel A.} Los números de sus Tablas 3 y 4, ya incluidos en \texttt{reproducir.py}, y la simulación del diapasón, que puedes modificar.
+\item \textbf{Nivel B.} ALMA \texttt{2015.1.01559.S} (0,6$''$, más liviano) y \texttt{2018.1.01754.S} (0,2$''$; $\sim$0,8 TB de visibilidades). Parte con los \textbf{productos} FITS del archivo, no con los datos crudos. Corre \texttt{astrodendro} sobre el momento 0.
+\item \textbf{Nivel C.} El modelo de lente está publicado (Rihtaršič et al. 2026): sitio de CANUCS y \emph{Strong Lensing Cluster Atlas} de Marsella.
+\end{itemize}
+Plantilla \textbf{sin probar} para los grumos:
+\begin{lstlisting}
+from astrodendro import Dendrogram
+d = Dendrogram.compute(mom0, min_value=3*rms, min_delta=1*rms, min_npix=pix_por_haz,
+        is_independent=lambda s, index=None, value=None: s.vmax > 5*rms)
+\end{lstlisting}
+\begin{repro}{Lo que comprobé}
+\begin{itemize}
+\item 1$''$ = 7,87 kpc a $z=2{,}7768$; CO(3--2) cae en 91,558 GHz; 98,8 GHz equivale a 803 $\mu$m en reposo.
+\item $\tau_{\rm dep}=5\times10^{10}/47=1{,}06$ Gyr. Con la mitad de la masa dentro de $R_{1/2}$: $\Sigma_{\rm mol}\approx1060\ \Msun\,$pc$^{-2}$ y $\Sigma_{\rm SFR}\approx1{,}0\ \Msun\,$yr$^{-1}$kpc$^{-2}$, dentro del error de los publicados (1130 y 1,1).
+\item Promedios de la Tabla 4: 1,28 Gyr en grumos de CO y 0,90 Gyr en los de polvo, iguales al texto.
+\item Pendiente de KS en 10 grumos, sin el extremo: $0{,}77\pm0{,}23$ por mínimos cuadrados o $1{,}02\pm0{,}26$ con errores en ambos ejes. El artículo da 1,0--1,2. Con tan pocos puntos, \textbf{el método de ajuste importa}.
+\end{itemize}
+\end{repro}
+\begin{ojo}{Una duda concreta}
+Con $\Delta t_{\min}=5$ Myr, $\Delta x_b=0{,}8$ kpc y $t_{\rm over}=1{,}5$ Myr, obtengo $t_{\rm CO}\approx32$ Myr para $\lambda_{\rm sep}=300$ pc y 77 Myr para 200 pc. El artículo da $\sim$20 y $\sim$60. Con $\Delta x_b=0{,}7$ kpc, dentro del error, salen 24 y 58. Quizá usan otro valor o me falta un detalle: es una buena pregunta para Carla Cornil-Baïotto o Juan Molina. Muestra, además, que el resultado depende del cuadrado de $\Delta x_b/\lambda_{\rm sep}$.
+\end{ojo}
+
+\newpage
+\section{Datos y programas}
+\subsection{Bases de datos}
+\begin{center}\small\begin{tabularx}{\textwidth}{lYl}\toprule
+Base & Para qué & Dirección\\\midrule
+ALMA Science Archive & cubos de CO y continuo & \href{https://almascience.eso.org/aq/}{almascience.eso.org/aq}\\
+NRAO Archive & VLA (13B-376) y VLASS & \href{https://data.nrao.edu}{data.nrao.edu}\\
+GMRT Online Archive & visibilidades de 610 MHz & \href{https://naps.ncra.tifr.res.in/goa/}{naps.ncra.tifr.res.in/goa}\\
+GAMA DR4 & redshifts, fotometría, masas estelares & \href{https://www.gama-survey.org/dr4/}{gama-survey.org/dr4}\\
+H-ATLAS & flujos de Herschel & \href{https://www.h-atlas.org}{h-atlas.org}\\
+VizieR & catálogos de artículos, FIRST, NVSS & \href{https://vizier.cds.unistra.fr}{vizier.cds.unistra.fr}\\
+IRSA & IRAS, WISE, Spitzer, Herschel & \href{https://irsa.ipac.caltech.edu}{irsa.ipac.caltech.edu}\\
+MAST & JWST y HST & \href{https://mast.stsci.edu}{mast.stsci.edu}\\
+CASDA & ASKAP (RACS) & \href{https://research.csiro.au/casda/}{research.csiro.au/casda}\\
+LoTSS & LOFAR a 144 MHz & \href{https://lofar-surveys.org}{lofar-surveys.org}\\\bottomrule
+\end{tabularx}\end{center}
+VizieR estaba caído cuando preparé esta guía, así que no pude confirmar si tiene las tablas de VALES I u Orellana+2020.
+\subsection{Programas}
+\begin{center}\small\begin{tabularx}{\textwidth}{YYll}\toprule
+Programa & Uso & Artículo & Cuándo\\\midrule
+Python, \texttt{astropy}, \texttt{astroquery} & todo & todos & ahora\\
+TOPCAT & cruzar y graficar catálogos, sin programar & Orellana, Ibar & ahora\\
+CARTA o DS9 & mirar cubos e imágenes & VALES, lente & semana 3\\
+CASA & calibrar e imagen interferométrica & VALES, Orellana, lente & semana 3\\
+PyBDSF (o AIPS) & extraer fuentes de radio & Ibar & después\\
+CIGALE o MAGPHYS & ajustar SED & lente, VALES & después\\
+\texttt{astrodendro} & identificar grumos & lente & después\\
+LENSTOOL & modelo de lente & lente & al final\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{En tu computador con Windows:} CASA y LENSTOOL no tienen versión nativa, así que necesitas Linux, por ejemplo WSL2 con Ubuntu. Para partir basta \texttt{pip install astroquery}, que todavía no tienes instalado. Pregúntale a Ibar si puedes usar un servidor del instituto: los datos crudos de ALMA son demasiado pesados para un notebook.
+
+Primer contacto con el archivo de ALMA (no lo ejecuté; solo consulta, no descarga nada):
+\begin{lstlisting}
+from astroquery.alma import Alma
+t = Alma.query(payload=dict(project_code='2013.1.00530.S'), public=True)
+print(t[:10])
+\end{lstlisting}
+\subsection{Plan de cuatro semanas}
+\begin{enumerate}
+\item \textbf{Semana 1.} Entender y modificar \texttt{reproducir.py}: cambia $\aco$ de las fusiones y mira cómo cambia la figura \ref{fig:vales}.
+\item \textbf{Semana 2.} Bajar xCOLD GASS, cruzarlo con FIRST o NVSS en TOPCAT y rehacer la relación radio--CO.
+\item \textbf{Semana 3.} Instalar CASA y abrir en CARTA el cubo de una galaxia VALES. Medir su flujo y compararlo con la Tabla 2.
+\item \textbf{Semana 4.} Agregar una segunda frecuencia y medir tus primeros $\alpha$.
+\end{enumerate}
+
+\newpage
+\section{La idea para llevar}\label{sec:idea}
+\begin{clave}{En una frase}
+Usar \textbf{a la vez} el exceso de radio respecto del gas y el índice espectral para averiguar por qué algunas galaxias se salen de la relación radio--CO: ¿AGN débil, brote muy joven o efecto de la medición?
+\end{clave}
+\subsection{De dónde sale: lo que leíste en cada artículo}
+\begin{center}\small\begin{tabularx}{\textwidth}{lYY}\toprule
+Artículo & Qué dice & Qué deja abierto\\\midrule
+Ibar+2010 & Los AGN tienen $\alpha$ atípico, empinado o plano & Solo 4 AGN; sin datos de gas\\
+VALES I & CO confiable en 49 galaxias, con morfología & No usa radio; la transición depende de $\aco$\\
+Orellana+2020 & Radio--CO con 0,36 dex; casi todas con $\alpha$ supuesto & No estudia si los residuos dependen de $\alpha$\\
+Cornil-Baïotto+2026 & El desajuste gas--estrellas viene de la fase evolutiva & ¿Algo parecido, a escala global, genera parte de la dispersión?\\\bottomrule
+\end{tabularx}\end{center}
+\subsection{Planteamiento}
+Para cada galaxia se definen dos cantidades:
+\begin{equation}
+\Delta_{\rm CO}=\log L_{1.4}^{\rm obs}-\log L_{1.4}^{\rm esperada}(\Lco,z),\qquad \alpha=\frac{d\log S_\nu}{d\log\nu},
+\end{equation}
+donde la esperada sale de invertir \eqref{eq:rcco}. La hipótesis es que el plano $(\Delta_{\rm CO},\alpha)$ separa causas que cada cantidad sola confunde:
+\begin{center}\small\begin{tabularx}{.96\textwidth}{lYY}\toprule
+ & $\alpha$ plano ($\gtrsim-0{,}5$) & $\alpha$ empinado ($\lesssim-0{,}9$)\\\midrule
+\textbf{Exceso} de radio & núcleo AGN compacto & lóbulos de AGN\\
+\textbf{Déficit} de radio & brote joven: mucha emisión térmica y pocas supernovas aún & electrones envejecidos, o flujo extendido perdido\\\bottomrule
+\end{tabularx}\end{center}
+Los umbrales son una propuesta mía para partir; habría que calibrarlos.
+\subsection{Contraste con lo ya publicado}
+La idea \textbf{no es completamente nueva}, y es bueno que lo digas tú primero:
+\begin{itemize}
+\item \textbf{Magnelli+2015} (\ax{1410.7412}, Ibar es coautor): $\alpha$ no cambia de forma significativa con $z$ ni con la distancia a la secuencia principal. Va en contra de una dependencia fuerte, pero usa promedios apilados, que esconden los casos raros.
+\item \textbf{An+2021} (\ax{2108.02778}): 2094 galaxias con MeerKAT, VLA y GMRT. El espectro se aplana a baja frecuencia, y elegir mal $\alpha$ sesga $q_{\rm IR}$.
+\item \textbf{Vardoulaki+2015} (\ax{1408.4177}): en galaxias infrarrojas luminosas cercanas usan mapas de $\alpha$, morfología y desvíos de la correlación infrarrojo--radio para separar AGN de brote. Es el antecedente más parecido.
+\item \textbf{Thomson+2019} (\ax{1904.08944}, Ibar es coautor): al menos un cuarto de sus SMG muestra un quiebre espectral, que atribuyen a envejecimiento.
+\item \textbf{AGN-sCAN, 2025} (\ax{2509.17536}): con VLBA hallan AGN escondidos en cerca del 9\% de galaxias \emph{sin} exceso de radio, pero no mueven el máximo de $q_{\rm IR}$.
+\end{itemize}
+\textbf{Lo que no encontré} en una búsqueda breve: un estudio galaxia por galaxia que use el residuo respecto del \emph{gas} (no del infrarrojo) junto con $\alpha$. Eso no prueba que no exista: pregúntale a Ibar si lo conoce.
+\subsection{Primera prueba con datos reales, y la trampa que apareció}
+Crucé las 12 galaxias VALES con radio (Tabla 1 de Orellana+2020) con su CO e infrarrojo. Cinco tienen $\alpha$ medido.
+\begin{figure}[H]\centering\includegraphics[width=.95\textwidth]{figuras/piloto.pdf}
+\caption{Izquierda: las 12 galaxias sobre la relación radio--CO. Derecha: exceso de radio contra $\alpha$. La tendencia azul casi desaparece (naranja) si se usa el mismo $\alpha$ para todas al extrapolar.}\end{figure}
+
+A primera vista hay una tendencia: las más planas tienen déficit de radio (pendiente $-1{,}07$ dex por unidad de $\alpha$; Spearman $\rho=-0{,}7$, $p=0{,}19$). \textbf{Pero es casi toda artificial.} Esas galaxias se observaron sobre todo a 6--15 GHz, y al extrapolar a 1,4 GHz el propio $\alpha$ entra en $L_{1.4}$:
+\begin{equation}
+\frac{\partial\Delta_{\rm CO}}{\partial\alpha}\simeq-\log\!\left[\frac{\nu_{\rm obs}}{1{,}4\ {\rm GHz}}(1+z)\right]\approx-0{,}9\quad\text{para }\nu_{\rm obs}\sim9\text{ GHz},\ z=0{,}26.
+\end{equation}
+Con un $\alpha$ común de $-0{,}7$, la pendiente cae a $-0{,}21$, que con cinco puntos no dice nada. Además, con $n=5$ la probabilidad de detectar una correlación real de 0,4 es de apenas 9\%.
+
+\textbf{Conclusión:} estos datos no prueban ni descartan la idea, pero enseñan la regla de diseño: \textbf{$L_{1.4}$ y $\alpha$ deben venir de mediciones independientes.}
+
+\emph{Un caso curioso:} GAMA 319660 tiene $\alpha=-0{,}40\pm0{,}16$ entre 6 y 15 GHz. Según \eqref{eq:th}, bastaría una fracción térmica de $\sim$57\% a esas frecuencias para explicarlo, sin AGN.
+\subsection{Proyecto acotado que podrías proponer}
+\begin{enumerate}
+\item \textbf{Muestra.} Partir por xCOLD GASS ($z<0{,}05$): son más cercanas que VALES, y Orellana+2020 ya usó 75. Unas 60 galaxias con tres frecuencias darían $\sim$89\% de probabilidad de detectar $|r|=0{,}4$.
+\item \textbf{Radio.} $L_{1.4}$ directo de NVSS o FIRST. Para $\alpha$, dos bandas que no incluyan 1,4 GHz: LoTSS (144 MHz), donde haya cobertura, y VLASS (3 GHz).
+\item \textbf{AGN independientes.} Clasificar con diagrama BPT, WISE y rayos X antes de mirar el radio.
+\item \textbf{Análisis.} Regresión con errores correlacionados, límites superiores y un Monte Carlo nulo que repita todo el proceso sin correlación real.
+\item \textbf{Prueba de éxito.} ¿$(\Delta_{\rm CO},\alpha)$ clasifica AGN mejor que $q_{\rm IR}$ solo? Comparar curvas ROC.
+\end{enumerate}
+\textbf{Riesgos que conviene nombrar:}
+\begin{itemize}
+\item \emph{Haces distintos:} NVSS 45$''$, LoTSS 6$''$, VLASS 2,5$''$. VLASS pierde flujo extendido y finge un $\alpha$ empinado. Es el problema más serio en galaxias cercanas.
+\item \emph{Sensibilidad:} estimo entre 0,2 y 1,7 mJy a 1,4 GHz para las 12 de VALES. RACS a 888 MHz ($\sim$0,26 mJy de ruido) detectaría solo las más brillantes, y el survey GMRT de 325 MHz en GAMA (ruido $\gtrsim1$ mJy), pocas o ninguna. Para VALES harían falta observaciones más profundas o apilamiento.
+\item \emph{$\aco$:} conviene usar $\Lco$ y no masa, para no heredar esa incertidumbre.
+\item \emph{El espectro no es una recta:} entre 144 MHz y 3 GHz puede haber absorción y curvatura.
+\end{itemize}
+\subsection{Guion de la conversación}
+\begin{clave}{Cómo contarlo (un minuto y medio)}
+<<En su artículo de 2010 me llamó la atención que los AGN tuvieran índices espectrales raros, tres empinados y uno plano. Después leí el de Orellana-González, donde el radio predice el CO con 0,36 dex, pero a casi todas las galaxias se les supone un índice de $-0{,}7$.
+
+Me pregunté si las que se salen de esa relación también tienen un índice distinto, y si con las dos cosas juntas se puede separar un AGN de un brote joven.
+
+Miré las cinco galaxias de VALES que tienen índice medido. Parecía haber una tendencia, pero era casi toda artificial, porque el índice entra al extrapolar a 1,4 GHz. Entonces habría que medir las dos cosas por separado.
+
+¿Le parece que vale la pena, o ya está resuelto? ¿Hay datos suyos con los que se pueda probar?>>
+\end{clave}
+Si te pregunta cómo hiciste la prueba, cuéntale que te apoyaste en una herramienta de IA para el cálculo y la búsqueda. Antes de ir, corre el script y asegúrate de poder explicar la trampa con tus palabras.
+
+\textbf{Si te dice que no es viable,} está perfecto. Responde: <<¿Qué pregunta de este tema sí le interesaría que alguien trabajara?>> El objetivo de mañana es salir con un próximo paso, no defender esta idea.
+
+\textbf{Preguntas que te puede hacer:}
+\begin{itemize}
+\item \emph{¿Por qué CO y no infrarrojo?} El infrarrojo mide formación estelar reciente y el CO el combustible disponible. Compararlos ayuda a separar <<falta de radio>> de <<exceso de gas>>.
+\item \emph{¿Por qué un brote joven tendría poco radio?} El polvo se calienta de inmediato, pero las supernovas que aceleran electrones tardan varios millones de años en aparecer.
+\item \emph{¿Qué sabes de reducción de datos?} Sé sincero: <<Todavía no he reducido datos; es lo que quiero aprender>>.
+\item \emph{¿Cuánto tiempo tienes?} Llega con un número de horas por semana y la fecha en que cierras la tesina.
+\end{itemize}
+
+\section{Lista de conceptos para revisar esta noche}
+\begin{itemize}[label=$\square$]
+\item Explicar por qué $\alpha=-0{,}75$ significa $p=2{,}5$.
+\item Decir qué es $\aco$ y por qué cambia entre discos y fusiones.
+\item Definir $\tau_{\rm dep}$ y dar un valor típico de disco ($\sim$1 Gyr) y de brote ($\sim$0,1--0,2 Gyr).
+\item Explicar por qué existe la correlación infrarrojo--radio.
+\item Explicar por qué KS se rompe a escalas chicas.
+\item Explicar por qué la lente no altera el brillo superficial.
+\item Contar la idea en 90 segundos, incluida la trampa.
+\end{itemize}
+
+\section*{Referencias}\small
+\begin{itemize}
+\item Ibar et al. 2010, MNRAS 401, L53 (\ax{0911.1954}). Artículo I: Ibar et al. 2009 (\ax{0903.3600}).
+\item Villanueva et al. 2017, MNRAS 470, 3775 (\ax{1705.09826}).
+\item Orellana-González et al. 2020, MNRAS 495, 1760 (\ax{2004.11442}).
+\item Cornil-Baïotto et al. 2026, A\&A, aceptado (\ax{2609.40233}).
+\item Contraste de la idea: \ax{1410.7412}, \ax{2108.02778}, \ax{1408.4177}, \ax{1904.08944} y \ax{2509.17536}.\\ De estos revisé los resúmenes, no los textos completos.
+\item Radio: GMRT 325 MHz en GAMA, Mauch et al. 2013 (\ax{1307.4590}); RACS (\ax{2109.00956}); VLASS (\ax{1907.01981}).
+\item Para estudiar: Condon 1992 (ARA\&A 30, 575) sobre radio en galaxias; Bolatto, Wolfire \& Leroy 2013 (ARA\&A 51, 207) sobre $\aco$; Kennicutt \& Evans 2012 (ARA\&A 50, 531) sobre formación estelar; Rybicki \& Lightman, cap. 6, sobre sincrotrón.
+\end{itemize}
+\end{document}
